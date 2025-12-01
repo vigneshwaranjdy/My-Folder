@@ -1,0 +1,2217 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:09:09
+ * Version      : 1.0
+ */
+ application "Travel Request"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Employee_Master
+		{
+			displayname = "Employee Master"
+			success message = "Employee Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Employee_ID
+			(
+    			type = text
+				displayname = "Employee ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Registered_Date
+			(
+    			type = date
+				displayname = "Registered Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Employee_Name
+			(
+    			type = name
+				displayname = "Employee Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Description
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Developer","Manager","HR","Others"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Employee_Phone
+			(
+    			type = phonenumber
+				displayname = "Employee Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Employee_Address
+			(
+    			type = address
+				displayname = "Employee Address"
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 2   
+				width = medium
+				personal data = true
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Pending","Registered","Cancelled"}
+				initial value = "Pending"
+				sortorder = ascending
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			CRM
+			(
+    			type = text
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Books
+			(
+    			type = text
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Single_Line
+			(
+    			type = text
+				displayname = "Single Line"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Employees
+		{
+			store data in zc = false
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Employee_ID
+			(
+				type = picklist	
+				displayname = "Employee ID"
+				values  = Employee_Master[Status == "Registered"].ID
+    			displayformat = [Employee_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+		}
+		form Manager_Master
+		{
+			displayname = "Manager Master"
+			success message = "Manager Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Manager_ID
+			(
+    			type = text
+				displayname = "Manager ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Position
+			(
+    			type = text
+				initial value = "Manager"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Registered_Date
+			(
+    			type = date
+				displayname = "Registered Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Manager_Name
+			(
+    			type = name
+				displayname = "Manager Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Manager_Email
+			(
+    			type = email
+				displayname = "Manager Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Manager_Phone
+			(
+    			type = phonenumber
+				displayname = "Manager Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 2   
+				width = medium
+				personal data = true
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Travel_Request
+		{
+			displayname = "Travel Request"
+			success message = "Travel Request Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Request_Date
+			(
+    			type = date
+				displayname = "Request Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Employee_ID
+			(
+				type = picklist	
+				displayname = "Employee ID"
+				values  = Employee_Master[Status == "Pending"].ID
+    			displayformat = [Employee_ID + " - " + Employee_Name.first_name]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Employee_Name
+			(
+    			type = text
+				displayname = "Employee Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Employee_Email
+			(
+    			type = email
+				displayname = "Employee Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Employee_Phone
+			(
+    			type = phonenumber
+				displayname = "Employee Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Pending","Approved","Cancelled"}
+				initial value = "Pending"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Description
+			(
+    			type = text
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Start_Date
+			(
+    			type = date
+				displayname = "Start Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have End_Date
+			(
+    			type = date
+				displayname = "End Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			No_of_Days
+			(
+				type = number
+				displayname = "No of Days"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Travel_Cost
+			(
+				displayname = "Travel Cost"
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Travel_Type
+			(
+				type = picklist
+				displayname = "Travel Type"
+				maxchar = 100
+				values = {"Bus","Train","Flight"}
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Employee_Masters
+		{
+			displayName = "All Employee Masters"
+			show all rows from Employee_Master    
+			(
+				Employee_ID as "Employee ID"
+				Auto_Number as "Auto Number"
+				Employee_Name  as "Employee Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Employee_Phone as "Employee Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Email
+				Description
+				Registered_Date as "Registered Date"
+				Employee_Address  as "Employee Address"
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Status
+				CRM
+				Books
+				Single_Line as "Single Line"
+			)
+		}
+		default list All_Manager_Masters
+		{
+			displayName = "All Manager Masters"
+			show all rows from Manager_Master    
+			(
+				Manager_ID as "Manager ID"
+				Manager_Name  as "Manager Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Manager_Email as "Manager Email"
+				Manager_Phone as "Manager Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Registered_Date as "Registered Date"
+				Auto_Number as "Auto Number"
+				Position
+				Address 
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+			)
+		}
+		default list All_Travel_Requests
+		{
+			displayName = "All Travel Requests"
+			show all rows from Travel_Request    
+			(
+				Employee_Name as "Employee Name"
+				Employee_Email as "Employee Email"
+				Employee_Phone as "Employee Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Employee_ID as "Employee ID"
+				Description
+				Request_Date as "Request Date"
+				Start_Date as "Start Date"
+				End_Date as "End Date"
+				Status
+				Travel_Cost as "Travel Cost"
+				No_of_Days as "No of Days"
+				Travel_Type as "Travel Type"
+				ID
+			)
+		}
+		kanban Staus
+		{
+			displayName = "Staus"
+			show all rows from Travel_Request    
+			(
+				Request_Date as "Request Date"
+				Employee_ID as "Employee ID"
+				Employee_Name as "Employee Name"
+				Employee_Email as "Employee Email"
+				Employee_Phone as "Employee Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Status
+				Description
+				Start_Date as "Start Date"
+				End_Date as "End Date"
+				No_of_Days as "No of Days"
+				Travel_Cost as "Travel Cost"
+				Travel_Type as "Travel Type"
+			)
+			options
+			(
+	 			display field = Status
+	 		)
+		}
+		calendar Request_Date
+		{
+			displayName = "Request Date"
+			show all rows from Travel_Request    
+			(
+				Travel_Type as "Travel Type"
+				End_Date as "End Date"
+				Employee_Phone as "Employee Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Employee_Name as "Employee Name"
+				Description
+				Added_Time as "Added Time"
+				Status
+				No_of_Days as "No of Days"
+				Request_Date as "Request Date"
+				Start_Date as "Start Date"
+				Travel_Cost as "Travel Cost"
+				Employee_Email as "Employee Email"
+				Employee_ID as "Employee ID"
+			)
+			options
+			(
+				display type = month
+				week start day = sunday
+				display field = Request_Date
+				start date = Added_Time
+				default date 
+				(
+	    			day   = Today
+	    			month = Currentmonth
+	    			year  = Currentyear
+				)
+			)
+		}
+		list Requests
+		{
+			displayName = "Requests"
+			show all rows from Travel_Request    
+			(
+				Request_Date as "Request Date"
+				Employee_ID as "Employee ID"
+				Employee_Name as "Employee Name"
+				Employee_Email as "Employee Email"
+				Employee_Phone as "Employee Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Status
+				Description
+				Start_Date as "Start Date"
+				End_Date as "End Date"
+				No_of_Days as "No of Days"
+				Travel_Cost as "Travel Cost"
+				Travel_Type as "Travel Type"
+			)
+		}
+		calendar Employee_Added_Date
+		{
+			displayName = "Employee Added Date"
+			show all rows from Employee_Master    
+			(
+				Employee_ID as "Employee ID"
+				Employee_Phone as "Employee Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Employee_Address  as "Employee Address"
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				CRM
+				Status
+				Auto_Number as "Auto Number"
+				Employee_Name  as "Employee Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Email
+				Books
+				Description
+				Added_Time as "Added Time"
+				Registered_Date as "Registered Date"
+			)
+			options
+			(
+				display type = month
+				week start day = sunday
+				display field = Registered_Date
+				start date = Added_Time
+				default date 
+				(
+	    			day   = Today
+	    			month = Currentmonth
+	    			year  = Currentyear
+				)
+			)
+		}
+	}
+	pages
+	{
+		page DashBoard
+		{
+			displayname = "DashBoard"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel 2'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\twidth = '64%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '28px'\n\tbold = 'true' \n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Employee Travel Request'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc><pc \n\t\tpaddingTop = '17px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '17px'\n\tpaddingBottom = '17px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\twidth = '12%'\n\t\thAlign = 'center'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<button \n\t\tmargin = '0px'\n\tpaddingTop = '12px'\n\tpaddingLeft = '15px'\n\tpaddingRight = '15px'\n\tpaddingBottom = '12px'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Employee_Masters'\n\t\ttarget = 'popup'\n\tcolor = '#FFFFFF'\n\tsize = '16px'\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\ttext ='Employees'\n\t\tbgColor = 'theme'\n\t\tcornerRadius = '60px' \n\/>\n<\/pc>\n<\/pr>\n<\/pc><pc \n\t\tpaddingTop = '17px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '17px'\n\tpaddingBottom = '17px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\twidth = '12%'\n\t\thAlign = 'center'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<button \n\t\tmargin = '0px'\n\tpaddingTop = '12px'\n\tpaddingLeft = '15px'\n\tpaddingRight = '15px'\n\tpaddingBottom = '12px'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Manager_Masters'\n\t\ttarget = 'popup'\n\tcolor = '#FFFFFF'\n\tsize = '16px'\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\ttext ='Manager'\n\t\tbgColor = 'theme'\n\t\tcornerRadius = '60px' \n\/>\n<\/pc>\n<\/pr>\n<\/pc><pc \n\t\tpaddingTop = '17px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '17px'\n\tpaddingBottom = '17px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\twidth = '12%'\n\t\thAlign = 'center'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<button \n\t\tmargin = '0px'\n\tpaddingTop = '12px'\n\tpaddingLeft = '15px'\n\tpaddingRight = '15px'\n\tpaddingBottom = '12px'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Travel_Requests'\n\t\ttarget = 'popup'\n\tcolor = '#FFFFFF'\n\tsize = '16px'\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\ttext ='Requests'\n\t\tbgColor = 'theme'\n\t\tcornerRadius = '60px' \n\/>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='51%'\n   \t>\n\t<panel elementName='Panel'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Employee_Masters'\n\t\ttarget = 'popup'\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Employee_Masters'\n\t\ttarget = 'popup'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#FF4C2F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Employee_Master.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Employees'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column><column\n   \t\t width='49%'\n   \t>\n\t<panel elementName='Panel 1'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Travel_Requests'\n\t\ttarget = 'popup'\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Travel_Requests'\n\t\ttarget = 'popup'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#FF4C2F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Travel_Request.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Request'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='51%'\n   \t>\n\t<chart \n\telementName='Chart 1'\n\n\ttype = 'Pie'\n\tbgColor = '#FFFFFF'\n\ttheme = 'theme1'\n\tlegendPos = 'center.top'\n\theightType = 'auto'\n\theightValue = '300px'\n\tappLinkName = 'thisapp'\n\tformLinkName = 'Travel_Request'\n\txfield = 'Travel_Cost'\n\tyfields = 'sum:Travel_Cost'\n\/>\n\n<\/column><column\n   \t\t width='49%'\n   \t>\n\t<report \n\telementName='Report'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'All_Employee_Masters'\n\t\n\t\tiszreport = 'false'\n\t\t\t\t\tzc_AddRec = 'false'\n\theightType = 'auto'\n\theightValue = '700'\n\n\/>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<dsp id='html_snippet1' elementName='HTML Snippet'\n bgColor=\"#FFFFFF\" \n>\n\t<![CDATA[htmlpage html_snippet1()\ncontent\n&lt;%{\n\t%&gt;\n&lt;div class=&quot;container&quot;&gt;\n\t&lt;div class=&quot;half&quot;&gt;\n\t\t&lt;div elName=&apos;zc-component&apos; formLinkName=&apos;Employees&apos;\n\t\t\tparams=&apos;zc_Header=false&amp;amp;zc_SuccMsg=Data Added Successfully!&amp;amp;zc_SubmitVal=Submit&amp;amp;zc_ResetVal=Reset&apos;&gt;\n\t\t\tLoading Form...\n\t\t&lt;\/div&gt;\n\t&lt;\/div&gt;\n\n\t&lt;div class=&quot;half1&quot;&gt;\n\t\t&lt;div elName=&apos;zc-component&apos; name=&apos;Karthi&apos; viewLinkName=&apos;All_Travel_Requests&apos;\n\t\t\n\t\t&lt;\/div&gt;\n\t&lt;\/div&gt;\n&lt;\/div&gt;\n&lt;%\n\n}%&gt;]]>\n<\/dsp>\n<\/column>\n<\/row>\n<\/layout>\n<\/zml>"
+		}
+		page Customerss
+		{
+			displayname = "Customerss"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<dsp id='html_snippet' elementName='HTML Snippet'\n bgColor=\"#FFFFFF\" \n>\n\t<![CDATA[htmlpage html_snippet()\ncontent\n&lt;%{\n\t%&gt;\n&lt;div class=&quot;container&quot;&gt;\n\t&lt;div class=&quot;half&quot;&gt;\n\t\t&lt;div elName=&apos;zc-component&apos; formLinkName=&apos;Employees&apos;\n\t\t\tparams=&apos;zc_Header=false&amp;amp;zc_SuccMsg=Data Added Successfully!&amp;amp;zc_SubmitVal=Submit&amp;amp;zc_ResetVal=Reset&apos;&gt;\n\t\t\tLoading Form...\n\t\t&lt;\/div&gt;\n\t&lt;\/div&gt;\n\n\t&lt;div class=&quot;half1&quot;&gt;\n\t\t&lt;div elName=&apos;zc-component&apos; name=&apos;Karthi&apos; viewLinkName=&apos;All_Travel_Requests&apos;\n\t\t\n\t\t&lt;\/div&gt;\n\t&lt;\/div&gt;\n&lt;\/div&gt;\n&lt;%\n\n}%&gt;]]>\n<\/dsp>\n<\/column>\n<\/row>\n<\/layout>\n<\/zml>"
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			ID_generation as "ID generation"
+			{
+				type =  form
+				form = Employee_Master
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Employee_ID = "EMP" + "_" + input.Registered_Date.getYear() + "_" + input.Auto_Number;
+										// 
+										first = Map();
+										first.put("First_Name",input.Employee_Name.first_name);
+										first.put("Last_Name",input.Employee_Name.last_name);
+										first.put("Email",input.Email);
+										first.put("Company","Travels");
+										first.put("State",input.Employee_Address.state_province);
+										second_list = List();
+										second_list.add(first);
+										third = Map();
+										third.put("data",second_list);
+										response = invokeurl
+										[
+											url :"https://www.zohoapis.in/crm/v8/Leads"
+											type :POST
+											parameters:third.toString()
+											connection:"zohocrm_connection"
+										];
+										info response;
+										// var = response.get("Leads").get("id");
+										// input.CRM = var;
+										third = Map();
+										third.put("contact_name",input.Employee_Name.first_name);
+										third.put("company_name","Travel Request");
+										// third.put("contact_type", "Customer");
+										fourth = Map();
+										fourth.put("email",input.Email);
+										fourth.put("phone",input.Employee_Phone);
+										fourth.put("first_name",input.Employee_Name.first_name);
+										fourth.put("last_name",input.Employee_Name.last_name);
+										fourth.put("salutation","MR/MS");
+										third_list = List();
+										third_list.add(fourth);
+										third.put("contact_persons",third_list);
+										response1 = invokeurl
+										[
+											url :"https://www.zohoapis.in/books/v3/contacts?organization_id=60048356080"
+											type :POST
+											parameters:third.toString()
+											connection:"zoho_books_connection"
+										];
+										info response1;
+										// customer_id = response1.get("contact").get("contact_id");
+										// input.Books = customer_id;
+						)
+					}
+				}
+
+			}
+			Hide as "Hide"
+			{
+				type =  form
+				form = Employee_Master
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Employee_ID,Status,CRM,Books;
+					}
+					actions 
+					{
+						disable Registered_Date;
+					}
+				}
+
+			}
+			ID as "ID"
+			{
+				type =  form
+				form = Manager_Master
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Manager_ID = "MAN" + "_" + input.Registered_Date.getYear() + "_" + input.Auto_Number;
+						)
+					}
+				}
+
+			}
+			Disable_and_Hide as "Disable and Hide"
+			{
+				type =  form
+				form = Manager_Master
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Manager_ID;
+					}
+					actions 
+					{
+						disable Registered_Date,Position;
+					}
+				}
+
+			}
+			Disable_and_Hide1 as "Disable and Hide"
+			{
+				type =  form
+				form = Travel_Request
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Status;
+					}
+					actions 
+					{
+						disable Request_Date,Employee_Email,Employee_Name,Employee_Phone,Description,No_of_Days;
+					}
+				}
+
+			}
+			Start_Date_Validation as "Start Date Validation"
+			{
+				type =  form
+				form = Travel_Request
+				record event = on add or edit
+
+				on user input of Start_Date
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Start_Date != null && input.Employee_ID != null)
+										{
+											show End_Date;
+											if(input.Start_Date <= zoho.currentdate)
+											{
+												alert "Please Enter Valid Date";
+												input.Start_Date = null;
+											}
+										}
+										if(input.Employee_ID == null)
+										{
+											if(input.Start_Date != null)
+											{
+												alert "Please fill Employee_ID";
+												input.Start_Date = null;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			End_Date_Validate as "End Date Validate"
+			{
+				type =  form
+				form = Travel_Request
+				record event = on add or edit
+
+				on user input of End_Date
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.End_Date != null && input.Start_Date != null)
+										{
+											if(input.End_Date <= input.Start_Date)
+											{
+												alert "Please Enter Valid Date";
+												input.End_Date = null;
+											}
+											else
+											{
+												input.No_of_Days = input.Start_Date.daysBetween(input.End_Date);
+											}
+										}
+						)
+					}
+				}
+
+			}
+			hide1 as "hide"
+			{
+				type =  form
+				form = Travel_Request
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											hide End_Date;
+						)
+					}
+				}
+
+			}
+			Cost_validate as "Cost validate"
+			{
+				type =  form
+				form = Travel_Request
+				record event = on add or edit
+
+				on user input of Travel_Cost
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Travel_Cost != null)
+										{
+											if(input.Travel_Cost <= 0)
+											{
+												alert "Please Enter Valid Amount";
+												input.Travel_Cost = null;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			validation as "validation"
+			{
+				type =  form
+				form = Travel_Request
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Travel_Cost == 0)
+										{
+											alert "Please Fill Travel Cost";
+											cancel submit;
+										}
+										var = Travel_Request[Employee_ID == input.Employee_ID];
+										if(var.Status == "Approved")
+										{
+											if(input.Status == "Pending" || input.Status == "Cancelled")
+											{
+												cancel submit;
+											}
+										}
+										else if(var.Status == "Cancelled")
+										{
+											if(input.Status == "Pending" || input.Status == "Approved")
+											{
+												cancel submit;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			fetch_from_Employee as "fetch from Employee"
+			{
+				type =  form
+				form = Travel_Request
+				record event = on add or edit
+
+				on user input of Employee_ID
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Employee_ID != null)
+										{
+											input.Employee_Name = input.Employee_ID.Employee_Name;
+											input.Employee_Email = input.Employee_ID.Email;
+											input.Employee_Phone = input.Employee_ID.Employee_Phone;
+											input.Description = input.Employee_ID.Description;
+										}
+						)
+					}
+				}
+
+			}
+			Send_Mail as "Send Mail"
+			{
+				type =  form
+				form = Travel_Request
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											sendmail
+										[
+											from :zoho.loginuserid
+											to :input.Employee_Email
+											subject :"Your Request Has Been Submitted"
+											message :"Test"
+										]
+						)
+					}
+				}
+
+			}
+			test as "test"
+			{
+				type =  form
+				form = Employees
+				record event = on add
+
+				on user input of Employee_ID
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Employee_ID != null)
+										{
+											openUrl("#Report:All_Travel_Requests?zc_LoadIn=embed-Karthi&Employee_ID=" + input.Employee_ID.Employee_ID,"same window");
+										}
+										else
+										{
+											openUrl("#Script:page.parent.refresh","same window");
+										}
+										//  + '&zc_Search=false&zc_AddRec=false&zc_MoreAction=false&zc_EditRec=false&zc_EditBulkRec=false&zc_Summary=false&zc_BulkDelete=false&zc_BulkDuplicate=false&zc_Export=false&zc_Print=false&zc_RecSelect=true'
+						)
+					}
+				}
+
+			}
+			Send_Email_Form_Propertie as "Send Email - Form Properties"
+			{
+				type =  presuccess
+				form = Employee_Master
+				on start
+				{
+					actions 
+					{
+						sendmail
+						(
+							from : "zoho.adminuserid"
+							to : "zoho.adminuserid"
+							subject : "Travel Request : New entry added"
+							message : "Hello,<br/><br/>A new entry added in 'Employee Master' form of 'Travel Request' application.<br/><br><br>"
+							attachments : template : _default as inline
+						)
+					}
+				}
+			}
+			test2 as "test"
+			{
+				type =  form
+				form = Employee_Master
+				record event = on edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											one = Map();
+										one.put("Single_Line","var");
+										two = Map();
+										two.put("data",one);
+										response = invokeurl
+										[
+											url :"https://www.zohoapis.in/creator/v2.1/data/zappyworkssoftwaresolutionst77/vignesh-application/form/test"
+											type :POST
+											parameters:two.toString()
+											connection:"zoho_oauth_connection"
+										];
+										info response;
+						)
+					}
+				}
+
+			}
+		}
+
+		schedule
+		{
+			test1 as "test"
+			{
+				type =  schedule
+				form = Travel_Request
+				start = End_Date at "12:00:00"
+				time zone = "Asia/Kolkata"
+				on start
+				{
+					actions 
+					{
+					on load
+					(
+						fetch_data = Employee_Master[ID == input.Employee_ID];
+										fetch_data.Status="Pending";
+					)
+					}
+				}
+			}
+		}
+
+		approval
+		{
+			Request_Approver as "Request Approver"
+			{
+				type =  approval
+				form = Travel_Request[Travel_Cost >= 5000]
+				display fields = [Request_Date,Employee_ID,Employee_Name,Employee_Email,Employee_Phone,Status,Description]
+				on start
+				{
+				}
+				on level 1
+				{
+					on approve 
+					{
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been approved."
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							fetch_data = Employee_Master[ID == input.Employee_ID];
+												fetch_data.Status="Registered";
+												input.Status = "Approved";
+						)
+						}
+					}
+					on reject
+					{
+
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been rejected."
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							fetch_data = Employee_Master[ID == input.Employee_ID];
+												fetch_data.Status="Cancelled";
+												input.Status = "Cancelled";
+						)
+						}
+					}
+				}
+			}
+		}
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	connections
+	{
+		zoho_books_connection
+		(
+			displayname = "Zoho Books Connection"
+			connector = zohobooks
+			permissions = {"all_operations","create_account","create_bill","create_credit_note","create_customer","create_customer_payment","create_custom_module_record","create_expense","create_invoice","create_item","create_journal","create_location","create_purchase_order","create_quote","create_recurring_bill","create_recurring_expense","create_retainer_invoice","create_sales_order","create_vendor","create_vendor_credit","create_vendor_payment","get_account","get_all_accounts","get_all_bills","get_all_credit_notes","get_all_currencies","get_all_customers","get_all_customer_payments","get_all_custom_modules","get_all_custom_module_records","get_all_expenses","get_all_invoices","get_all_items","get_all_journals","get_all_locations","get_all_organizations","get_all_projects","get_all_purchase_accounts","get_all_purchase_orders","get_all_quotes","get_all_recurring_bills","get_all_recurring_expenses","get_all_retainer_invoices","get_all_sales_accounts","get_all_sales_orders","get_all_states","get_all_stock_accounts","get_all_taxes","get_all_tax_authorities","get_all_tds_taxes","get_all_vendors","get_all_vendor_credits","get_all_vendor_payments","get_bill","get_credit_note","get_customer","get_customer_payment","get_custom_module_record","get_expense","get_invoice","get_item","get_journal","get_purchase_order","get_quote","get_recurring_bill","get_recurring_expense","get_retainer_invoice","get_sales_order","get_vendor","get_vendor_credit","get_vendor_payment","search_bills","search_customers","search_customer_payments","search_expenses","search_invoices","search_items","search_journals","search_purchase_orders","search_quotes","search_recurring_bills","search_recurring_expenses","search_sales_orders","search_vendors","search_vendor_credits","search_vendor_payments","sync_customers","sync_invoices","sync_items","sync_purchase_orders","sync_quotes","sync_sales_orders","sync_vendors","update_account","update_bill","update_credit_note","update_customer","update_customer_payment","update_custom_module_record","update_expense","update_invoice","update_item","update_journal","update_location","update_purchase_order","update_quote","update_recurring_bill","update_recurring_expense","update_retainer_invoice","update_sales_order","update_vendor","update_vendor_credit","update_vendor_payment"}
+		)
+		zohocrm_connection
+		(
+			displayname = "ZohoCRM Connection"
+			connector = zohocrm1
+			permissions = {"create_accounts_record","create_campaigns_record","create_cases_record","create_contacts_record","create_deals_record","create_invoices_record","create_leads_record","create_products_record","create_purchase_orders_record","create_quotes_record","create_sales_orders_record","create_solutions_record","create_vendors_record","fetch_accounts_record","fetch_all_accounts_records","fetch_all_campaigns_records","fetch_all_cases_records","fetch_all_contacts_records","fetch_all_deals_records","fetch_all_invoices_records","fetch_all_leads_records","fetch_all_products_records","fetch_all_purchase_orders_records","fetch_all_quotes_records","fetch_all_sales_orders_records","fetch_all_solutions_records","fetch_all_vendors_records","fetch_campaigns_record","fetch_cases_record","fetch_contacts_record","fetch_deals_record","fetch_invoices_record","fetch_leads_record","fetch_products_record","fetch_purchase_orders_record","fetch_quotes_record","fetch_sales_orders_record","fetch_solutions_record","fetch_vendors_record","list_all","search_accounts_record","search_campaigns_record","search_cases_record","search_contacts_record","search_deals_record","search_invoices_record","search_leads_record","search_products_record","search_purchase_orders_record","search_quotes_record","search_sales_orders_record","search_solutions_record","search_vendors_record","sync_accounts_record","sync_campaigns_record","sync_cases_record","sync_contacts_record","sync_deals_record","sync_invoices_record","sync_leads_record","sync_products_record","sync_purchase_orders_record","sync_quotes_record","sync_sales_orders_record","sync_solutions_record","sync_vendors_record","update_accounts_record","update_campaigns_record","update_cases_record","update_contacts_record","update_deals_record","update_invoices_record","update_leads_record","update_products_record","update_purchase_orders_record","update_quotes_record","update_sales_orders_record","update_solutions_record","update_vendors_record"}
+		)
+		zoho_oauth_connection
+		(
+			displayname = "Zoho OAuth Connection"
+			connector = zoho_oauth
+			permissions = {"WorkDrive.files.CREATE","ZohoAssist.sessionapi.CREATE","ZohoCliq.Webhooks.CREATE","ZohoCreator.form.CREATE","ZohoCreator.report.CREATE","ZohoCreator.report.READ","ZohoCreator.report.UPDATE","ZohoInventory.items.CREATE","ZohoInventory.items.UPDATE"}
+		)
+	}
+	web
+	{
+		forms
+		{
+			form Employee_Master
+			{
+				label placement = left
+			}
+			form Employees
+			{
+				label placement = labelinplace
+			}
+			form Manager_Master
+			{
+				label placement = left
+			}
+			form Travel_Request
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Employee_Masters
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Employee_ID as "Employee ID"
+								Auto_Number as "Auto Number"
+								Employee_Name as "Employee Name"
+								Employee_Phone as "Employee Phone"
+								Email
+								Description
+								Registered_Date as "Registered Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Employee_ID as "Employee ID"
+								Auto_Number as "Auto Number"
+								Employee_Name as "Employee Name"
+								Employee_Phone as "Employee Phone"
+								Email
+								Description
+								Registered_Date as "Registered Date"
+								Employee_Address as "Employee Address"
+								Status
+								CRM
+								Books
+								Single_Line as "Single Line"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Manager_Masters
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Manager_ID as "Manager ID"
+								Manager_Name as "Manager Name"
+								Manager_Email as "Manager Email"
+								Manager_Phone as "Manager Phone"
+								Registered_Date as "Registered Date"
+								Auto_Number as "Auto Number"
+								Position
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Manager_ID as "Manager ID"
+								Manager_Name as "Manager Name"
+								Manager_Email as "Manager Email"
+								Manager_Phone as "Manager Phone"
+								Registered_Date as "Registered Date"
+								Auto_Number as "Auto Number"
+								Position
+								Address
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Travel_Requests
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Employee_Name as "Employee Name"
+								Employee_Email as "Employee Email"
+								Employee_Phone as "Employee Phone"
+								Employee_ID as "Employee ID"
+								Description
+								Request_Date as "Request Date"
+								Start_Date as "Start Date"
+								ID
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Employee_Name as "Employee Name"
+								Employee_Email as "Employee Email"
+								Employee_Phone as "Employee Phone"
+								Employee_ID as "Employee ID"
+								Description
+								Request_Date as "Request Date"
+								Start_Date as "Start Date"
+								End_Date as "End Date"
+								Status
+								Travel_Cost as "Travel Cost"
+								No_of_Days as "No of Days"
+								Travel_Type as "Travel Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Staus
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								Request_Date as "Request Date"
+								Employee_ID as "Employee ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Request_Date as "Request Date"
+								Employee_ID as "Employee ID"
+								Employee_Name as "Employee Name"
+								Employee_Email as "Employee Email"
+								Employee_Phone as "Employee Phone"
+								Status
+								Description
+								Start_Date as "Start Date"
+								End_Date as "End Date"
+								No_of_Days as "No of Days"
+								Travel_Cost as "Travel Cost"
+								Travel_Type as "Travel Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Request_Date
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								Travel_Type as "Travel Type"
+								End_Date as "End Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Travel_Type as "Travel Type"
+								End_Date as "End Date"
+								Employee_Phone as "Employee Phone"
+								Employee_Name as "Employee Name"
+								Description
+								Added_Time as "Added Time"
+								Status
+								No_of_Days as "No of Days"
+								Request_Date as "Request Date"
+								Start_Date as "Start Date"
+								Travel_Cost as "Travel Cost"
+								Employee_Email as "Employee Email"
+								Employee_ID as "Employee ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Requests
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Request_Date as "Request Date"
+								Employee_ID as "Employee ID"
+								Employee_Name as "Employee Name"
+								Employee_Email as "Employee Email"
+								Employee_Phone as "Employee Phone"
+								Status
+								Description
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Request_Date as "Request Date"
+								Employee_ID as "Employee ID"
+								Employee_Name as "Employee Name"
+								Employee_Email as "Employee Email"
+								Employee_Phone as "Employee Phone"
+								Status
+								Description
+								Start_Date as "Start Date"
+								End_Date as "End Date"
+								No_of_Days as "No of Days"
+								Travel_Cost as "Travel Cost"
+								Travel_Type as "Travel Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Employee_Added_Date
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								Employee_ID as "Employee ID"
+								Employee_Address as "Employee Address"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Employee_ID as "Employee ID"
+								Employee_Phone as "Employee Phone"
+								Employee_Address as "Employee Address"
+								CRM
+								Status
+								Auto_Number as "Auto Number"
+								Email
+								Books
+								Description
+								Employee_Name as "Employee Name"
+								Added_Time as "Added Time"
+								Registered_Date as "Registered Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				form  Employees
+				{
+					icon = "tech-desktop"
+				}
+				form  Travel_Request
+				{
+					icon = "travel-worldmap"
+				}
+				form  Manager_Master
+				{
+					icon = "business-businessman-03"
+				}
+				form  Employee_Master
+				{
+					icon = "sport-crown"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = pending
+					displayname = "Pending Tasks"
+					icon = "ui-2-hourglass"
+				}
+				systemcomponent
+				{
+					type = approval
+					approval status = completed
+					displayname = "Completed Tasks"
+					icon = "design-todo"
+				}
+				report Requests
+				{
+					icon = "travel-worldmap"
+				}
+				page Customerss
+				{
+					icon = "tech-desktop"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Employees
+				{
+					displayname = "Employees"
+					icon = "design-artboard"
+				}
+				section DashBoard
+				{
+					displayname = "DashBoard"
+					icon = "ui-1-dashboard-half"
+					page DashBoard
+					{
+						icon = "ui-1-dashboard-half"
+					}
+				}
+				section Employee_Masters
+				{
+					displayname = "Employee Masters"
+					icon = "business-business-contact-89"
+					report All_Employee_Masters
+					{
+						icon = "tech-desktop"
+					}
+					report Employee_Added_Date
+					{
+						icon = "sport-crown"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Manager_Masters
+				{
+					displayname = "Manager Masters"
+					icon = "business-businessman-03"
+					report All_Manager_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Travel_Requests
+				{
+					displayname = "Travel Requests"
+					icon = "travel-worldmap"
+					report All_Travel_Requests
+					{
+						icon = "tech-desktop"
+					}
+					report Staus
+					{
+						icon = "travel-worldmap"
+					}
+					report Request_Date
+					{
+						icon = "travel-worldmap"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Employee_Master
+			{
+				label placement = auto
+			}
+			form Employees
+			{
+				label placement = auto
+			}
+			form Manager_Master
+			{
+				label placement = auto
+			}
+			form Travel_Request
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = yellow
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Employee_Master
+			{
+				label placement = auto
+			}
+			form Employees
+			{
+				label placement = auto
+			}
+			form Manager_Master
+			{
+				label placement = auto
+			}
+			form Travel_Request
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = yellow
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

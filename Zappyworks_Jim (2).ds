@@ -1,0 +1,1018 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:08:16
+ * Version      : 1.0
+ */
+ application "Zappyworks Jim"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "12-hr"
+ 	forms
+	{
+		form Bookings
+		{
+			success message = "Booking Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = 250px
+			)
+			Start_Time
+			(
+    			type = time
+				displayname = "Start Time"
+				timedisplayoptions = "hh:mm" 
+	 			row = 1
+	 			column = 1   
+				width = 160px
+			)
+			must have To_Time
+			(
+    			type = time
+				displayname = "To Time"
+				timedisplayoptions = "hh:mm" 
+	 			row = 1
+	 			column = 1   
+				width = 160px
+			)
+			must have Staff_Master
+			(
+				type = picklist	
+				displayname = "Staff Master"
+				values  = Staff_Master.ID
+    			bidirectional = Bookings_ID
+    			displayformat = [Staff_ID + " - " + Staff_Name.first_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = 250px
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Copy_of_Existing
+		{
+			displayname = "Copy of Existing"
+			store data in zc = false
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Date_field
+			(
+    			type = date
+				displayname = "Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = small
+			)
+			Staff_ID
+			(
+				type = picklist	
+				displayname = "Staff ID"
+				values  = Staff_Master.ID
+    			displayformat = [Staff_ID + " - " + Staff_Name.first_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 2   
+				width = small
+			)
+	
+		}
+		form Existing_Register
+		{
+			displayname = "Existing Register"
+			success message = "Register Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Day
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Start_Time
+			(
+    			type = time
+				displayname = "Start Time"
+				timedisplayoptions = "hh:mm" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have To_Time
+			(
+    			type = time
+				displayname = "To Time"
+				timedisplayoptions = "hh:mm" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Staff_Master
+			(
+				type = picklist	
+				displayname = "Staff Master"
+				values  = Staff_Master.ID
+    			bidirectional = SubForm
+    			displayformat = [Staff_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Staff_Master
+		{
+			displayname = "Staff Master"
+			success message = "Staff Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Staff_ID
+			(
+    			type = text
+				displayname = "Staff ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Registration_Date
+			(
+    			type = date
+				displayname = "Registration Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Staff_Name
+			(
+    			type = name
+				displayname = "Staff Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			SubForm
+			(
+				type = grid
+				values  = Existing_Register.ID
+    			bidirectional = Staff_Master
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Bookings_ID
+			(
+				type = list	
+				displayname = "Bookings - ID"
+				values  = Bookings.ID
+    			bidirectional = Staff_Master
+    			displayformat = [ID]
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Staff_Masters
+		{
+			displayName = "All Staff Masters"
+			show all rows from Staff_Master    
+			(
+				Staff_Name  as "Staff Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Staff_ID as "Staff ID"
+				Auto_Number as "Auto Number"
+				Registration_Date as "Registration Date"
+			)
+		}
+		default list All_Registers
+		{
+			displayName = "All Registers"
+			show all rows from Existing_Register    
+			(
+				Start_Time as "Start Time"
+				To_Time as "To Time"
+				Day
+				Staff_Master as "Staff Master"
+			)
+		}
+		default list All_Bookings
+		{
+			displayName = "All Bookings"
+			show all rows from Bookings    
+			(
+				Start_Time as "Start Time"
+				To_Time as "To Time"
+				Staff_Master as "Staff Master"
+				Name
+			)
+		}
+	}
+	pages
+	{
+		page View_Bookings
+		{
+			displayname = "View Bookings"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<dsp id='html_snippet' elementName='HTML Snippet'\n bgColor=\"#FFFFFF\" \n>\n\t<![CDATA[htmlpage html_snippet()\ncontent\n&lt;%{\n\t%&gt;\n&lt;!-- ====== Zoho Form Container (Styled) ====== --&gt;\n&lt;div class=&quot;form-wrapper&quot;&gt;\n  &lt;div elName=&apos;zc-component&apos; \n       formLinkName=&apos;Copy_of_Existing&apos; \n       params=&apos;zc_Header=false&amp;amp;zc_SuccMsg=Data Added Successfully!&amp;amp;zc_SubmitVal=Submit&amp;amp;zc_ResetVal=Reset&apos;&gt;\n       Loading Form...\n  &lt;\/div&gt;\n&lt;\/div&gt;\n&lt;div elName=&apos;zc-component&apos; name=&apos;vicky&apos; viewLinkName=&apos;Overview&apos; params=&apos;zc_Header=true&apos;&gt;Loading View...&lt;\/div&gt;\n&lt;style&gt;\n\/* ===== Form Wrapper Styling ===== *\/\n.form-wrapper {\n  width: 80%;\n  margin: 40px auto;\n  padding: 25px 30px;\n  border-radius: 16px;\n  background: linear-gradient(145deg, #eef1ff, #ffffff);\n  border: 2px solid rgba(118, 80, 255, 0.25);\n  box-shadow: 0 8px 20px rgba(100, 100, 255, 0.1);\n  transition: all 0.4s ease;\n  text-align: center;\n  position: relative;\n}\n\n\/* subtle gradient border animation *\/\n.form-wrapper::before {\n  content: &quot;&quot;;\n  position: absolute;\n  inset: 0;\n  border-radius: 16px;\n  padding: 2px;\n  background: linear-gradient(135deg, #8b5cf6, #60a5fa, #93c5fd);\n  -webkit-mask:\n    linear-gradient(#fff 0 0) content-box,\n    linear-gradient(#fff 0 0);\n  -webkit-mask-composite: xor;\n          mask-composite: exclude;\n  pointer-events: none;\n  opacity: 0.5;\n  transition: opacity 0.4s ease;\n}\n.form-wrapper:hover::before {\n  opacity: 1;\n}\n\n\/* Hover lift effect *\/\n.form-wrapper:hover {\n  transform: translateY(-3px);\n  box-shadow: 0 10px 28px rgba(100, 100, 255, 0.2);\n}\n\n\/* inside form adjustments *\/\n[elName=&apos;zc-component&apos;] {\n  display: block;\n  border-radius: 10px;\n  overflow: hidden;\n  background: #ffffff;\n  box-shadow: inset 0 0 15px rgba(90, 120, 255, 0.08);\n  padding: 10px 0;\n}\n&lt;%\n\n}%&gt;]]>\n<\/dsp>\n<\/column>\n<\/row>\n<\/layout>\n<\/zml>"
+		}
+		page Overview(string Day, int Trainer)
+		{
+			displayname = "Overview"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<dsp id='html_snippet1' elementName='HTML Snippet'\n bgColor=\"#FFFFFF\" \n>\n\t<![CDATA[htmlpage html_snippet1()\ncontent\n&lt;%{\n\t%&gt;\n&lt;style&gt;\n.formColumn.first-column {\n  padding-left: 250px;\n}\n.form-action.formbutton {\n  display: none;\n}\n\n\/* ===== Stylish Gradient Border Theme ===== *\/\n.schedule-container {\n  display: flex;\n  flex-wrap: wrap;\n  width: 85%;\n  margin: 50px auto;\n  background: linear-gradient(145deg, #f8faff, #edf1ff);\n  border-radius: 20px;\n  padding: 30px 0;\n  border: 3px solid transparent;\n  background-clip: padding-box, border-box;\n  background-origin: border-box;\n  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);\n  transition: all 0.5s ease;\n  position: relative;\n}\n\n\/* gradient border effect *\/\n.schedule-container::before {\n  content: &quot;&quot;;\n  position: absolute;\n  inset: 0;\n  border-radius: 20px;\n  padding: 3px;\n  background: linear-gradient(135deg, #7b66ff, #b388eb, #89c2ff);\n  -webkit-mask:\n    linear-gradient(#fff 0 0) content-box,\n    linear-gradient(#fff 0 0);\n  -webkit-mask-composite: xor;\n          mask-composite: exclude;\n  pointer-events: none;\n  transition: opacity 0.4s ease;\n}\n\n.schedule-container:hover::before {\n  opacity: 1;\n}\n\n.schedule-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-family: &quot;Poppins&quot;, sans-serif;\n  color: #1a2a57;\n}\n\n.schedule-table tr {\n  height: 70px;\n  border-bottom: 1px solid rgba(90, 70, 255, 0.15);\n  transition: all 0.3s ease;\n}\n\n.schedule-table tr:hover {\n  background: linear-gradient(90deg, #eef0ff, #e3e9ff);\n  transform: scale(1.01);\n  box-shadow: 0 4px 12px rgba(100, 90, 255, 0.15);\n}\n\n.schedule-table tr:last-child {\n  border-bottom: none;\n}\n\n.time-cell {\n  width: 140px;\n  padding-left: 40px;\n  font-weight: 600;\n  color: #3b5bdb;\n  font-size: 17px;\n  white-space: nowrap;\n  letter-spacing: 0.3px;\n  transition: color 0.3s ease;\n}\n\n.time-cell:hover {\n  color: #6c4edb;\n}\n\n\/* ===== Card with Gradient Border ===== *\/\n.card {\n  background: linear-gradient(145deg, #e0e7ff, #cdd7ff);\n  border-radius: 16px;\n  padding: 14px 26px;\n  width: fit-content;\n  font-size: 15px;\n  color: #1c2575;\n  font-weight: 500;\n  position: relative;\n  overflow: hidden;\n  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);\n  transition: all 0.35s ease;\n  border: 2px solid transparent;\n  background-clip: padding-box, border-box;\n  background-origin: border-box;\n}\n\n\/* glowing gradient border *\/\n.card::before {\n  content: &quot;&quot;;\n  position: absolute;\n  inset: 0;\n  padding: 2px;\n  border-radius: 16px;\n  background: linear-gradient(135deg, #7b66ff, #a78bfa, #70a1ff);\n  -webkit-mask:\n    linear-gradient(#fff 0 0) content-box,\n    linear-gradient(#fff 0 0);\n  -webkit-mask-composite: xor;\n          mask-composite: exclude;\n  pointer-events: none;\n  transition: opacity 0.4s ease;\n  opacity: 0.7;\n}\n\n.card:hover::before {\n  opacity: 1;\n}\n\n.card:hover {\n  transform: translateY(-4px) scale(1.04);\n  background: linear-gradient(135deg, #b3a8ff, #c7d2fe);\n  color: #0f144a;\n  box-shadow: 0 8px 18px rgba(100, 90, 255, 0.35);\n}\n\n\/* animated light swipe on hover *\/\n.card::after {\n  content: &quot;&quot;;\n  position: absolute;\n  top: 0;\n  left: -75%;\n  width: 50%;\n  height: 100%;\n  background: rgba(255, 255, 255, 0.4);\n  transform: skewX(-25deg);\n  transition: all 0.8s ease;\n}\n.card:hover::after {\n  left: 120%;\n}\n\ntd {\n  vertical-align: middle;\n  padding-left: 10px;\n}\n&lt;\/style&gt;\n\n&lt;div class=&quot;schedule-container&quot;&gt;\n  &lt;table class=&quot;schedule-table&quot;&gt;\n&lt;%\n\tfetch_data = Existing_Register[Day == input.Day &amp;&amp; Staff_Master == input.Trainer];\n\tvar = &quot;&quot;.leftpad(24).toList(&quot;&quot;);\n\tcount = 0;\n\tfor each  i in var\n\t{\n\t\tinfo fetch_data.Start_Time;\n\t\tif(input.Day != null &amp;&amp; input.Trainer != null &amp;&amp; fetch_data.To_Time &gt;= fetch_data.Start_Time.addHour(count))\n\t\t{\n\t\t\t%&gt;\n&lt;div class=&quot;innerdiv&quot;&gt;\n  &lt;tr&gt;\n  \t&lt;td class=&quot;time-cell&quot;&gt;&lt;%=fetch_data.Start_Time.addHour(count)%&gt;&lt;\/td&gt;\n&lt;%\n\t\t\tFetch_Bookings = Bookings[Start_Time &lt;= fetch_data.Start_Time.addHour(count) &amp;&amp; To_Time &gt; fetch_data.Start_Time.addHour(count) &amp;&amp; Staff_Master == input.Trainer].Name.getAll();\n\t\t\tfor each  cus in Fetch_Bookings\n\t\t\t{\n\t\t\t\t%&gt;\n&lt;td&gt;&lt;div class=&quot;card&quot;&gt;&lt;%=cus%&gt;&lt;\/div&gt;&lt;\/td&gt;\n&lt;%\n\t\t\t}\n\t\t\t%&gt;\n&lt;\/tr&gt;\n&lt;\/div&gt;\n&lt;%\n\t\t\tcount = count + 1;\n\t\t}\n\t\telse\n\t\t{\n\t\t\tbreak;\n\t\t}\n\t}\n\t%&gt;\n&lt;\/table&gt;\n&lt;\/div&gt;\n&lt;%\n\n}%&gt;]]>\n<\/dsp>\n<\/column>\n<\/row>\n<\/layout>\n<\/zml>"
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			ID as "ID"
+			{
+				type =  form
+				form = Staff_Master
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Staff_ID = "STAF" + "_" + input.Registration_Date.getYear() + "_" + input.Auto_Number;
+						)
+					}
+				}
+
+			}
+			disable_hide as "disable hide"
+			{
+				type =  form
+				form = Staff_Master
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Registration_Date;
+					}
+				}
+
+			}
+			get_day_and_ui_aadd as "get day and ui aadd"
+			{
+				type =  form
+				form = Copy_of_Existing
+				record event = on add
+
+				on user input of Date_field
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Date_field != null)
+										{
+											fetch_dataa = Existing_Register[ID != null];
+											fetch_data = Existing_Register[Day == input.Date_field.toString("EEEE")].Staff_Master.getAll();
+											input.Staff_ID:ui.add(fetch_data);
+											// 	else
+											// 	{
+											// 		alert "There are no Bookings in That particular Date Please Eneter Valid Date";
+											// 		input.Date_field = null;
+											// 	}
+										}
+						)
+					}
+				}
+
+			}
+			openurl as "openurl"
+			{
+				type =  form
+				form = Copy_of_Existing
+				record event = on add
+
+				on user input of Staff_ID
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Staff_ID != null && input.Date_field != null)
+										{
+											openUrl("#Page:Overview?zc_LoadIn=embed-vicky&Trainer=" + input.Staff_ID + "&Day=" + input.Date_field.toString("EEEE"),"same window");
+										}
+						)
+					}
+				}
+
+			}
+			test as "test"
+			{
+				type =  form
+				form = Bookings
+				record event = on add or edit
+
+				on user input of Start_Time
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Start_Time != null)
+										{
+											var = input.Start_Time.addHour(1);
+											input.To_Time = var;
+											fetch_data = Existing_Register[Start_Time <= input.Start_Time && To_Time >= input.Start_Time].Staff_Master.getAll();
+											input.Staff_Master:ui.add(fetch_data);
+										}
+						)
+					}
+				}
+
+			}
+			disable as "disable"
+			{
+				type =  form
+				form = Bookings
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable To_Time;
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Bookings
+			{
+				label placement = left
+			}
+			form Copy_of_Existing
+			{
+				label placement = labelinplace
+			}
+			form Existing_Register
+			{
+				label placement = left
+			}
+			form Staff_Master
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Staff_Masters
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Staff_Name as "Staff Name"
+								Staff_ID as "Staff ID"
+								Auto_Number as "Auto Number"
+								Registration_Date as "Registration Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Staff_Name as "Staff Name"
+								Staff_ID as "Staff ID"
+								Auto_Number as "Auto Number"
+								Registration_Date as "Registration Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Registers
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Start_Time as "Start Time"
+								To_Time as "To Time"
+								Day
+								Staff_Master as "Staff Master"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Start_Time as "Start Time"
+								To_Time as "To Time"
+								Day
+								Staff_Master as "Staff Master"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Bookings
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Start_Time as "Start Time"
+								To_Time as "To Time"
+								Staff_Master as "Staff Master"
+								Name
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Start_Time as "Start Time"
+								To_Time as "To Time"
+								Staff_Master as "Staff Master"
+								Name
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				form  Staff_Master
+				{
+					icon = "holidays-sickle"
+				}
+				form  Existing_Register
+				{
+					icon = "shopping-cash-register"
+				}
+				form  Copy_of_Existing
+				{
+					icon = "tech-desktop"
+				}
+				page Overview
+				{
+					icon = "design-2-layout-25"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+					page View_Bookings
+					{
+						icon = "tech-tv-old"
+					}
+				section Staff_Masters
+				{
+					displayname = "Staff Masters"
+					icon = "holidays-sickle"
+					report All_Staff_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Registers
+				{
+					displayname = "Registers"
+					icon = "food-temperature"
+					report All_Registers
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Copy_of_Existing
+				{
+					displayname = "Copy of Existing"
+					icon = "design-paper-dev"
+				}
+				section View_Bookings
+				{
+					displayname = "View Bookings"
+					icon = "tech-tv-old"
+				}
+				section Bookings
+				{
+					displayname = "Bookings"
+					icon = "shopping-stock"
+					form  Bookings
+					{
+						icon = "shopping-stock"
+					}
+					report All_Bookings
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Bookings
+			{
+				label placement = auto
+			}
+			form Copy_of_Existing
+			{
+				label placement = auto
+			}
+			form Existing_Register
+			{
+				label placement = auto
+			}
+			form Staff_Master
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = red
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Bookings
+			{
+				label placement = auto
+			}
+			form Copy_of_Existing
+			{
+				label placement = auto
+			}
+			form Existing_Register
+			{
+				label placement = auto
+			}
+			form Staff_Master
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = red
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

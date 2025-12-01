@@ -1,0 +1,1257 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:13:31
+ * Version      : 1.0
+ */
+ application "ID generation"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Auto_NUmber_String
+		{
+			displayname = "Auto NUmber / String"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Single_Line
+			(
+    			type = text
+				displayname = "Single Line"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Date_field
+			(
+    			type = date
+				displayname = "Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Copy_of_Generate
+		{
+			displayname = "Copy of Generate"
+			store data in zc = false
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Generate
+			(
+				type = picklist	
+				values  = Generate.ID
+    			displayformat = [Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				Submit
+				(
+   					type = submit
+   					displayname = "Submit"
+				)
+				Reset
+				(
+   					type = reset
+   					displayname = "Reset"
+				)
+			}
+		}
+		form Copy_of_String_generate
+		{
+			displayname = "Copy of String generate"
+			store data in zc = false
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			String_generate
+			(
+				type = picklist	
+				displayname = "String generate"
+				values  = String_generate.ID
+    			displayformat = [" " + Names.first_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				Submit
+				(
+   					type = submit
+   					displayname = "Submit"
+				)
+				Reset
+				(
+   					type = reset
+   					displayname = "Reset"
+				)
+			}
+		}
+		form Generate
+		{
+			success message = "Id Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Persons_ID
+			(
+				type = number
+				displayname = "Persons ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form String_generate
+		{
+			displayname = "String generate"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Reg_No
+			(
+    			type = text
+				displayname = "Reg No"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Names
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+	     			 visibility = false
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Unique_ID
+		{
+			displayname = "Unique ID"
+			success message = "Unique Id Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Generated_ID
+			(
+    			type = text
+				displayname = "Generated ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Type_field
+			(
+				type = picklist
+				displayname = "Type"
+				maxchar = 100
+				values = {"PLATINUM","GOLD","SILVER"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_generate
+		{
+			displayName = "All Generate"
+			show all rows from Generate    
+			(
+				Persons_ID as "Persons ID"
+				Name
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+			)
+		}
+		default list String_generate_Report
+		{
+			displayName = "String generate Report"
+			show all rows from String_generate    
+			(
+				Name
+				Reg_No as "Reg No"
+				Names 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+			)
+		}
+		default list All_Unique_Ids
+		{
+			displayName = "All Unique Ids"
+			show all rows from Unique_ID    
+			(
+				Name
+				Generated_ID as "Generated ID"
+				Type_field as "Type"
+			)
+		}
+		default list Auto_NUmber_String_Report
+		{
+			displayName = "Auto NUmber / String Report"
+			show all rows from Auto_NUmber_String    
+			(
+				Auto_Number as "Auto Number"
+				Date_field as "Date"
+				Single_Line as "Single Line"
+			)
+		}
+	}
+	pages
+	{
+		page Pages
+		{
+			displayname = "Pages"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<dsp id='html_snippet' elementName='HTML Snippet'\n bgColor=\"#FFFFFF\" \n>\n\t<![CDATA[htmlpage html_snippet()\ncontent\n&lt;%{\n\t%&gt;\n&lt;div elName=&apos;zc-component&apos; formLinkName=&apos;Copy_of_Generate&apos; params=&apos;zc_Header=false&amp;amp;zc_SuccMsg=Data Added Successfully!&amp;amp;zc_SubmitVal=Submit&amp;amp;zc_ResetVal=Reset&apos;&gt;Loading Form...&lt;\/div&gt;\n&lt;div elName=&apos;zc-component&apos;Name =&apos;Karthi&apos; viewLinkName=&apos;All_generate&apos; params=&apos;zc_Header=true&apos;&gt;Loading View...&lt;\/div&gt;\n&lt;%\n\n}%&gt;]]>\n<\/dsp>\n<\/column>\n<\/row>\n<\/layout>\n<\/zml>"
+		}
+		page Testing
+		{
+			displayname = "Testing"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<dsp id='html_snippet1' elementName='HTML Snippet'\n bgColor=\"#FFFFFF\" \n>\n\t<![CDATA[htmlpage html_snippet1()\ncontent\n&lt;%{\n\t%&gt;\n&lt;div elName=&apos;zc-component&apos; formLinkName=&apos;Copy_of_String_generate&apos; params=&apos;zc_Header=false&amp;amp;zc_SuccMsg=Data Added Successfully!&amp;amp;zc_SubmitVal=Submit&amp;amp;zc_ResetVal=Reset&apos;&gt;Loading Form...&lt;\/div&gt;\n&lt;div elName=&apos;zc-component&apos; name=&apos;Vicky&apos; viewLinkName=&apos;String_generate_Report&apos; params=&apos;zc_Header=true&apos;&gt;Loading View...&lt;\/div&gt;\n&lt;%\n\n}%&gt;]]>\n<\/dsp>\n<\/column>\n<\/row>\n<\/layout>\n<\/zml>"
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			generate_ID as "generate ID"
+			{
+				type =  form
+				form = Generate
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetchid = Generate[ID != null].count(ID);
+										num = fetchid + 1;
+										input.Persons_ID = num;
+						)
+					}
+				}
+
+			}
+			String_with_ID as "String with ID"
+			{
+				type =  form
+				form = String_generate
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetchh = String_generate[ID != null].count(ID);
+										num = fetchh + 1;
+										input.Reg_No = " STUD - " + num;
+						)
+					}
+				}
+
+			}
+			Generate_Unique_ID as "Generate Unique ID"
+			{
+				type =  form
+				form = Unique_ID
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// // connect = Unique_ID[ID != null].count(ID);
+										// // num = connect + 1;
+										// // input.Generated_ID = " - " + num;
+										// if(input.Type_field == "PLATINUM")
+										// {
+										// 	connect = Unique_ID[ID != null].count(ID);
+										// 	num1 = connect + 1;
+										// 	input.Generated_ID = " PLA - " + num1;
+										// }
+										// else if(input.Type_field == "GOLD")
+										// {
+										// 	connect1 = Unique_ID[ID != null].count(ID);
+										// 	num = connect1 + 1;
+										// 	input.Generated_ID = " GOL - " + num;
+										// }
+										// else
+										// {
+										// 	connect2 = Unique_ID[ID != null].count(ID);
+										// 	num2 = connect2 + 1;
+										// 	input.Generated_ID = " SIL - " + num2;
+										// }
+						)
+					}
+				}
+
+			}
+			Generate_ID_Type as "Generate ID Type"
+			{
+				type =  form
+				form = Unique_ID
+				record event = on add
+
+				on user input of Type_field
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetchh = input.Type_field;
+										suite = fetchh.subString(0,1).toUpperCase();
+										max = Unique_ID[Type_field == fetchh].count();
+										cal = (1 + max).tostring();
+										input.Generated_ID = suite + " - " + cal;
+						)
+					}
+				}
+
+			}
+			Auto_Number_with_String as "Auto Number with String"
+			{
+				type =  form
+				form = Auto_NUmber_String
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Single_Line = "STUD" + "_" + input.Date_field.getYear() + "_" + input.Date_field.getMonth() + "_" + input.Auto_Number;
+						)
+					}
+				}
+
+			}
+			hide as "hide"
+			{
+				type =  form
+				form = Generate
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Persons_ID;
+					}
+				}
+
+			}
+			testing as "testing"
+			{
+				type =  form
+				form = Copy_of_Generate
+				record event = on add
+
+				on user input of Generate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											openUrl("#Report:All_generate?zc_LoadIn=embed-Karthi&Name=" + input.Generate.Name,"same window");
+						)
+					}
+				}
+
+			}
+			testing1 as "testing"
+			{
+				type =  form
+				form = Copy_of_String_generate
+				record event = on add
+
+				on user input of String_generate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// bothName = input.String_generate.Names.first_name+" "+input.String_generate.Names.last_name;
+										// fetching = String_generate[Names.first_name == input.String_generate.Names.first_name];
+										// info fetching;
+										openUrl("#Report:String_generate_Report?zc_LoadIn=embed-Vicky&Names.first_name=" + input.String_generate.Names,"same window");
+										// openUrl("#Report:All_generate?zc_LoadIn=embed-Karthi&Name=" + input.Generate.Name,"same window");
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Auto_NUmber_String
+			{
+				label placement = left
+			}
+			form Copy_of_Generate
+			{
+				label placement = left
+			}
+			form Copy_of_String_generate
+			{
+				label placement = left
+			}
+			form Generate
+			{
+				label placement = left
+			}
+			form String_generate
+			{
+				label placement = left
+			}
+			form Unique_ID
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_generate
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Persons_ID as "Persons ID"
+								Name
+								Phone_Number as "Phone"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Persons_ID as "Persons ID"
+								Name
+								Phone_Number as "Phone"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report String_generate_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								Reg_No as "Reg No"
+								Names
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								Reg_No as "Reg No"
+								Names
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Unique_Ids
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								Generated_ID as "Generated ID"
+								Type_field as "Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								Generated_ID as "Generated ID"
+								Type_field as "Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Auto_NUmber_String_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Auto_Number as "Auto Number"
+								Date_field as "Date"
+								Single_Line as "Single Line"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Auto_Number as "Auto Number"
+								Date_field as "Date"
+								Single_Line as "Single Line"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Ids
+				{
+					displayname = "Ids"
+					icon = "users-2-contacts-45"
+					form  Generate
+					{
+						icon = "users-2-contacts-45"
+					}
+					report All_generate
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section String_generate
+				{
+					displayname = "String generate"
+					icon = "media-2-sound-wave"
+					form  String_generate
+					{
+						icon = "media-2-sound-wave"
+					}
+					report String_generate_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Unique_Ids
+				{
+					displayname = "Unique Ids"
+					icon = "users-2-contacts-45"
+					form  Unique_ID
+					{
+						icon = "users-2-contacts-45"
+					}
+					report All_Unique_Ids
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Auto_NUmber_String
+				{
+					displayname = "Auto NUmber / String"
+					icon = "tech-desktop"
+					form  Auto_NUmber_String
+					{
+						icon = "tech-desktop"
+					}
+					report Auto_NUmber_String_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Pages
+				{
+					displayname = "Pages"
+					icon = "media-1-layers"
+					page Pages
+					{
+						icon = "media-1-layers"
+					}
+					page Testing
+					{
+						icon = "education-flask"
+					}
+				}
+				section Copy_of_Generate
+				{
+					displayname = "Copy of Generate"
+					icon = "tech-print-round"
+					form  Copy_of_Generate
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Copy_of_String_generate
+				{
+					displayname = "Copy of String generate"
+					icon = "shopping-mobile-touch"
+					form  Copy_of_String_generate
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Auto_NUmber_String
+			{
+				label placement = auto
+			}
+			form Copy_of_Generate
+			{
+				label placement = auto
+			}
+			form Copy_of_String_generate
+			{
+				label placement = auto
+			}
+			form Generate
+			{
+				label placement = auto
+			}
+			form String_generate
+			{
+				label placement = auto
+			}
+			form Unique_ID
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = blue
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Auto_NUmber_String
+			{
+				label placement = auto
+			}
+			form Copy_of_Generate
+			{
+				label placement = auto
+			}
+			form Copy_of_String_generate
+			{
+				label placement = auto
+			}
+			form Generate
+			{
+				label placement = auto
+			}
+			form String_generate
+			{
+				label placement = auto
+			}
+			form Unique_ID
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = blue
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

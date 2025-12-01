@@ -1,0 +1,2646 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:07:55
+ * Version      : 1.0
+ */
+ application "Asset Tracking Management"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Asset_Master
+		{
+			displayname = "Asset Master"
+			captcha = true
+			success message = "Asset Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Barcode
+			(
+				type = barcode
+				value = "${Asset_Name}"
+				barcode type = "Code-128"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Company_Name
+			(
+    			type = text
+				displayname = "Company Name"
+				initial value = "ZappyWorks"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Asset_ID
+			(
+    			type = text
+				displayname = "Asset ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Asset_Name
+			(
+    			type = text
+				displayname = "Asset Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Date_of_Buy
+			(
+    			type = date
+				displayname = "Date of Buy"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Asset_Status
+			(
+				type = picklist
+				displayname = "Asset Status"
+				maxchar = 100
+				values = {"Pending","Buy","Cancelled"}
+				initial value = "Pending"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Price
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Quantity
+			(
+				type = number
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Grand_Total
+			(
+				displayname = "Grand Total"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Asset_Image
+			(
+    			type = image
+				displayname = "Asset Image"
+				source  = file
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Copy_of_Asset_Master
+		{
+			displayname = "Copy of Asset Master"
+			store data in zc = false
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Asset_ID
+			(
+				type = picklist	
+				displayname = "Asset ID"
+				values  = Asset_Master.ID
+    			displayformat = [Asset_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+		}
+		form Existing_Form
+		{
+			displayname = "Existing Form"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Asset_Name
+			(
+				type = picklist	
+				displayname = "Asset Name"
+				values  = Asset_Master.ID
+    			displayformat = [Asset_ID + " - " + Asset_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Price
+			(
+				type = INR
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Quantity
+			(
+				type = number
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = small
+			)
+			Total
+			(
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Sales_Master
+		{
+			displayname = "Sales Master"
+			captcha = true
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			plain
+			(
+    			type = plaintext
+				value = "<div><span class=\"size\" style=\"font-size: 32px\">​</span><span class=\"size\" style=\"font-size: 24px\">These Products are Second Hand</span><br /></div>"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Customer_ID
+			(
+    			type = text
+				displayname = "Customer ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Customer_Name
+			(
+    			type = name
+				displayname = "Customer Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Customer_Phone
+			(
+    			type = phonenumber
+				displayname = "Customer Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Sales_Date
+			(
+    			type = date
+				displayname = "Sales Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			must have Customer_Email
+			(
+    			type = email
+				displayname = "Customer Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 2   
+				width = medium
+				personal data = true
+			)
+			Products
+			(
+				type = grid
+				values  = Existing_Form.ID
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Grand_Total
+			(
+				displayname = "Grand Total"
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Transaction_Master
+		{
+			displayname = "Transaction Master"
+			success message = "Transaction Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Asset_Name
+			(
+    			type = text
+				displayname = "Asset Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Date_of_Buy
+			(
+    			type = date
+				displayname = "Date of Buy"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Quantity
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Price
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Asset_Status
+			(
+				type = picklist
+				displayname = "Asset Status"
+				maxchar = 100
+				values = {"Buy","Cancelled"}
+				initial value = "Buy"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Vendors
+		{
+			success message = "Vendor Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Vendor_name
+			(
+    			type = name
+				displayname = "Vendor name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Vendor_Phone
+			(
+    			type = phonenumber
+				displayname = "Vendor Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Vendor_Email
+			(
+    			type = email
+				displayname = "Vendor Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Asset_Name
+			(
+    			type = text
+				displayname = "Asset Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Price
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Quantity
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Grand_Total
+			(
+				displayname = "Grand Total"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Contact_ID
+			(
+    			type = text
+				displayname = "Contact ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Asset_Masters
+		{
+			displayName = "All Asset Masters"
+			show all rows from Asset_Master    
+			(
+				Asset_Name as "Asset Name"
+				Asset_ID as "Asset ID"
+				Auto_Number as "Auto Number"
+				Barcode
+				Quantity
+				Price
+				Date_of_Buy as "Date of Buy"
+				Asset_Status as "Asset Status"
+				Company_Name as "Company Name"
+				Grand_Total as "Grand Total"
+				Asset_Image as "Asset Image"
+				custom action "Update Quantity"
+				(
+	  			workflow = update_stock
+				show action in edit record menu = true
+				column header = "Update Quantity"
+				condition = (Quantity < 5)
+				confirmation before execution
+				(
+					message for individual record = "Execute the Update Stock action for this record?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+			)
+		}
+		default list All_Transaction_Masters
+		{
+			displayName = "All Transaction Masters"
+			show all rows from Transaction_Master    
+			(
+				Asset_Name as "Asset Name"
+				Date_of_Buy as "Date of Buy"
+				Price
+				Quantity
+				Asset_Status as "Asset Status"
+			)
+		}
+		kanban Status_View
+		{
+			displayName = "Status View"
+			show all rows from Asset_Master    
+			(
+				Barcode
+				Auto_Number as "Auto Number"
+				Company_Name as "Company Name"
+				Asset_ID as "Asset ID"
+				Asset_Name as "Asset Name"
+				Date_of_Buy as "Date of Buy"
+				Asset_Status as "Asset Status"
+				Price
+				Quantity
+				Grand_Total as "Grand Total"
+				Asset_Image as "Asset Image"
+			)
+			options
+			(
+	 			display field = Asset_Status
+	 		)
+		}
+		calendar Asset_Buy_Date
+		{
+			displayName = "Asset Buy Date"
+			show all rows from Asset_Master    
+			(
+				Barcode
+				Auto_Number as "Auto Number"
+				Company_Name as "Company Name"
+				Asset_ID as "Asset ID"
+				Asset_Name as "Asset Name"
+				Date_of_Buy as "Date of Buy"
+				Asset_Status as "Asset Status"
+				Price
+				Quantity
+				Grand_Total as "Grand Total"
+				Asset_Image as "Asset Image"
+			)
+			options
+			(
+				display type = month
+				week start day = sunday
+				display field = Asset_Name
+				start date = Date_of_Buy
+				default date 
+				(
+	    			day   = Today
+	    			month = Currentmonth
+	    			year  = Currentyear
+				)
+			)
+		}
+		default list All_Vendors
+		{
+			displayName = "All Vendors"
+			show all rows from Vendors    
+			(
+				Asset_Name as "Asset Name"
+				Quantity
+				Price
+				Vendor_name  as "Vendor name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Vendor_Email as "Vendor Email"
+				Vendor_Phone as "Vendor Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Grand_Total as "Grand Total"
+				Contact_ID as "Contact ID"
+			)
+		}
+		default list Sales_Master_Report
+		{
+			displayName = "Sales Master Report"
+			show all rows from Sales_Master    
+			(
+				Customer_Name  as "Customer Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Customer_Email as "Customer Email"
+				Customer_Phone as "Customer Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Customer_ID as "Customer ID"
+				Auto_Number as "Auto Number"
+				Sales_Date as "Sales Date"
+				Grand_Total as "Grand Total"
+			)
+		}
+		default list Existing_Form_Report
+		{
+			displayName = "Existing Form Report"
+			show all rows from Existing_Form    
+			(
+				Asset_Name as "Asset Name"
+				Quantity
+				Price
+				Total
+			)
+		}
+		pivotchart Pivot_chart
+		{ 
+			displayname = "Pivot chart"
+						report properties
+			(
+				records displayed = all_records
+				allow export = false
+				allow drilldown and view underlying data = false
+		
+			)
+
+			based on Autoview_1763366465963_Asset_Master
+				show all rows from Asset_Master
+				(
+			Auto_Number  as "Auto Number"
+			Company_Name  as "Company Name"
+			Asset_ID  as "Asset ID"
+			Asset_Name  as "Asset Name"
+			Date_of_Buy  as "Date of Buy"
+			Asset_Status  as "Asset Status"
+			Price 
+			Quantity 
+			Grand_Total  as "Grand Total"
+				)
+		}
+		pivotchart Pivot_table
+		{ 
+			displayname = "Pivot table"
+						report properties
+			(
+				records displayed = all_records
+				allow export = false
+				allow drilldown and view underlying data = false
+		
+			)
+
+			based on Autoview_1763366572266_Transaction_Master
+				show all rows from Transaction_Master
+				(
+			Asset_Name  as "Asset Name"
+			Date_of_Buy  as "Date of Buy"
+			Quantity 
+			Price 
+			Asset_Status  as "Asset Status"
+				)
+		}
+	}
+	pages
+	{
+		page DashBoard
+		{
+			displayname = "DashBoard"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\twidth = '45%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '24px'\n\tbold = 'true' \n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Asset Tracking Management'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc><pc \n\t\tpaddingTop = '17px'\n\tpaddingLeft = '17px'\n\tpaddingRight = '0px'\n\tpaddingBottom = '17px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\twidth = '13%'\n\t\thAlign = 'center'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<button \n\t\tmargin = '0px'\n\tpaddingTop = '12px'\n\tpaddingLeft = '15px'\n\tpaddingRight = '15px'\n\tpaddingBottom = '12px'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'Sales_Master_Report'\n\t\ttarget = 'new-window'\n\tcolor = '#FFFFFF'\n\tsize = '16px'\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\ttext ='Sales'\n\t\tbgColor = 'theme'\n\t\tcornerRadius = '60px' \n\/>\n<\/pc>\n<\/pr>\n<\/pc><pc \n\t\tpaddingTop = '17px'\n\tpaddingLeft = '17px'\n\tpaddingRight = '0px'\n\tpaddingBottom = '17px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Vendors'\n\t\ttarget = 'popup'\n    borderColor = '#444444'\n    borderWidth = '0px'\n\t\twidth = '13%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n    \tcornerRadius = '0px'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<button \n\t\tmargin = '0px'\n\tpaddingTop = '12px'\n\tpaddingLeft = '15px'\n\tpaddingRight = '15px'\n\tpaddingBottom = '12px'\n\n\tcolor = '#FFFFFF'\n\tsize = '16px'\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\ttext ='Vendors'\n\t\tbgColor = 'theme'\n\t\tcornerRadius = '60px' \n\/>\n<\/pc>\n<\/pr>\n<\/pc><pc \n\t\tpadding = '17px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\twidth = '13%'\n\t\thAlign = 'center'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<button \n\t\tmargin = '0px'\n\tpaddingTop = '12px'\n\tpaddingLeft = '15px'\n\tpaddingRight = '15px'\n\tpaddingBottom = '12px'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Asset_Masters'\n\t\ttarget = 'popup'\n\tcolor = '#FFFFFF'\n\tsize = '16px'\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\ttext ='Asset Master'\n\t\tbgColor = 'theme'\n\t\tcornerRadius = '60px' \n\/>\n<\/pc>\n<\/pr>\n<\/pc><pc \n\t\tpaddingTop = '17px'\n\tpaddingLeft = '0px'\n\tpaddingRight = '17px'\n\tpaddingBottom = '17px'\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\n\t\twidth = '16%'\n\t\thAlign = 'center'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<button \n\t\tmargin = '0px'\n\tpaddingTop = '12px'\n\tpaddingLeft = '15px'\n\tpaddingRight = '15px'\n\tpaddingBottom = '12px'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Transaction_Masters'\n\t\ttarget = 'popup'\n\tcolor = '#FFFFFF'\n\tsize = '16px'\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\ttext ='Transaction Master'\n\t\tbgColor = 'theme'\n\t\tcornerRadius = '60px' \n\/>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='25%'\n   \t>\n\t<panel elementName='Panel 1'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#FF4C2F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Asset_Master.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Asset'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column><column\n   \t\t width='25%'\n   \t>\n\t<panel elementName='Panel 4'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#FF4C2F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Sales_Master.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Customers'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column><column\n   \t\t width='25%'\n   \t>\n\t<panel elementName='Panel 2'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#FF4C2F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'COMMA'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Transaction_Master.Price.sum'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Price'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column><column\n   \t\t width='25%'\n   \t>\n\t<panel elementName='Panel 3'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#FF4C2F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Vendors.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Vendors'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='50%'\n   \t>\n\t<report \n\telementName='Report'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'Pivot_chart'\n\t\n\t\tiszreport = 'true'\n\theightType = 'custom'\n\theightValue = '150'\n\n\/>\n<\/column><column\n   \t\t width='50%'\n   \t>\n\t<report \n\telementName='Report 1'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'Pivot_table'\n\t\n\t\tiszreport = 'true'\n\theightType = 'auto'\n\theightValue = '700'\n\n\/>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<dsp id='html_snippet' elementName='HTML Snippet'\n bgColor=\"#FFFFFF\" \n>\n\t<![CDATA[htmlpage html_snippet()\ncontent\n&lt;%{\n\t%&gt;\n&lt;div elName=&apos;zc-component&apos; formLinkName=&apos;Copy_of_Asset_Master&apos; params=&apos;zc_Header=false&amp;amp;zc_SuccMsg=Data Added Successfully!&amp;amp;zc_SubmitVal=Submit&amp;amp;zc_ResetVal=Reset&apos;&gt;Loading Form...&lt;\/div&gt;\n&lt;div elName=&apos;zc-component&apos;name=&apos;vicky&apos; viewLinkName=&apos;All_Asset_Masters&apos; params=&apos;zc_Header=true&apos;&gt;Loading View...&lt;\/div&gt;\n&lt;%\n\n}%&gt;]]>\n<\/dsp>\n<\/column>\n<\/row>\n<\/layout>\n<\/zml>"
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			hide_and_disable as "hide and disable"
+			{
+				type =  form
+				form = Asset_Master
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Asset_ID,Asset_Status;
+					}
+					actions 
+					{
+						disable Company_Name,Grand_Total;
+					}
+				}
+
+			}
+			disable_in_condition as "disable in condition"
+			{
+				type =  form
+				form = Asset_Master
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// disable Price;
+						)
+					}
+				}
+
+			}
+			calculate_price as "calculate price"
+			{
+				type =  form
+				form = Asset_Master
+				record event = on add or edit
+
+				on user input of Price
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Quantity = null;
+										input.Grand_Total = null;
+										if(input.Price != null)
+										{
+											if(input.Price < 1)
+											{
+												alert "Please Enter Valid Price";
+												input.Price = null;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			Calculate_price1 as "Calculate price"
+			{
+				type =  form
+				form = Asset_Master
+				record event = on add or edit
+
+				on user input of Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Quantity != null)
+										{
+											if(input.Quantity < 1)
+											{
+												alert "Please Enter VAlid Quantity";
+												input.Quantity = null;
+											}
+											else if(input.Quantity > 0 && input.Price > 0)
+											{
+												input.Grand_Total = input.Quantity * input.Price;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			Asset_ID as "Asset ID"
+			{
+				type =  form
+				form = Asset_Master
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Asset_ID = "ASSET" + "_" + input.Date_of_Buy.getMonth() + "_" + input.Date_of_Buy.getYear() + "_" + input.Auto_Number;
+										inventory = Map();
+										inventory.put("name",input.Asset_Name);
+										response = invokeurl
+										[
+											url :"https://www.zohoapis.in/inventory/v1/items?organization_id=60048356080"
+											type :POST
+											parameters:inventory.toString()
+											connection:"zoho_oauth_connection1"
+										];
+						)
+					}
+				}
+
+			}
+			add_folder as "add folder"
+			{
+				type =  form
+				form = Asset_Master
+				record event = on add or edit
+
+				on user input of Date_of_Buy
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											//  data: {
+										//       attributes: {
+										//          name: "Collection",
+										//          customized: "true",
+										//          parent_id: "0nk78318a1771da934f22939e4a00d8aab225"
+										//       },
+										//       type: "files"
+										//    }
+										// createfolder=Map();
+										// createfolder.put("name", "Asset");
+										// createfolder.put("customized", "true");
+										// createfolder.put("parent_id", "rtinp0bbc1fdabe544a7eb1e2cb1c21e159c6");
+										// attmap=Map();
+										// attmap.put("attributes", createfolder);
+										// attmap.put("type", "files");
+										// data=Map();
+										// data.put("data", attmap);
+										// response = invokeUrl
+										// [
+										// 	url: "https://www.zohoapis.in/workdrive/api/v1/files"
+										// 	type: POST
+										// 	parameters: data.toString()
+										// 	connection: "zoho_oauth_connection1"
+										// ];
+										// info response ;
+						)
+					}
+				}
+
+			}
+			disable as "disable"
+			{
+				type =  form
+				form = Transaction_Master
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Asset_Name,Asset_Status,Date_of_Buy,Price,Quantity;
+					}
+				}
+
+			}
+			status_change as "status change"
+			{
+				type =  form
+				form = Asset_Master
+				record event = on add or edit
+
+				on validate
+				{
+				}
+
+			}
+			inventory_integrate as "inventory integrate"
+			{
+				type =  form
+				form = Asset_Master
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// inventory = Map();
+										// inventory.put("name",input.Asset_Name);
+										// response = invokeurl
+										// [
+										// 	url :"https://www.zohoapis.in/inventory/v1/items?organization_id=60048356080"
+										// 	type :POST
+										// 	parameters:inventory.toString()
+										// 	connection:"zoho_oauth_connection1"
+										// ];
+										// info response;
+						)
+					}
+				}
+
+			}
+			price as "price"
+			{
+				type =  form
+				form = Vendors
+				record event = on add or edit
+
+				on user input of Price
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Quantity = null;
+										input.Grand_Total = null;
+										if(input.Price != null)
+										{
+											if(input.Price < 1)
+											{
+												alert "Please Enter Valid Price";
+												input.Price = null;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			quantity as "quantity"
+			{
+				type =  form
+				form = Vendors
+				record event = on add or edit
+
+				on user input of Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Quantity != null)
+										{
+											if(input.Quantity < 1)
+											{
+												alert "Please Enter VAlid Quantity";
+												input.Quantity = null;
+											}
+											else if(input.Quantity > 0 && input.Price > 0)
+											{
+												input.Grand_Total = input.Quantity * input.Price;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			disable1 as "disable"
+			{
+				type =  form
+				form = Vendors
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Grand_Total,Asset_Name;
+					}
+					actions 
+					{
+						hide Contact_ID;
+					}
+				}
+
+			}
+			sendmail as "sendmail"
+			{
+				type =  form
+				form = Vendors
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											sendmail
+										[
+											from :zoho.loginuserid
+											to :input.Vendor_Email
+											subject :"Thanks for giving the collection Sir / madam"
+											message :""
+										]
+										fetch_data = Asset_Master[Asset_Name == input.Asset_Name];
+										fetch_data.Grand_Total=input.Grand_Total + fetch_data.Grand_Total;
+										fetch_data.Quantity=input.Quantity + fetch_data.Quantity;
+										openUrl("#Script:page.parent.refresh","parent window");
+										one = Map();
+										one.put("contact_name",input.Vendor_name);
+										response = invokeurl
+										[
+											url :"https://www.zohoapis.in/inventory/v1/contacts?organization_id=60048356080"
+											type :POST
+											parameters:one.toString()
+											connection:"zoho_oauth_connection1"
+										];
+										// info response;
+										input.Contact_ID = response.get("contact").get("contact_id");
+										two = Map();
+										two.put("customer_id",input.Contact_ID);
+										three = Map();
+										three.put("name",input.Asset_Name);
+										three.put("rate",input.Price);
+										three.put("quantity",input.Quantity);
+										four = List();
+										four.add(three);
+										two.put("line_items",four);
+										var = invokeurl
+										[
+											url :"https://www.zohoapis.in/inventory/v1/invoices?organization_id=60048356080"
+											type :POST
+											parameters:two.toString()
+											connection:"zoho_oauth_connection1"
+										];
+										// info var;
+										// c=var.get("invoice").get("invoice_id");
+										// ab=List();
+										// ab.add(input.Vendor_Email);
+										// abc=Map();
+										// abc.put("to_mail_ids", ab);
+										// mail = invokeUrl
+										// [
+										// 	url: "https://www.zohoapis.in/inventory/v1/invoices/"+c+"/email?organization_id=60048356080"
+										// 	type: POST
+										// 	parameters: abc
+										// 	connection: "zoho_oauth_connection1"
+										// ];
+										// info mail ;
+						)
+					}
+				}
+
+			}
+			embed as "embed"
+			{
+				type =  form
+				form = Copy_of_Asset_Master
+				record event = on add
+
+				on user input of Asset_ID
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											openUrl("#Report:All_Asset_Masters?zc_LoacIn=embed-vicky&Asset_ID=" + input.Asset_ID.Asset_ID,"popup window");
+						)
+					}
+				}
+
+			}
+			test as "test"
+			{
+				type =  form
+				form = Asset_Master
+				record event = on edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Asset_Status == "a")
+										{
+										}
+										// else if (input.Asset_Status == "Buy") 
+										// {
+										// 	if (input.Asset_Status == "Pending") 
+										//     {
+										// 		cancel submit;
+										//     }
+										// }
+										else
+										{
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			integrate as "integrate"
+			{
+				type =  form
+				form = Vendors
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// one = Map();
+										// one.put("contact_name",input.Vendor_name);
+										// response = invokeurl
+										// [
+										// 	url :"https://www.zohoapis.in/inventory/v1/contacts?organization_id=60048356080"
+										// 	type :POST
+										// 	parameters:one.toString()
+										// 	connection:"zoho_oauth_connection1"
+										// ];
+										// // info response;
+										// a = response.get("contact").get("contact_id");
+										// two = Map();
+										// two.put("customer_id",a);
+										// three = Map();
+										// three.put("name",input.Asset_Name);
+										// three.put("rate",input.Price);
+										// three.put("quantity",input.Quantity);
+										// four = List();
+										// four.add(three);
+										// two.put("line_items",four);
+										// var = invokeurl
+										// [
+										// 	url :"https://www.zohoapis.in/inventory/v1/invoices?organization_id=60048356080"
+										// 	type :POST
+										// 	parameters:two.toString()
+										// 	connection:"zoho_oauth_connection1"
+										// ];
+										// // info var;
+										// // c=var.get("invoice").get("invoice_id");
+										// // ab=List();
+										// // ab.add(input.Vendor_Email);
+										// // abc=Map();
+										// // abc.put("to_mail_ids", ab);
+										// // mail = invokeUrl
+										// // [
+										// // 	url: "https://www.zohoapis.in/inventory/v1/invoices/"+c+"/email?organization_id=60048356080"
+										// // 	type: POST
+										// // 	parameters: abc
+										// // 	connection: "zoho_oauth_connection1"
+										// // ];
+										// // info mail ;
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											one = Map();
+										one.put("Deal_Name",input.Vendor_name);
+										one.put("Stage","Paid");
+										one.put("Pipeline","Standard (Standard)");
+										two = List();
+										two.add(one);
+										three = Map();
+										three.put("data",two);
+										response = invokeurl
+										[
+											url :"https://www.zohoapis.in/crm/v8/Deals"
+											type :POST
+											parameters:three.toString()
+											connection:"zohocrm_connection"
+										];
+										info response;
+						)
+					}
+				}
+
+			}
+			restrict as "restrict"
+			{
+				type =  form
+				form = Transaction_Master
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											alert "this Form is not for accesing";
+										openUrl("#Report:All_Transaction_Masters","same window");
+						)
+					}
+				}
+
+			}
+			diable as "diable"
+			{
+				type =  form
+				form = Existing_Form
+				record event = on add or edit
+
+				field rules
+				{
+				}
+
+			}
+			disable2 as "disable"
+			{
+				type =  form
+				form = Sales_Master
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											disable Products.Price;
+										disable Products.Total;
+										disable Products.Quantity;
+						)
+					}
+				}
+
+			}
+			disable3 as "disable"
+			{
+				type =  form
+				form = Sales_Master
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Customer_ID;
+					}
+					actions 
+					{
+						disable Sales_Date,Grand_Total;
+					}
+				}
+
+			}
+			ui_add as "ui.add"
+			{
+				type =  form
+				form = Sales_Master
+				record event = on add or edit
+
+				on add row of Products
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetch_data = Asset_Master[ID != null].ID.getAll();
+										var = input.Products.Asset_Name.getall();
+										fetch_data.removeAll(var);
+										row.Asset_Name:ui.add(fetch_data);
+						)
+					}
+				}
+
+			}
+			amount as "amount"
+			{
+				type =  form
+				form = Sales_Master
+				record event = on add or edit
+
+				on user input of Products.Asset_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											disable row.Quantity;
+										row.Price=null;
+										if(row.Asset_Name != null)
+										{
+											fetch_data = Asset_Master[ID == row.Asset_Name];
+											row.Price=fetch_data.Price;
+											enable row.Quantity;
+										}
+						)
+					}
+				}
+
+			}
+			calculate as "calculate"
+			{
+				type =  form
+				form = Sales_Master
+				record event = on add or edit
+
+				on user input of Products.Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											row.Total=null;
+										input.Grand_Total = 0;
+										fetch_data = Asset_Master[ID == row.Asset_Name];
+										if(row.Quantity > fetch_data.Quantity || row.Quantity < 1)
+										{
+											alert "Please Enter Below Quantity : " + fetch_data.Quantity;
+											row.Quantity=0;
+										}
+										if(row.Quantity != null)
+										{
+											a = row.Quantity * row.Price;
+											row.Total=row.Quantity * row.Price;
+										}
+										for each  i in input.Products
+										{
+											input.Grand_Total = input.Grand_Total + i.Total;
+										}
+						)
+					}
+				}
+
+			}
+			ID as "ID"
+			{
+				type =  form
+				form = Sales_Master
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Customer_ID = "CUST" + "_" + input.Sales_Date.getYear() + "_" + input.Auto_Number;
+										for each  a in input.Products
+										{
+											fetch_data = Asset_Master[ID == a.Asset_Name];
+											fetch_data.Quantity=fetch_data.Quantity - a.Quantity;
+										}
+						)
+					}
+				}
+
+			}
+			grand as "grand"
+			{
+				type =  form
+				form = Sales_Master
+				record event = on add or edit
+
+				on user input of Products.Total
+				{
+				}
+
+			}
+			deletion as "deletion"
+			{
+				type =  form
+				form = Sales_Master
+				record event = on add or edit
+
+				on delete row of Products
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Grand_Total = input.Grand_Total - row.Total;
+						)
+					}
+				}
+
+			}
+			test1 as "test"
+			{
+				type =  form
+				form = Existing_Form
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											alert "You are not Able to Access this Form";
+										openUrl("#Report:Existing_Form_Report?","same window");
+						)
+					}
+				}
+
+			}
+			validation as "validation"
+			{
+				type =  form
+				form = Sales_Master
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Grand_Total == 0)
+										{
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+		approval
+		{
+			Approve_asset as "Approve asset"
+			{
+				type =  approval
+				form = Asset_Master
+				display fields = [Auto_Number,Company_Name,Asset_ID,Date_of_Buy,Asset_Status,Quantity,Price]
+				on start
+				{
+				}
+				on level 1
+				{
+					on approve 
+					{
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been approved."
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							input.Asset_Status = "Buy";
+						)
+						}
+						actions 
+						{
+						on load
+						(
+							createfolder = zoho.workdrive.createFolder(input.Date_of_Buy.toString("YYYY"),"sumavbb3a89df7c0f4bebb4beefa08536d27e","zoho_oauth_connection1");
+												assetadd = createfolder.get("data").get("id");
+												asset = zoho.workdrive.uploadFile(input.Asset_Image,assetadd,input.Asset_Image,false,"zoho_oauth_connection1");
+												// var = today.toString("YYYY");
+												// if(input.Date_of_Buy.toString("YYYY") == var)
+												// {
+												// 	asset = zoho.workdrive.uploadFile(input.Asset_Image,assetadd,input.Asset_Image,false,"zoho_oauth_connection1");
+												// }
+												// else
+												// {
+												// 	createfolder = zoho.workdrive.createFolder(input.Date_of_Buy.toString("YYYY"),"sumavbb3a89df7c0f4bebb4beefa08536d27e","zoho_oauth_connection1");
+												// 	assetadd = createfolder.get("data").get("id");
+												// 	asset = zoho.workdrive.uploadFile(input.Asset_Image,assetadd,input.Asset_Image,false,"zoho_oauth_connection1");
+												// }
+						)
+						}
+						actions 
+						{
+						on load
+						(
+							insert into Transaction_Master
+												[
+													Added_User=zoho.loginuser
+													Asset_Status=input.Asset_Status
+													Asset_Name=input.Asset_Name
+													Quantity=input.Quantity
+													Price=input.Grand_Total
+													Date_of_Buy=input.Date_of_Buy
+												]
+						)
+						}
+					}
+					on reject
+					{
+
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been rejected."
+							)
+						}
+						actions 
+						{
+						on load
+						(
+							input.Asset_Status = "Cancelled";
+						)
+						}
+						actions 
+						{
+						on load
+						(
+							insert into Transaction_Master
+												[
+													Added_User=zoho.loginuser
+													Asset_Status=input.Asset_Status
+													Asset_Name=input.Asset_Name
+													Quantity=input.Quantity
+													Price=input.Grand_Total
+													Date_of_Buy=input.Date_of_Buy
+												]
+						)
+						}
+					}
+				}
+			}
+		}
+
+
+
+		functions
+		{
+			update_stock as "update stock"
+			{
+				type =  functions
+				form = Asset_Master
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						openUrl("#Form:Vendors?Asset_Name=" + input.Asset_Name,"popup window","height=<height>,width=<width>");
+					)
+					}
+				}
+			}
+		}
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	connections
+	{
+		zohocrm_connection
+		(
+			displayname = "ZohoCRM Connection"
+			connector = zohocrm1
+			permissions = {"create_accounts_record","create_campaigns_record","create_cases_record","create_contacts_record","create_deals_record","create_invoices_record","create_leads_record","create_products_record","create_purchase_orders_record","create_quotes_record","create_sales_orders_record","create_solutions_record","create_vendors_record","fetch_accounts_record","fetch_all_accounts_records","fetch_all_campaigns_records","fetch_all_cases_records","fetch_all_contacts_records","fetch_all_deals_records","fetch_all_invoices_records","fetch_all_leads_records","fetch_all_products_records","fetch_all_purchase_orders_records","fetch_all_quotes_records","fetch_all_sales_orders_records","fetch_all_solutions_records","fetch_all_vendors_records","fetch_campaigns_record","fetch_cases_record","fetch_contacts_record","fetch_deals_record","fetch_invoices_record","fetch_leads_record","fetch_products_record","fetch_purchase_orders_record","fetch_quotes_record","fetch_sales_orders_record","fetch_solutions_record","fetch_vendors_record","list_all","search_accounts_record","search_campaigns_record","search_cases_record","search_contacts_record","search_deals_record","search_invoices_record","search_leads_record","search_products_record","search_purchase_orders_record","search_quotes_record","search_sales_orders_record","search_solutions_record","search_vendors_record","sync_accounts_record","sync_campaigns_record","sync_cases_record","sync_contacts_record","sync_deals_record","sync_invoices_record","sync_leads_record","sync_products_record","sync_purchase_orders_record","sync_quotes_record","sync_sales_orders_record","sync_solutions_record","sync_vendors_record","update_accounts_record","update_campaigns_record","update_cases_record","update_contacts_record","update_deals_record","update_invoices_record","update_leads_record","update_products_record","update_purchase_orders_record","update_quotes_record","update_sales_orders_record","update_solutions_record","update_vendors_record"}
+		)
+		zoho_oauth_connection1
+		(
+			displayname = "Zoho OAuth Connection1"
+			connector = zoho_oauth
+			permissions = {"WorkDrive.files.ALL","WorkDrive.files.CREATE","WorkDrive.files.DELETE","WorkDrive.files.READ","WorkDrive.files.UPDATE","WorkDrive.team.ALL","WorkDrive.team.READ","WorkDrive.workspace.ALL","WorkDrive.workspace.CREATE","WorkDrive.workspace.DELETE","ZohoInventory.contacts.CREATE","ZohoInventory.invoices.CREATE","ZohoInventory.items.CREATE","ZohoSign.account.ALL","ZohoSign.documents.ALL"}
+		)
+	}
+	web
+	{
+		forms
+		{
+			form Asset_Master
+			{
+				label placement = left
+			}
+			form Copy_of_Asset_Master
+			{
+				label placement = labelinplace
+			}
+			form Existing_Form
+			{
+				label placement = left
+			}
+			form Sales_Master
+			{
+				label placement = left
+			}
+			form Transaction_Master
+			{
+				label placement = left
+			}
+			form Vendors
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Asset_Masters
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Asset_ID as "Asset ID"
+								Asset_Name as "Asset Name"
+								Date_of_Buy as "Date of Buy"
+								Quantity
+								Price
+								Grand_Total as "Grand Total"
+								Asset_Status as "Asset Status"
+								Asset_Image as "Asset Image"
+								Barcode
+								"Update Quantity"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Asset_Name as "Asset Name"
+								Asset_ID as "Asset ID"
+								Auto_Number as "Auto Number"
+								Barcode
+								Quantity
+								Price
+								Date_of_Buy as "Date of Buy"
+								Asset_Status as "Asset Status"
+								Company_Name as "Company Name"
+								Grand_Total as "Grand Total"
+								Asset_Image as "Asset Image"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Transaction_Masters
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Asset_Name as "Asset Name"
+								Date_of_Buy as "Date of Buy"
+								Quantity
+								Price
+								Asset_Status as "Asset Status"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Asset_Name as "Asset Name"
+								Date_of_Buy as "Date of Buy"
+								Price
+								Quantity
+								Asset_Status as "Asset Status"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Status_View
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								Asset_Name as "Asset Name"
+								Date_of_Buy as "Date of Buy"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Barcode
+								Auto_Number as "Auto Number"
+								Company_Name as "Company Name"
+								Asset_ID as "Asset ID"
+								Asset_Name as "Asset Name"
+								Date_of_Buy as "Date of Buy"
+								Asset_Status as "Asset Status"
+								Price
+								Quantity
+								Grand_Total as "Grand Total"
+								Asset_Image as "Asset Image"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Asset_Buy_Date
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								Auto_Number as "Auto Number"
+								Company_Name as "Company Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Barcode
+								Auto_Number as "Auto Number"
+								Company_Name as "Company Name"
+								Asset_ID as "Asset ID"
+								Asset_Name as "Asset Name"
+								Date_of_Buy as "Date of Buy"
+								Asset_Status as "Asset Status"
+								Price
+								Quantity
+								Grand_Total as "Grand Total"
+								Asset_Image as "Asset Image"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Vendors
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Asset_Name as "Asset Name"
+								Quantity
+								Price
+								Vendor_name as "Vendor name"
+								Vendor_Email as "Vendor Email"
+								Vendor_Phone as "Vendor Phone"
+								Contact_ID as "Contact ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Asset_Name as "Asset Name"
+								Quantity
+								Price
+								Vendor_name as "Vendor name"
+								Vendor_Email as "Vendor Email"
+								Vendor_Phone as "Vendor Phone"
+								Grand_Total as "Grand Total"
+								Contact_ID as "Contact ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Sales_Master_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Customer_ID as "Customer ID"
+								Customer_Name as "Customer Name"
+								Sales_Date as "Sales Date"
+								Customer_Email as "Customer Email"
+								Customer_Phone as "Customer Phone"
+								Grand_Total as "Grand Total"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Customer_Name as "Customer Name"
+								Customer_Email as "Customer Email"
+								Customer_Phone as "Customer Phone"
+								Customer_ID as "Customer ID"
+								Auto_Number as "Auto Number"
+								Sales_Date as "Sales Date"
+								Grand_Total as "Grand Total"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Existing_Form_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Asset_Name as "Asset Name"
+								Quantity
+								Price
+								Total
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Asset_Name as "Asset Name"
+								Quantity
+								Price
+								Total
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Pivot_chart
+			{
+				legend = RIGHT
+			}
+ 
+			report Pivot_table
+			{
+				legend = RIGHT
+			}
+		}
+		menu
+		{
+			unused
+			{
+				form  Asset_Master
+				{
+					icon = "sport-crown"
+				}
+				form  Transaction_Master
+				{
+					icon = "sport-crown"
+				}
+ 
+				report Pivot_table
+				{
+					icon = "sport-crown"
+				}
+ 
+				report Pivot_chart
+				{
+					icon = "sport-crown"
+				}
+				form  Vendors
+				{
+					icon = "shopping-shop-location"
+				}
+				form  Copy_of_Asset_Master
+				{
+					icon = "tech-desktop"
+				}
+				form  Existing_Form
+				{
+					icon = "design-2-form"
+				}
+				form  Sales_Master
+				{
+					icon = "business-businessman-03"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section DashBoard
+				{
+					displayname = "DashBoard"
+					icon = "ui-1-dashboard-half"
+					page DashBoard
+					{
+						icon = "ui-1-dashboard-half"
+					}
+				}
+				section Asset_Masters
+				{
+					displayname = "Asset Masters"
+					icon = "business-building"
+					report All_Asset_Masters
+					{
+						icon = "tech-desktop"
+					}
+					report Status_View
+					{
+						icon = "sport-crown"
+					}
+					report Asset_Buy_Date
+					{
+						icon = "sport-crown"
+					}
+				}
+				section Sales_Master
+				{
+					displayname = "Sales Master"
+					icon = "business-businessman-03"
+					report Sales_Master_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Transaction_Masters
+				{
+					displayname = "Transaction Masters"
+					icon = "shopping-box-3d-67"
+					report All_Transaction_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Existing_Form
+				{
+					displayname = "Existing Form"
+					icon = "design-2-form"
+					report Existing_Form_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Vendors
+				{
+					displayname = "Vendors"
+					icon = "shopping-shop-location"
+					report All_Vendors
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Copy_of_Asset_Master1
+				{
+					displayname = "Copy of Asset Master"
+					icon = "design-artboard"
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Asset_Master
+			{
+				label placement = auto
+			}
+			form Copy_of_Asset_Master
+			{
+				label placement = auto
+			}
+			form Existing_Form
+			{
+				label placement = auto
+			}
+			form Sales_Master
+			{
+				label placement = auto
+			}
+			form Transaction_Master
+			{
+				label placement = auto
+			}
+			form Vendors
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Asset_Master
+			{
+				label placement = auto
+			}
+			form Copy_of_Asset_Master
+			{
+				label placement = auto
+			}
+			form Existing_Form
+			{
+				label placement = auto
+			}
+			form Sales_Master
+			{
+				label placement = auto
+			}
+			form Transaction_Master
+			{
+				label placement = auto
+			}
+			form Vendors
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+	reports configuration
+	{
+	
+		Version = 2000046276057
+		Key     = "Da10nnJqEDbVvgOmfUA9xKpub1EKOGBbAu03r4VG9dPbWP4Fw8sdVUsy8UK3gJzhkhpkT9taGmkBjUjYAd6U84tsagt0v7KvgWpW"
+	}
+}

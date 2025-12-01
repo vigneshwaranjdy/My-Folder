@@ -1,0 +1,1890 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:10:40
+ * Version      : 1.0
+ */
+ application "Mr.Vick Friends Hotel Management"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Amenities
+		{
+			success message = "Amenity Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Amenities
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Customer_Master
+		{
+			displayname = "Customer Master"
+			success message = "Customer Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have unique Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Room_Booking
+		{
+			displayname = "Room Booking"
+			success message = "Room Booking Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Date_field
+			(
+    			type = date
+				displayname = "Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Customer_Name
+			(
+    			type = name
+				displayname = "Customer Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+	     			 visibility = false
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+	     			 visibility = false
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Room_Details
+			(
+				type = grid
+				displayname = "Room Details"
+				values  = Room_Details.ID
+    			bidirectional = Room_Booking
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Grand_Total
+			(
+				displayname = "Grand Total"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form room_change
+		{
+			displayname = "room change"
+			success message = "Room Change Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Booking_Id
+			(
+				type = picklist	
+				displayname = "Booking Id"
+				values  = Room_Booking.ID
+    			displayformat = [ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Room_Details
+		{
+			displayname = "Room Details"
+			success message = "Room Detail Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Room_Type
+			(
+    			type = text
+				displayname = "Room Type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			unique Room_No
+			(
+				type = number
+				displayname = "Room No"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Room_Price
+			(
+				displayname = "Per Day Room Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			CheckIn_Date
+			(
+    			type = date
+				displayname = "CheckIn Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			CheckOut_Date
+			(
+    			type = date
+				displayname = "CheckOut Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			No_Of_Days
+			(
+				type = number
+				displayname = "No Of Days"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Total_Price1
+			(
+				displayname = "Total Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Room_Booking
+			(
+				type = picklist	
+				displayname = "Room Booking"
+				values  = Room_Booking.ID
+    			bidirectional = Room_Details
+    			displayformat = [" " + Customer_Name.prefix + " " + Customer_Name.first_name + " " + Customer_Name.last_name + " " + Customer_Name.suffix]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Room_Master
+		{
+			displayname = "Room Master"
+			success message = "Room Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Room_Types
+			(
+				type = picklist	
+				displayname = "Room Types"
+				values  = Room_Types.ID
+    			displayformat = [Room_Type]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 101
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Room_Number
+			(
+    			type = text
+				displayname = "Room Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Room_Status
+			(
+				type = picklist
+				displayname = "Room Status"
+				maxchar = 100
+				values = {"Available","Booked","Maintenance"}
+				initial value = "Available"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Description
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Room_Price_Per_Day
+			(
+				displayname = "Room Price Per Day"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Room_Types
+		{
+			displayname = "Room Types"
+			success message = "Room Type Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Room_Type
+			(
+    			type = text
+				displayname = "Room Type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Description
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Room_Capacity
+			(
+				type = number
+				displayname = "Room Capacity"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Amout_Per_Day
+			(
+				displayname = "Amout Per Day"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Amenities
+			(
+				type = list	
+				values  = Amenities.ID
+    			displayformat = [Amenities]
+				sortorder = ascending
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Room_Details
+		{
+			displayName = "All Room Details"
+			show all rows from Room_Details    
+			(
+				Room_Type as "Room Type"
+				Room_No as "Room No"
+				Room_Price as "Per Day Room Price"
+				CheckIn_Date as "CheckIn Date"
+				CheckOut_Date as "CheckOut Date"
+				No_Of_Days as "No Of Days"
+				Total_Price1 as "Total Price"
+				Room_Booking as "Room Booking"
+				(
+					view = All_Room_Bookings
+				)
+				Room_Booking.Customer_Name  as "Customer Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Room_Booking.ID
+				Room_Booking.Date_field as "Date"
+				Room_Booking.Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+			)
+		}
+		default list All_Room_Bookings
+		{
+			displayName = "All Room Bookings"
+			show all rows from Room_Booking    
+			(
+				Customer_Name  as "Customer Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Address 
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Email
+				Date_field as "Date"
+				Grand_Total as "Grand Total"
+			)
+		}
+		default list All_Room_Changes
+		{
+			displayName = "All Room Changes"
+			show all rows from room_change    
+			(
+				Booking_Id as "Booking Id"
+			)
+		}
+		default list All_Customer_Masters
+		{
+			displayName = "All Customer Masters"
+			show all rows from Customer_Master    
+			(
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Email
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Address 
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Auto_Number as "Auto Number"
+			)
+		}
+		default list All_Room_Types
+		{
+			displayName = "All Room Types"
+			show all rows from Room_Types    
+			(
+				Room_Type as "Room Type"
+				Room_Capacity as "Room Capacity"
+				Amout_Per_Day as "Amout Per Day"
+				Description
+				Amenities
+				Auto_Number as "Auto Number"
+			)
+		}
+		default list All_Amenities
+		{
+			displayName = "All Amenities"
+			show all rows from Amenities    
+			(
+				Amenities
+			)
+		}
+		default list All_Room_Masters
+		{
+			displayName = "All Room Masters"
+			show all rows from Room_Master    
+			(
+				Room_Types as "Room Types"
+				Room_Number as "Room Number"
+				Auto_Number as "Auto Number"
+				Room_Status as "Room Status"
+				Description
+				Room_Price_Per_Day as "Room Price Per Day"
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			hide_and_disable as "hide and disable"
+			{
+				type =  form
+				form = Room_Master
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Room_Number;
+					}
+					actions 
+					{
+						disable Room_Price_Per_Day,Description;
+					}
+				}
+
+			}
+			fetch_from_room_types as "fetch from room types"
+			{
+				type =  form
+				form = Room_Master
+				record event = on add or edit
+
+				on user input of Room_Types
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Description = input.Room_Types.Description;
+										input.Room_Price_Per_Day = input.Room_Types.Amout_Per_Day;
+						)
+					}
+				}
+
+			}
+			create_room_number as "create room number"
+			{
+				type =  form
+				form = Room_Master
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// fetchh = input.Room_Type;
+										// suite = fetchh.subString(0,2);
+										// max = Room_Details[Room_Type == fetchh].count();
+										// cal = (100 + max).tostring();
+										// input.Room_Number = suite + "_" + cal;
+										fetchh = input.Room_Types;
+										suite = fetchh.substring(0,4);
+										max = Room_Master[Room_Types.Room_Type == fetchh.tostring()].count();
+										cal = (100 + max).tostring();
+										input.Room_Number = suite + "_" + cal;
+						)
+					}
+				}
+
+			}
+			max_phone_number_10 as "max phone number 10"
+			{
+				type =  form
+				form = Customer_Master
+				record event = on add or edit
+
+				on user input of Phone_Number
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(!input.Phone_Number.matches("[0-9]{0}"))
+										{
+											alert "Please enter exactly 10 digits for the phone number";
+											input.Phone_Number = null;
+										}
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Amenities
+			{
+				label placement = left
+			}
+			form Customer_Master
+			{
+				label placement = left
+			}
+			form Room_Booking
+			{
+				label placement = left
+			}
+			form room_change
+			{
+				label placement = left
+			}
+			form Room_Details
+			{
+				label placement = left
+			}
+			form Room_Master
+			{
+				label placement = left
+			}
+			form Room_Types
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Room_Details
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Room_Type as "Room Type"
+								Room_No as "Room No"
+								Room_Price as "Per Day Room Price"
+								CheckIn_Date as "CheckIn Date"
+								CheckOut_Date as "CheckOut Date"
+								No_Of_Days as "No Of Days"
+								Total_Price1 as "Total Price"
+								Room_Booking.ID as "ID"
+								Room_Booking as "Room Booking"
+								Room_Booking.Customer_Name as "Customer Name"
+								Room_Booking.Date_field as "Date"
+								Room_Booking.Phone_Number as "Phone"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Room_Type as "Room Type"
+								Room_No as "Room No"
+								Room_Price as "Per Day Room Price"
+								CheckIn_Date as "CheckIn Date"
+								CheckOut_Date as "CheckOut Date"
+								No_Of_Days as "No Of Days"
+								Total_Price1 as "Total Price"
+								Room_Booking as "Room Booking"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Room_Bookings
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Customer_Name as "Customer Name"
+								Phone_Number as "Phone"
+								Address
+								Email
+								Date_field as "Date"
+								Grand_Total as "Grand Total"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Customer_Name as "Customer Name"
+								Phone_Number as "Phone"
+								Address
+								Email
+								Date_field as "Date"
+								Grand_Total as "Grand Total"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Room_Changes
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Booking_Id as "Booking Id"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Booking_Id as "Booking Id"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Customer_Masters
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								Email
+								Phone_Number as "Phone"
+								Address
+								Auto_Number as "Auto Number"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								Email
+								Phone_Number as "Phone"
+								Address
+								Auto_Number as "Auto Number"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Room_Types
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Room_Type as "Room Type"
+								Room_Capacity as "Room Capacity"
+								Amout_Per_Day as "Amout Per Day"
+								Description
+								Amenities
+								Auto_Number as "Auto Number"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Room_Type as "Room Type"
+								Room_Capacity as "Room Capacity"
+								Amout_Per_Day as "Amout Per Day"
+								Description
+								Amenities
+								Auto_Number as "Auto Number"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Amenities
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Amenities
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Amenities
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Room_Masters
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Room_Types as "Room Types"
+								Room_Number as "Room Number"
+								Auto_Number as "Auto Number"
+								Room_Status as "Room Status"
+								Description
+								Room_Price_Per_Day as "Room Price Per Day"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Room_Types as "Room Types"
+								Room_Number as "Room Number"
+								Auto_Number as "Auto Number"
+								Room_Status as "Room Status"
+								Description
+								Room_Price_Per_Day as "Room Price Per Day"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				form  Room_Details
+				{
+					icon = "users-2-contacts-44"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Room_Bookings
+				{
+					displayname = "Room Bookings"
+					icon = "furniture-table"
+					form  Room_Booking
+					{
+						icon = "furniture-table"
+					}
+					report All_Room_Bookings
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Room_Details
+				{
+					displayname = "Room Details"
+					icon = "users-2-contacts-44"
+					report All_Room_Details
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Room_Changes
+				{
+					displayname = "Room Changes"
+					icon = "business-coins"
+					form  room_change
+					{
+						icon = "business-coins"
+					}
+					report All_Room_Changes
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Customer_Masters
+				{
+					displayname = "Customer Masters"
+					icon = "business-tie-02"
+					form  Customer_Master
+					{
+						icon = "sport-crown"
+					}
+					report All_Customer_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Room_Types
+				{
+					displayname = "Room Types"
+					icon = "furniture-table"
+					form  Room_Types
+					{
+						icon = "furniture-table"
+					}
+					report All_Room_Types
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Amenities
+				{
+					displayname = "Amenities"
+					icon = "travel-hotel-symbol"
+					form  Amenities
+					{
+						icon = "travel-hotel-symbol"
+					}
+					report All_Amenities
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Room_Masters
+				{
+					displayname = "Room Masters"
+					icon = "furniture-door"
+					form  Room_Master
+					{
+						icon = "sport-crown"
+					}
+					report All_Room_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = solid
+					show = {section,component}
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Amenities
+			{
+				label placement = auto
+			}
+			form Customer_Master
+			{
+				label placement = auto
+			}
+			form Room_Booking
+			{
+				label placement = auto
+			}
+			form room_change
+			{
+				label placement = auto
+			}
+			form Room_Details
+			{
+				label placement = auto
+			}
+			form Room_Master
+			{
+				label placement = auto
+			}
+			form Room_Types
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = yellow
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Amenities
+			{
+				label placement = auto
+			}
+			form Customer_Master
+			{
+				label placement = auto
+			}
+			form Room_Booking
+			{
+				label placement = auto
+			}
+			form room_change
+			{
+				label placement = auto
+			}
+			form Room_Details
+			{
+				label placement = auto
+			}
+			form Room_Master
+			{
+				label placement = auto
+			}
+			form Room_Types
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = yellow
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

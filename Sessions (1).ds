@@ -1,0 +1,1852 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:08:41
+ * Version      : 1.0
+ */
+ application "Sessions"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "12-hr"
+ 	forms
+	{
+		form Booking_Form
+		{
+			displayname = "Booking Form"
+			success message = "Booking Added Successfully"
+			feature property = 256
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Booking_ID
+			(
+    			type = text
+				displayname = "Booking ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Customer_Name
+			(
+    			type = name
+				displayname = "Customer Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Customer_Email
+			(
+    			type = email
+				displayname = "Customer Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have SubForm
+			(
+				type = grid
+				values  = Existing_Subform.ID
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Existing_Subform
+		{
+			displayname = "Existing Subform"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Date_field
+			(
+    			type = date
+				displayname = "Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = small
+			)
+			must have From_Time
+			(
+    			type = time
+				displayname = "From Time"
+				timedisplayoptions = "hh:mm" 
+				allowedhours = 08:00 AM-08:00 PM
+	 			row = 1
+	 			column = 1   
+				width = small
+			)
+			must have To_Time
+			(
+    			type = time
+				displayname = "To Time"
+				timedisplayoptions = "hh:mm" 
+				allowedhours = 08:00 AM-08:00 PM
+	 			row = 1
+	 			column = 1   
+				width = small
+			)
+			Session
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = small
+			)
+			must have Staff_ID
+			(
+				type = picklist	
+				displayname = "Staff ID"
+				values  = Staff_Master.ID
+    			bidirectional = Existing_Subform_ID
+    			displayformat = [Staff_ID + " - " + Staff_Name.first_name]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Number
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Session_Master
+		{
+			displayname = "Session Master"
+			success message = "Session Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Staff_Master_ID
+			(
+				type = list	
+				displayname = "Staff Master - ID"
+				values  = Staff_Master.ID
+    			bidirectional = Sessions
+    			displayformat = [ID]
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Session
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Morning","Afternoon","Evening"}
+	 			row = 1
+	 			column = 1   
+				width = small
+			)
+			must have From_Time
+			(
+    			type = time
+				displayname = "From Time"
+				timedisplayoptions = "hh:mm" 
+				allowedhours = 08:00 AM-08:00 PM
+	 			row = 1
+	 			column = 1   
+				width = small
+			)
+			must have To_Time
+			(
+    			type = time
+				displayname = "To Time"
+				timedisplayoptions = "hh:mm" 
+				allowedhours = 08:00 AM-08:00 PM
+	 			row = 1
+	 			column = 1   
+				width = small
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Active","Inactive"}
+				initial value = "Active"
+	 			row = 1
+	 			column = 1   
+				width = small
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Staff_Master
+		{
+			displayname = "Staff Master"
+			success message = "Staff Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Existing_Subform_ID
+			(
+				type = list	
+				displayname = "Existing Subform - ID"
+				values  = Existing_Subform.ID
+    			bidirectional = Staff_ID
+    			displayformat = [ID]
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Staff_ID
+			(
+    			type = text
+				displayname = "Staff ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Registration_Date
+			(
+    			type = date
+				displayname = "Registration Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Staff_Name
+			(
+    			type = name
+				displayname = "Staff Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have unique Staff_Phone
+			(
+    			type = phonenumber
+				displayname = "Staff Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have unique Staff_Email
+			(
+    			type = email
+				displayname = "Staff Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Sessions
+			(
+				type = list	
+				values  = Session_Master[Status == "Active"].ID
+    			bidirectional = Staff_Master_ID
+    			displayformat = [Session]
+				sortorder = ascending
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Active","InActive","On Duty"}
+				initial value = "Active"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Session_Masters
+		{
+			displayName = "All Session Masters"
+			show all rows from Session_Master    
+			(
+				Session
+				From_Time as "From Time"
+				To_Time as "To Time"
+				Status
+			)
+		}
+		default list All_Staff_Masters
+		{
+			displayName = "All Staff Masters"
+			show all rows from Staff_Master    
+			(
+				Staff_Name  as "Staff Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Staff_Phone as "Staff Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Staff_Email as "Staff Email"
+				Staff_ID as "Staff ID"
+				Auto_Number as "Auto Number"
+				Registration_Date as "Registration Date"
+				Sessions
+				Status
+				custom action "Active"
+				(
+	  			workflow = Active_staff
+				show action in edit record menu = true
+				column header = "Active"
+				condition = (Status == "InActive")
+				confirmation before execution
+				(
+					message for individual record = "Execute the Active action for this record?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+				custom action "InActive"
+				(
+	  			workflow = InActive_staff
+				show action in edit record menu = true
+				column header = "InActive"
+				condition = (Status == "Active")
+				confirmation before execution
+				(
+					message for individual record = "Execute the InActive action for this record?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+			)
+		}
+		default list Existing_Subform_Report
+		{
+			displayName = "Existing Subform Report"
+			show all rows from Existing_Subform    
+			(
+				Date_field as "Date"
+				From_Time as "From Time"
+				To_Time as "To Time"
+				Staff_ID as "Staff ID"
+				Session
+				Number
+			)
+		}
+		default list All_Bookings
+		{
+			displayName = "All Bookings"
+			show all rows from Booking_Form    
+			(
+				Customer_Name  as "Customer Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Customer_Email as "Customer Email"
+				Booking_ID as "Booking ID"
+				Auto_Number as "Auto Number"
+			)
+		}
+	}
+
+
+		 functions
+		 {
+			 Deluge
+			 {
+				 string testt(string var)
+                 {
+                 	phoneval = var.toList("");
+                 	if(var.length() == 13)
+                 	{
+                 		if(phoneval.get(3) == 7 || phoneval.get(3) == 6 || phoneval.get(3) == 8 || phoneval.get(3) == 9)
+                 		{
+                 			return "correct";
+                 		}
+                 		else
+                 		{
+                 			return "Notindian";
+                 		}
+                 	}
+                 	else
+                 	{
+                 		return "Correct no";
+                 	}
+                 	return var;
+                 }
+			 }
+		 }
+		workflow
+		{
+		form
+		{
+			restrict_end_time_as_same as "restrict end time as same as start time"
+			{
+				type =  form
+				form = Session_Master
+				record event = on add or edit
+
+				on user input of To_Time
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.To_Time != null)
+										{
+											if(input.From_Time >= input.To_Time)
+											{
+												alert "Please Enter Valid Time";
+												input.To_Time = "";
+											}
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Session == "Morning" && input.To_Time != null)
+										{
+											fetch_evening = Session_Master[Session == "Afternoon"];
+											fetch_af = Session_Master[Session == "Evening"];
+											if(fetch_evening.From_Time <= input.To_Time && fetch_evening.To_Time >= input.To_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.To_Time = "";
+											}
+											else if(fetch_af.From_Time <= input.To_Time && fetch_af.To_Time >= input.To_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.To_Time = "";
+											}
+										}
+										if(input.Session == "Afternoon" && input.To_Time != null)
+										{
+											fetch_evening = Session_Master[Session == "Morning"];
+											fetch_af = Session_Master[Session == "Evening"];
+											if(fetch_evening.From_Time <= input.To_Time && fetch_evening.To_Time >= input.To_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.To_Time = "";
+											}
+											else if(fetch_af.From_Time <= input.To_Time && fetch_af.To_Time >= input.To_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.To_Time = "";
+											}
+										}
+										if(input.Session == "Evening" && input.To_Time != null)
+										{
+											fetch_evening = Session_Master[Session == "Afternoon"];
+											fetch_af = Session_Master[Session == "Evening"];
+											if(fetch_evening.From_Time <= input.To_Time && fetch_evening.To_Time >= input.To_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.To_Time = "";
+											}
+											else if(fetch_af.From_Time <= input.To_Time && fetch_af.To_Time >= input.To_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.To_Time = "";
+											}
+										}
+						)
+					}
+				}
+
+			}
+			hide_in_condition as "hide in condition"
+			{
+				type =  form
+				form = Session_Master
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											hide Status;
+						)
+					}
+				}
+
+			}
+			redirect as "redirect"
+			{
+				type =  form
+				form = Session_Master
+				record event = on edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											openUrl("#Script:page.reload","same window");
+						)
+					}
+				}
+
+			}
+			hide as "hide"
+			{
+				type =  form
+				form = Staff_Master
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Staff_ID,Status,Existing_Subform_ID;
+					}
+					actions 
+					{
+						disable Registration_Date;
+					}
+				}
+
+			}
+			ID as "ID"
+			{
+				type =  form
+				form = Staff_Master
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Staff_ID = "STAF" + "_" + input.Registration_Date.getYear() + "_" + input.Registration_Date.getMonth() + "_" + input.Auto_Number;
+						)
+					}
+				}
+
+			}
+			mobile_number as "mobile number"
+			{
+				type =  form
+				form = Staff_Master
+				record event = on add or edit
+
+				on user input of Staff_Phone
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(!input.Staff_Phone.isEmpty())
+										{
+											result = thisapp.testt(input.Staff_Phone);
+											if(result == "Correct no")
+											{
+												alert "Phone number must be exactly 10 digits";
+												input.Staff_Phone = null;
+											}
+											else if(result == "Notindian")
+											{
+												alert "Indian Number Starts With 6,7,8 or 9 . Please Enter a Correct Number";
+												input.Staff_Phone = null;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			validate as "validate"
+			{
+				type =  form
+				form = Session_Master
+				record event = on add or edit
+
+				on user input of From_Time
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetch_data = Session_Master[Session == "Morning"];
+										if(input.From_Time != null && input.Session == "Afternoon")
+										{
+											if(fetch_data.From_Time <= input.From_Time && fetch_data.To_Time >= input.From_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.From_Time = "";
+											}
+										}
+										fetch_afternoon = Session_Master[Session == "Afternoon"];
+										if(input.From_Time != null && input.Session == "Evening")
+										{
+											if(fetch_afternoon.From_Time <= input.From_Time && fetch_afternoon.To_Time >= input.From_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.From_Time = "";
+											}
+											else if(fetch_data.From_Time <= input.From_Time && fetch_data.To_Time >= input.From_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.From_Time = "";
+											}
+										}
+										fetch_evening = Session_Master[Session == "Evening"];
+										if(input.From_Time != null && input.Session == "Morning")
+										{
+											if(fetch_evening.From_Time < input.From_Time && fetch_evening.To_Time > input.From_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.From_Time = "";
+											}
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Session == "Morning" && input.From_Time != null)
+										{
+											fetch_evening = Session_Master[Session == "Afternoon"];
+											fetch_af = Session_Master[Session == "Evening"];
+											if(fetch_evening.From_Time <= input.From_Time && fetch_evening.To_Time >= input.From_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.From_Time = "";
+											}
+											else if(fetch_af.From_Time <= input.From_Time && fetch_af.To_Time >= input.From_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.From_Time = "";
+											}
+										}
+										if(input.Session == "Afternoon" && input.From_Time != null)
+										{
+											fetch_evening = Session_Master[Session == "Morning"];
+											fetch_af = Session_Master[Session == "Evening"];
+											if(fetch_evening.From_Time <= input.From_Time && fetch_evening.To_Time >= input.From_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.From_Time = "";
+											}
+											else if(fetch_af.From_Time <= input.From_Time && fetch_af.To_Time >= input.From_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.From_Time = "";
+											}
+										}
+										if(input.Session == "Evening" && input.From_Time != null)
+										{
+											fetch_evening = Session_Master[Session == "Afternoon"];
+											fetch_af = Session_Master[Session == "Evening"];
+											if(fetch_evening.From_Time <= input.From_Time && fetch_evening.To_Time >= input.From_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.From_Time = "";
+											}
+											else if(fetch_af.From_Time <= input.From_Time && fetch_af.To_Time >= input.From_Time)
+											{
+												alert "This time is already set for Another session please enter other time";
+												input.From_Time = "";
+											}
+										}
+						)
+					}
+				}
+
+			}
+			date_validation as "date validation"
+			{
+				type =  form
+				form = Booking_Form
+				record event = on add or edit
+
+				on user input of SubForm.Date_field
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.Date_field != null)
+										{
+											if(row.Date_field < zoho.currentdate)
+											{
+												alert "Please Enter Valid Date";
+												row.Date_field=null;
+											}
+											else
+											{
+												enable row.From_Time;
+											}
+										}
+										else if(row.Date_field == null)
+										{
+											disable row.From_Time;
+										}
+						)
+					}
+				}
+
+			}
+			to_time_validate as "to time validate"
+			{
+				type =  form
+				form = Booking_Form
+				record event = on add or edit
+
+				on user input of SubForm.To_Time
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.To_Time != null)
+										{
+											if(row.From_Time >= row.To_Time)
+											{
+												alert "Please Enter Above From time";
+												row.To_Time="";
+											}
+											else if(row.From_Time < row.To_Time)
+											{
+												enable row.Staff_ID;
+												var = Existing_Subform[Date_field == row.Date_field && From_Time <= row.From_Time && To_Time >= row.From_Time && From_Time <= row.To_Time && To_Time >= row.To_Time].Staff_ID.getAll();
+												fetch_data = Session_Master[Status == "Active" && From_Time <= row.From_Time && To_Time >= row.From_Time && From_Time <= row.To_Time && To_Time >= row.To_Time].Staff_Master_ID;
+												fetch_data.removeAll(var);
+												row.Staff_ID:ui.add(fetch_data);
+												fetch_data1 = Session_Master[Status == "Active" && From_Time <= row.From_Time && To_Time >= row.From_Time && From_Time <= row.To_Time && To_Time >= row.To_Time].Session.getAll();
+												row.Session=fetch_data1;
+												fetch_record = Session_Master[Session == "Morning" || Session == "Afternoon" || Session == "Evening"];
+												if(fetch_record.From_Time < row.To_Time && fetch_record.To_Time > row.To_Time)
+												{
+													alert "the to time is not valid please enter other time";
+													row.From_Time="";
+													row.To_Time="";
+												}
+											}
+										}
+										else if(row.To_Time == null)
+										{
+											disable row.Staff_ID;
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.To_Time != null)
+										{
+											count = 0;
+											for each  a in input.SubForm
+											{
+												if(a.Date_field == row.Date_field && a.From_Time <= row.To_Time && a.To_Time >= row.To_Time)
+												{
+													count = count + 1;
+												}
+											}
+											if(count > 1)
+											{
+												alert "This time is already used in another row. Please enter a different date.";
+												row.To_Time="";
+												row.From_Time="";
+											}
+										}
+						)
+					}
+				}
+
+			}
+			validation as "validation"
+			{
+				type =  form
+				form = Booking_Form
+				record event = on add or edit
+
+				on user input of SubForm.From_Time
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.Date_field != null)
+										{
+											if(row.Date_field == zoho.currenttime)
+											{
+												if(zoho.currenttime.getHour() >= row.From_Time.getHour() && zoho.currenttime.getMinutes() >= row.From_Time.getMinutes())
+												{
+													alert "Please Enter Valid Time";
+													row.From_Time="";
+												}
+												enable row.To_Time;
+											}
+											else if(row.Date_field > zoho.currenttime)
+											{
+												enable row.To_Time;
+											}
+										}
+										else if(row.From_Time == null)
+										{
+											disable row.To_Time;
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.From_Time != null)
+										{
+											count = 0;
+											for each  a in input.SubForm
+											{
+												if(a.Number != row.Number && a.Date_field == row.Date_field && a.From_Time <= row.From_Time && a.To_Time >= row.From_Time)
+												{
+													count = count + 1;
+												}
+											}
+											if(count >= 1)
+											{
+												alert "This time is already used in another row. Please enter a different date.";
+												row.From_Time="";
+											}
+										}
+						)
+					}
+				}
+
+			}
+			Validation1 as "Validation"
+			{
+				type =  form
+				form = Booking_Form
+				record event = on add or edit
+					status = inactive
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(SubForm.From_Time < zoho.currenttime)
+										{
+											alert "Please Enter Valid Time";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			hide1 as "hide"
+			{
+				type =  form
+				form = Booking_Form
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Booking_ID;
+					}
+				}
+
+			}
+			ID1 as "ID"
+			{
+				type =  form
+				form = Booking_Form
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Booking_ID = "CUS" + "_" + zoho.currentdate.getYear() + "_" + input.Auto_Number;
+										// input.SubForm.Staff_ID = "Booked";
+						)
+					}
+				}
+
+			}
+			change_status1 as "change status"
+			{
+				type =  form
+				form = Session_Master
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetch_data = Session_Master[Session == input.Session];
+										fetch_data.Status="Inactive";
+										for each  a in fetch_data.Staff_Master_ID
+										{
+											lst = a.Sessions;
+											lst.removeElement(fetch_data.ID);
+											lst.add(input.ID);
+											a.Sessions=lst;
+										}
+						)
+					}
+				}
+
+			}
+			disable as "disable"
+			{
+				type =  form
+				form = Booking_Form
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											disable SubForm.Session;
+										disable SubForm.Staff_ID;
+										disable SubForm.From_Time;
+										disable SubForm.To_Time;
+										hide SubForm.Number;
+						)
+					}
+				}
+
+			}
+			hide2 as "hide"
+			{
+				type =  form
+				form = Session_Master
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Staff_Master_ID;
+					}
+				}
+
+			}
+			testing as "testing"
+			{
+				type =  form
+				form = Booking_Form
+				record event = on add or edit
+
+				on add row of SubForm
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											count = 1;
+										for each  i in input.SubForm
+										{
+											row.Number=count;
+											count = count + 1;
+										}
+						)
+					}
+				}
+
+			}
+			validation2 as "validation"
+			{
+				type =  form
+				form = Staff_Master
+				record event = on add
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Sessions == null)
+										{
+											alert "Please fill session field";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+		functions
+		{
+			Active_staff as "Active staff"
+			{
+				type =  functions
+				form = Staff_Master
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						input.Status = "Active";
+					)
+					}
+				}
+			}
+			InActive_staff as "InActive staff"
+			{
+				type =  functions
+				form = Staff_Master
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						input.Status = "InActive";
+										input.Sessions = null;
+					)
+					}
+				}
+			}
+		}
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Booking_Form
+			{
+				label placement = top
+			}
+			form Existing_Subform
+			{
+				label placement = top
+			}
+			form Session_Master
+			{
+				label placement = top
+			}
+			form Staff_Master
+			{
+				label placement = top
+			}
+		}
+		reports
+		{
+			report All_Session_Masters
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Session
+								From_Time as "From Time"
+								To_Time as "To Time"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Session
+								From_Time as "From Time"
+								To_Time as "To Time"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Staff_Masters
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Staff_ID as "Staff ID"
+								Registration_Date as "Registration Date"
+								Staff_Name as "Staff Name"
+								Staff_Phone as "Staff Phone"
+								Staff_Email as "Staff Email"
+								Sessions
+								Status
+								"Active"
+								"InActive"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 2
+						datablock1
+						(
+							layout type = -2
+		     				title = "Overview"
+							fields
+							(
+								Staff_Name as "Staff Name"
+								Staff_Phone as "Staff Phone"
+								Staff_Email as "Staff Email"
+								Staff_ID as "Staff ID"
+								Auto_Number as "Auto Number"
+								Registration_Date as "Registration Date"
+								Sessions
+								Status
+							)
+						)
+						datablock2
+						(
+							layout type = -1
+		     				title = "Existing Subform - ID"
+		     				related field = Existing_Subform_ID
+							fields
+							(
+								Date_field as "Date"
+								From_Time as "From Time"
+								To_Time as "To Time"
+								Session
+								Staff_ID as "Staff ID"
+							)
+						)
+						datablock3
+						(
+							layout type = -1
+		     				title = "Sessions"
+		     				related field = Sessions
+							fields
+							(
+								Staff_Master_ID as "Staff Master - ID"
+								Session
+								From_Time as "From Time"
+								To_Time as "To Time"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Existing_Subform_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Date_field as "Date"
+								From_Time as "From Time"
+								To_Time as "To Time"
+								Staff_ID as "Staff ID"
+								Session
+								Number
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Date_field as "Date"
+								From_Time as "From Time"
+								To_Time as "To Time"
+								Staff_ID as "Staff ID"
+								Session
+								Number
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Bookings
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Customer_Name as "Customer Name"
+								Customer_Email as "Customer Email"
+								Booking_ID as "Booking ID"
+								Auto_Number as "Auto Number"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Customer_Name as "Customer Name"
+								Customer_Email as "Customer Email"
+								Booking_ID as "Booking ID"
+								Auto_Number as "Auto Number"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				form  Session_Master
+				{
+					icon = "sport-crown"
+				}
+				form  Staff_Master
+				{
+					icon = "holidays-sickle"
+				}
+				form  Existing_Subform
+				{
+					icon = "travel-pyramid"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Session_Masters
+				{
+					displayname = "Session Masters"
+					icon = "weather-sun"
+					report All_Session_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Staff_Masters
+				{
+					displayname = "Staff Masters"
+					icon = "holidays-sickle"
+					report All_Staff_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Existing_Subform
+				{
+					displayname = "Existing Subform"
+					icon = "travel-pyramid"
+					report Existing_Subform_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Bookings
+				{
+					displayname = "Bookings"
+					icon = "shopping-stock"
+					form  Booking_Form
+					{
+						icon = "design-2-form"
+					}
+					report All_Bookings
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Booking_Form
+			{
+				label placement = auto
+			}
+			form Existing_Subform
+			{
+				label placement = auto
+			}
+			form Session_Master
+			{
+				label placement = auto
+			}
+			form Staff_Master
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Booking_Form
+			{
+				label placement = auto
+			}
+			form Existing_Subform
+			{
+				label placement = auto
+			}
+			form Session_Master
+			{
+				label placement = auto
+			}
+			form Staff_Master
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

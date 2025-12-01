@@ -1,0 +1,1188 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:15:35
+ * Version      : 1.0
+ */
+ application "Ice Ice"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Flavors_Name
+		{
+			displayname = "Flavors Name"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Flavors
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Flavour_Cost
+			(
+				displayname = "Flavour Cost"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Ice_Flavors
+		{
+			displayname = "Ice Flavors"
+			success message = "Ice Flavor Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Flavors
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Ice_Toppings
+		{
+			displayname = "Ice Toppings"
+			success message = "Ice Topping Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Oeders_ID
+			(
+    			type = autonumber
+				displayname = "Oeders ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Phone
+			(
+    			type = phonenumber
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			SubForm
+			(
+				type = grid
+				Flavors_Name
+				(
+					type = picklist	
+					displayname = "Flavors Name"
+					values  = Flavors_Name.ID
+    				displayformat = [Flavors]
+					sortorder = ascending
+					width = medium
+				)
+				Toppings_Flavor
+				(
+					type = list	
+					displayname = "Toppings Flavor"
+					values  = Toppings_Flavor[Flavors_Name.ID == input.Flavors_Name].ID
+    				displayformat = [Topings_Name]
+					sortorder = ascending
+					height = 60px
+					width = medium
+				)
+				Single_Cost
+				(
+					displayname = "Single Cost"
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+				Quantity
+				(
+					type = number
+					width = medium
+				)
+				Total_Cost
+				(
+					displayname = "Total Cost"
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Grand_Total
+			(
+				displayname = "Grand Total"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Request
+			(
+				type = checkboxes	
+				values = {"I have one more request"}
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Requests
+			(
+    			type = textarea
+				height = 100px
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Toppings_Flavor
+		{
+			displayname = "Toppings Flavor"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Flavors_Name
+			(
+				type = picklist	
+				displayname = "Flavors Name"
+				values  = Flavors_Name.ID
+    			displayformat = [Flavors]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Flavor_Price
+			(
+				displayname = "Flavor Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Topings_Name
+			(
+    			type = text
+				displayname = "Topings Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Topings_Price
+			(
+				displayname = "Topings  Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Ice_Flavors
+		{
+			displayName = "All Ice Flavors"
+			show all rows from Ice_Flavors    
+			(
+				Flavors
+			)
+		}
+		default list All_Ice_Toppings
+		{
+			displayName = "All Ice Toppings"
+			show all rows from Ice_Toppings    
+			(
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Phone
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Oeders_ID as "Oeders ID"
+				SubForm.Flavors_Name as "SubForm"
+				Request
+				Requests
+				Grand_Total as "Grand Total"
+			)
+		}
+		default list Flavors_Name_Report
+		{
+			displayName = "Flavors Name Report"
+			show all rows from Flavors_Name    
+			(
+				Flavors
+				Flavour_Cost as "Flavour Cost"
+			)
+		}
+		default list Toppings_Flavor_Report
+		{
+			displayName = "Toppings Flavor Report"
+			show all rows from Toppings_Flavor    
+			(
+				Topings_Name as "Topings Name"
+				Flavors_Name as "Flavors Name"
+				Flavor_Price as "Flavor Price"
+				Topings_Price as "Topings  Price"
+			)
+		}
+	}
+
+
+		 functions
+		 {
+			 Deluge
+			 {
+				 void Test()
+                 {
+                 	sendmail
+                 	[
+                 		from :zoho.adminuserid
+                 		to :"hemanathan.jk@gmail.com"
+                 		subject :"Test"
+                 		message :"Test"
+                 	]
+                 }
+			 }
+		 }
+		workflow
+		{
+		form
+		{
+			Send_Email_Form_Propertie as "Send Email - Form Properties"
+			{
+				type =  presuccess
+				form = Ice_Flavors
+				on start
+				{
+					actions 
+					{
+						sendmail
+						(
+							from : "zoho.adminuserid"
+							to : "zoho.adminuserid"
+							subject : "Ice Ice : New entry added"
+							message : "Hello,<br/><br/>A new entry added in 'Ice Flavors' form of 'Ice Ice' application.<br/>"
+							attachments : template : _default as inline
+						)
+					}
+				}
+			}
+			set_flavor_cost as "set  flavor cost"
+			{
+				type =  form
+				form = Toppings_Flavor
+				record event = on add or edit
+
+				on user input of Flavors_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											connect = Flavors_Name[ID == input.Flavors_Name];
+										input.Flavor_Price = connect.Flavour_Cost;
+						)
+					}
+				}
+
+			}
+			set_flavors_price as "set flavors price"
+			{
+				type =  form
+				form = Ice_Toppings
+				record event = on add or edit
+
+				on user input of SubForm.Flavors_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											connect = Toppings_Flavor[Flavors_Name == row.Flavors_Name];
+										row.Single_Cost=connect.Flavor_Price;
+						)
+					}
+				}
+
+			}
+			set_topings_cost as "set topings cost"
+			{
+				type =  form
+				form = Ice_Toppings
+				record event = on add or edit
+
+				on user input of SubForm.Toppings_Flavor
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											connect = Toppings_Flavor[ID == row.Toppings_Flavor];
+										fetchFlavour = Toppings_Flavor[Flavors_Name == row.Flavors_Name];
+										row.Single_Cost=fetchFlavour.Flavor_Price;
+										if(connect.count() > 0)
+										{
+											row.Single_Cost=row.Single_Cost + connect.sum(Topings_Price);
+										}
+						)
+					}
+				}
+
+			}
+			hide_requests as "hide requests"
+			{
+				type =  form
+				form = Ice_Toppings
+				record event = on add or edit
+
+				field rules
+				{
+					actions  (Request == "I have one more request")
+					{
+						show Requests;
+					}
+				}
+
+			}
+			delete_rows as "delete rows"
+			{
+				type =  form
+				form = Ice_Toppings
+				record event = on add or edit
+
+				on delete row of SubForm
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Grand_Total = input.Grand_Total - row.Total_Cost;
+						)
+					}
+				}
+
+			}
+			set_total_price_for_sub_f as "set total price for sub form"
+			{
+				type =  form
+				form = Ice_Toppings
+				record event = on add or edit
+
+				on user input of SubForm.Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											row.Total_Cost=row.Quantity * row.Single_Cost;
+										input.Grand_Total = 0;
+										for each  new in input.SubForm
+										{
+											input.Grand_Total = new.Total_Cost + input.Grand_Total;
+										}
+						)
+					}
+				}
+
+			}
+			duplic_topings as "duplic topings"
+			{
+				type =  form
+				form = Ice_Toppings
+				record event = on add or edit
+					status = inactive
+
+				on user input of SubForm.Flavors_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											connect = Toppings_Flavor[Flavors_Name == row.Flavors_Name].ID.getAll();
+										fetchh = input.SubForm.Toppings_Flavor.getall();
+										connect.removeAll(fetchh);
+										row.Toppings_Flavor:ui.add(connect);
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Flavors_Name
+			{
+				label placement = left
+			}
+			form Ice_Flavors
+			{
+				label placement = left
+			}
+			form Ice_Toppings
+			{
+				label placement = left
+			}
+			form Toppings_Flavor
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Ice_Flavors
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Flavors
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Flavors
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Ice_Toppings
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								Phone
+								Oeders_ID as "Oeders ID"
+								SubForm.Flavors_Name as "SubForm"
+								Request
+								Requests
+								Grand_Total as "Grand Total"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								Phone
+								Oeders_ID as "Oeders ID"
+								SubForm.Flavors_Name as "SubForm"
+								Request
+								Requests
+								Grand_Total as "Grand Total"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Flavors_Name_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Flavors
+								Flavour_Cost as "Flavour Cost"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Flavors
+								Flavour_Cost as "Flavour Cost"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Toppings_Flavor_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Flavors_Name as "Flavors Name"
+								Topings_Name as "Topings Name"
+								Flavor_Price as "Flavor Price"
+								Topings_Price as "Topings  Price"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Topings_Name as "Topings Name"
+								Flavors_Name as "Flavors Name"
+								Flavor_Price as "Flavor Price"
+								Topings_Price as "Topings  Price"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				form  Ice_Flavors
+				{
+					icon = "food-ice-cream-72"
+				}
+				report All_Ice_Flavors
+				{
+					icon = "tech-desktop"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Ice_Toppings
+				{
+					displayname = "Ice Toppings"
+					icon = "food-ice-cream-72"
+					form  Ice_Toppings
+					{
+						icon = "food-ice-cream-72"
+					}
+					report All_Ice_Toppings
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Flavors_Name
+				{
+					displayname = "Flavors Name"
+					icon = "health-apple"
+					form  Flavors_Name
+					{
+						icon = "health-apple"
+					}
+					report Flavors_Name_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Toppings_Flavor
+				{
+					displayname = "Toppings Flavor"
+					icon = "food-muffin"
+					form  Toppings_Flavor
+					{
+						icon = "food-muffin"
+					}
+					report Toppings_Flavor_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Flavors_Name
+			{
+				label placement = auto
+			}
+			form Ice_Flavors
+			{
+				label placement = auto
+			}
+			form Ice_Toppings
+			{
+				label placement = auto
+			}
+			form Toppings_Flavor
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = red
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Flavors_Name
+			{
+				label placement = auto
+			}
+			form Ice_Flavors
+			{
+				label placement = auto
+			}
+			form Ice_Toppings
+			{
+				label placement = auto
+			}
+			form Toppings_Flavor
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = red
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

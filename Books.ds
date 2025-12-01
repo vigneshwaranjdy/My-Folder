@@ -1,0 +1,1426 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:17:28
+ * Version      : 1.0
+ */
+ application "Books"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Book_Depart_dup
+		{
+			displayname = "Book Depart dup"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Department
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Book_Issue
+		{
+			displayname = "Book Issue"
+			success message = "Book Issue Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Issued_ID
+			(
+    			type = autonumber
+				displayname = "Issued ID"
+				start index = 1001
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Member_ID
+			(
+				type = picklist	
+				displayname = "Member ID"
+				values  = Membership_Details.ID
+    			displayformat = [Mem_ID + " - " + Name.first_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Mem_Type
+			(
+    			type = text
+				displayname = "Mem Type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Book_Depart
+			(
+				type = picklist	
+				displayname = "Book Depart"
+				values  = Book_Depart_dup.ID
+    			displayformat = [Department]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Book_Type
+			(
+				type = picklist	
+				displayname = "Book Type"
+				values  = Book_Type[Book_Depart_dup.ID == input.Book_Depart].ID
+    			displayformat = [Book_ID + " - " + Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Previous_Count_Book
+			(
+				type = number
+				displayname = "Previous Count Book"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Book_Count
+			(
+				type = number
+				displayname = "Book Count"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Issued_Date
+			(
+    			type = date
+				displayname = "Issued Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Return_Date
+			(
+    			type = date
+				displayname = "Return Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Book_Type
+		{
+			displayname = "Book Type"
+			success message = "Book Type Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Book_Depart_dup
+			(
+				type = picklist	
+				displayname = "Book Depart dup"
+				values  = Book_Depart_dup.ID
+    			displayformat = [Department]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Book_Count
+			(
+				type = number
+				displayname = "Book Count"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Author
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Book_ID
+			(
+    			type = autonumber
+				displayname = "Book ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Membership_Details
+		{
+			displayname = "Membership Details"
+			success message = "Membership Detail Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Mem_ID
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Membership_Type
+			(
+				type = picklist	
+				displayname = "Membership Type"
+				values  = Membership_Lookup.ID
+    			displayformat = [Mem_Type]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Member_Amount
+			(
+				type = number
+				displayname = "Member Amount"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Member_Book_Valid
+			(
+				type = number
+				displayname = "Member Book Valid"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Member_Max_Count
+			(
+				type = number
+				displayname = "Member Max Count"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Membership_Expiry
+			(
+				type = number
+				displayname = "Membership Expiry"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Membership_Lookup
+		{
+			displayname = "Membership Lookup"
+			success message = "Membership Lookup Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Mem_Type
+			(
+    			type = text
+				displayname = "Mem Type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Previous_Book_Count
+			(
+				type = number
+				displayname = "Member Valid"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Member_Book_Count
+			(
+				type = number
+				displayname = "Member Book Count"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Fees
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Member_Expiry
+			(
+    			type = text
+				displayname = "Member Expiry"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Book_Types
+		{
+			displayName = "All Book Types"
+			show all rows from Book_Type    
+			(
+				Name
+				Book_Count as "Book Count"
+				Author
+				Book_ID as "Book ID"
+				Book_Depart_dup as "Book Depart dup"
+			)
+		}
+		default list All_Membership_Details
+		{
+			displayName = "All Membership Details"
+			show all rows from Membership_Details    
+			(
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Age
+				Address 
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Membership_Type as "Membership Type"
+				Mem_ID
+				Member_Amount as "Member Amount"
+				Member_Max_Count as "Member Max Count"
+				Member_Book_Valid as "Member Book Valid"
+				Membership_Expiry as "Membership Expiry"
+			)
+		}
+		default list All_Membership_Lookups
+		{
+			displayName = "All Membership Lookups"
+			show all rows from Membership_Lookup    
+			(
+				Mem_Type as "Mem Type"
+				Previous_Book_Count as "Member Valid"
+				Member_Book_Count as "Member Book Count"
+				Fees
+				Member_Expiry as "Member Expiry"
+			)
+		}
+		default list Book_Depart_dup_Report
+		{
+			displayName = "Book Depart dup Report"
+			show all rows from Book_Depart_dup    
+			(
+				Department
+			)
+		}
+		default list All_Book_Issues
+		{
+			displayName = "All Book Issues"
+			show all rows from Book_Issue    
+			(
+				Issued_ID as "Issued ID"
+				Previous_Count_Book as "Previous Count Book"
+				Book_Type as "Book Type"
+				Book_Count as "Book Count"
+				Issued_Date as "Issued Date"
+				Return_Date as "Return Date"
+				Member_ID as "Member ID"
+				Book_Depart as "Book Depart"
+				Mem_Type as "Mem Type"
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			set_ID_for_member as "set ID for member"
+			{
+				type =  form
+				form = Membership_Details
+				record event = on add
+
+				on user input of Membership_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetching = input.Membership_Type;
+										suite = fetching.subString(0,1).toUpperCase();
+										max = Membership_Details[Membership_Type == fetching].count();
+										calculate = (100 + max).tostring();
+										input.Mem_ID = calculate;
+						)
+					}
+				}
+
+			}
+			set_all_amount_rules as "set all amount rules"
+			{
+				type =  form
+				form = Membership_Details
+				record event = on add or edit
+
+				on user input of Membership_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new_var = Membership_Lookup[ID == input.Membership_Type];
+										input.Member_Amount = new_var.Fees;
+										input.Member_Max_Count = new_var.Member_Book_Count;
+										input.Member_Book_Valid = new_var.Member_Book_Count;
+										input.Membership_Expiry = new_var.Member_Expiry;
+						)
+					}
+				}
+
+			}
+			set_all_info as "set all info"
+			{
+				type =  form
+				form = Book_Issue
+				record event = on add or edit
+
+				on user input of Member_ID
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetck = Membership_Details[ID == input.Member_ID];
+										input.Mem_Type = fetck.Membership_Type.Mem_Type;
+										input.Book_Count = fetck.Member_Max_Count;
+						)
+					}
+				}
+
+			}
+			set_date_expiry as "set date expiry"
+			{
+				type =  form
+				form = Book_Issue
+				record event = on add or edit
+
+				on user input of Mem_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											merge = Membership_Lookup[Mem_Type == input.Mem_Type];
+										input.Return_Date = input.Issued_Date.addDay(merge.Previous_Book_Count);
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Book_Depart_dup
+			{
+				label placement = left
+			}
+			form Book_Issue
+			{
+				label placement = left
+			}
+			form Book_Type
+			{
+				label placement = left
+			}
+			form Membership_Details
+			{
+				label placement = left
+			}
+			form Membership_Lookup
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Book_Types
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								Book_Count as "Book Count"
+								Author
+								Book_ID as "Book ID"
+								Book_Depart_dup as "Book Depart dup"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								Book_Count as "Book Count"
+								Author
+								Book_ID as "Book ID"
+								Book_Depart_dup as "Book Depart dup"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Membership_Details
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								Phone_Number as "Phone"
+								Age
+								Address
+								Membership_Type as "Membership Type"
+								Mem_ID
+								Member_Amount as "Member Amount"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								Phone_Number as "Phone"
+								Age
+								Address
+								Membership_Type as "Membership Type"
+								Mem_ID
+								Member_Amount as "Member Amount"
+								Member_Max_Count as "Member Max Count"
+								Member_Book_Valid as "Member Book Valid"
+								Membership_Expiry as "Membership Expiry"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Membership_Lookups
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Mem_Type as "Mem Type"
+								Previous_Book_Count as "Member Valid"
+								Member_Book_Count as "Member Book Count"
+								Fees
+								Member_Expiry as "Member Expiry"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Mem_Type as "Mem Type"
+								Previous_Book_Count as "Member Valid"
+								Member_Book_Count as "Member Book Count"
+								Fees
+								Member_Expiry as "Member Expiry"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Book_Depart_dup_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Department
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Department
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Book_Issues
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Issued_ID as "Issued ID"
+								Previous_Count_Book as "Previous Count Book"
+								Book_Type as "Book Type"
+								Book_Count as "Book Count"
+								Issued_Date as "Issued Date"
+								Return_Date as "Return Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Issued_ID as "Issued ID"
+								Previous_Count_Book as "Previous Count Book"
+								Book_Type as "Book Type"
+								Book_Count as "Book Count"
+								Issued_Date as "Issued Date"
+								Return_Date as "Return Date"
+								Member_ID as "Member ID"
+								Book_Depart as "Book Depart"
+								Mem_Type as "Mem Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Book_Types
+				{
+					displayname = "Book Types"
+					icon = "education-book-open"
+					form  Book_Type
+					{
+						icon = "education-book-open"
+					}
+					report All_Book_Types
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Membership_Details
+				{
+					displayname = "Membership Details"
+					icon = "users-2-contacts-44"
+					form  Membership_Details
+					{
+						icon = "users-2-contacts-44"
+					}
+					report All_Membership_Details
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Membership_Lookups
+				{
+					displayname = "Membership Lookups"
+					icon = "furniture-door"
+					form  Membership_Lookup
+					{
+						icon = "furniture-table"
+					}
+					report All_Membership_Lookups
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Book_Depart_dup
+				{
+					displayname = "Book Depart dup"
+					icon = "education-book-open"
+					form  Book_Depart_dup
+					{
+						icon = "education-book-open"
+					}
+					report Book_Depart_dup_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Book_Issues
+				{
+					displayname = "Book Issues"
+					icon = "education-book-open"
+					form  Book_Issue
+					{
+						icon = "education-book-open"
+					}
+					report All_Book_Issues
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Book_Depart_dup
+			{
+				label placement = auto
+			}
+			form Book_Issue
+			{
+				label placement = auto
+			}
+			form Book_Type
+			{
+				label placement = auto
+			}
+			form Membership_Details
+			{
+				label placement = auto
+			}
+			form Membership_Lookup
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = lightred
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Book_Depart_dup
+			{
+				label placement = auto
+			}
+			form Book_Issue
+			{
+				label placement = auto
+			}
+			form Book_Type
+			{
+				label placement = auto
+			}
+			form Membership_Details
+			{
+				label placement = auto
+			}
+			form Membership_Lookup
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = lightred
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

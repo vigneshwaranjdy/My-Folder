@@ -1,0 +1,790 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:14:02
+ * Version      : 1.0
+ */
+ application "Timing Calculation"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Subform
+		{
+			success message = "Bhankai!"
+			SubForm
+			(
+				type = grid
+				Days
+				(
+					type = picklist
+					maxchar = 100
+					values = {"Choice 1","Choice 2","Choice 3"}
+					width = medium
+				)
+				Timee
+				(
+					type = picklist	
+					values  = Time.ID
+    				displayformat = [Total_Time]
+					sortorder = ascending
+					width = medium
+				)
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Time
+		{
+			success message = "Bhankai!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			StartTime
+			(
+    			type = time
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			End_Time
+			(
+    			type = time
+				displayname = "End Time"
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Total_Time
+			(
+    			type = text
+				displayname = "Total Time"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Time_and_Days
+		{
+			displayname = "Time and Days"
+			success message = "Bhankai!\n"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Daysssss
+			(
+				type = list	
+				values = {"Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"}
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Time
+			(
+				type = list	
+				values  = Time.ID
+    			displayformat = [Total_Time]
+				sortorder = ascending
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Time
+		{
+			displayName = "All Time"
+			show all rows from Time    
+			(
+				StartTime
+				End_Time as "End Time"
+				Total_Time as "Total Time"
+			)
+		}
+		default list Subform_Report
+		{
+			displayName = "Subform Report"
+			show all rows from Subform    
+			(
+				SubForm.Timee as "SubForm"
+			)
+		}
+		default list Time_and_Days_Report
+		{
+			displayName = "Time and Days Report"
+			show all rows from Time_and_Days    
+			(
+				Daysssss
+				Time
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			concat_time as "concat time"
+			{
+				type =  form
+				form = Time
+				record event = on add or edit
+
+				on user input of End_Time
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Total_Time = input.StartTime.toString() + " to " + input.End_Time.toString();
+						)
+					}
+				}
+
+			}
+			restrict_same_time as "restrict same time"
+			{
+				type =  form
+				form = Subform
+				record event = on add or edit
+
+				on add row of SubForm
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// fetchAllCat = Category[ID != null].ID.getAll();
+										// getSelectedCat = input.SubForm.Category.getAll();
+										// fetchAllCat.removeAll(getSelectedCat);
+										// row.Category:ui.add(fetchAllCat);
+										// connect1 = Subform[ID != null].ID.getAll();
+										// info connect1;
+										// // var = Subform[ID != null].ID.getAll();
+										// connect = Time[ID != null].ID.getAll();
+										// info connect ;
+										// fetchh = input.SubForm.Timee.getall();
+										// info fetchh ;
+										// connect.removeAll(fetchh);
+										// row.Timee:ui.add(connect);
+										fetchh1 = Time_and_Days[ID != null].Daysssss.getAll();
+										connect1 = input.SubForm.Timee.getall();
+										fetchh1.removeAll(connect1);
+										row.Timee:ui.add(fetchh1);
+						)
+					}
+				}
+
+			}
+			set_days_and_time as "set days and time"
+			{
+				type =  form
+				form = Subform
+				record event = on add or edit
+
+				on add row of SubForm
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetchh = Time_and_Days[ID != null].Daysssss.getAll();
+										connect = input.SubForm.Days.getall();
+										// info connect ;
+										fetchh.removeAll(connect);
+										row.Days:ui.add(fetchh);
+										// fetchh1 = Time_and_Days[ID != null].Daysssss.getAll();
+										// connect1 = input.SubForm.Timee.getall();
+										// // info connect ;
+										// fetchh1.removeAll(connect1);
+										// row.Timee:ui.add(fetchh1);
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Subform
+			{
+				label placement = left
+			}
+			form Time
+			{
+				label placement = left
+			}
+			form Time_and_Days
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Time
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								StartTime
+								End_Time as "End Time"
+								Total_Time as "Total Time"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								StartTime
+								End_Time as "End Time"
+								Total_Time as "Total Time"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Subform_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								SubForm.Timee as "SubForm"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								SubForm.Timee as "SubForm"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Time_and_Days_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Daysssss
+								Time
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Daysssss
+								Time
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Time
+				{
+					displayname = "Time"
+					icon = "users-2-a-time"
+					form  Time
+					{
+						icon = "users-2-a-time"
+					}
+					report All_Time
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Subform
+				{
+					displayname = "Subform"
+					icon = "tech-desktop"
+					form  Subform
+					{
+						icon = "tech-desktop"
+					}
+					report Subform_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Time_and_Days
+				{
+					displayname = "Time and Days"
+					icon = "users-2-a-time"
+					form  Time_and_Days
+					{
+						icon = "users-2-a-time"
+					}
+					report Time_and_Days_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Subform
+			{
+				label placement = auto
+			}
+			form Time
+			{
+				label placement = auto
+			}
+			form Time_and_Days
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = rose
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Subform
+			{
+				label placement = auto
+			}
+			form Time
+			{
+				label placement = auto
+			}
+			form Time_and_Days
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = rose
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

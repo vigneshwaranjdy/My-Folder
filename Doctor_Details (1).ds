@@ -1,0 +1,968 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:19:05
+ * Version      : 1.0
+ */
+ application "Doctor_Details"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Appointment_Form
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Patient_ID
+			(
+    			type = autonumber
+				displayname = "Patient ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Patient_Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Date_of_Appoint
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Doctor_Specialist
+			(
+				type = picklist	
+				displayname = "Doctor Specialist"
+				values  = Duplic_Specialist.ID
+    			displayformat = [Speacialistt]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Doctor_Name
+			(
+				type = picklist	
+				values  = Doctor_Details[Specialist.ID == input.Doctor_Specialist].ID
+    			displayformat = [Doctor_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Available_Time
+			(
+    			type = text
+				displayname = "Available Time"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Place
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Token_Number
+			(
+				type = number
+				displayname = "Token Number"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Doctor_Details
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Doc_ID
+			(
+    			type = autonumber
+				start index = 101
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Doctor_Name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Max_Visitors
+			(
+				type = number
+				displayname = "Max Visitors"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Specialist
+			(
+				type = picklist	
+				values  = Duplic_Specialist.ID
+    			displayformat = [Speacialistt]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Doc_Location
+			(
+    			type = text
+				displayname = "Doc Location"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Time
+			(
+				type = list	
+				values = {"10.00 am - 2.00pm","3.00 pm - 9.00pm","6.00 pm - 11.00pm"}
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Duplic_Specialist
+		{
+			displayname = "Duplic Specialist"
+			success message = "Duplic Specialist Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Doc_Live_Location
+			(
+    			type = text
+				displayname = "Doc Live Location"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Speacialistt
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list Doctor_Details_Report
+		{
+			displayName = "Doctor_Details Report"
+			show all rows from Doctor_Details    
+			(
+				Doc_ID
+				Time
+				Specialist
+				Doc_Location as "Doc Location"
+				Max_Visitors as "Max Visitors"
+				Doctor_Name
+			)
+		}
+		default list Appointment_Form_Report
+		{
+			displayName = "Appointment_Form Report"
+			show all rows from Appointment_Form    
+			(
+				Date_of_Appoint
+				Patient_Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Available_Time as "Available Time"
+				Patient_ID as "Patient ID"
+				Doctor_Specialist as "Doctor Specialist"
+				Place
+				Token_Number as "Token Number"
+				Doctor_Name
+			)
+		}
+		default list All_Duplic_Specialists
+		{
+			displayName = "All Duplic Specialists"
+			show all rows from Duplic_Specialist    
+			(
+				Speacialistt
+				Doc_Live_Location as "Doc Live Location"
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			set_l as "set l"
+			{
+				type =  form
+				form = Appointment_Form
+				record event = on add or edit
+
+				on user input of Doctor_Specialist
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// input.Standardd = input.Student_Name.Standard.Standard_Form
+										fetchh = Duplic_Specialist[ID == input.Doctor_Specialist];
+										input.Place = fetchh.Doc_Live_Location;
+						)
+					}
+				}
+
+			}
+			set_date_of_appointment as "set date of appointment"
+			{
+				type =  form
+				form = Appointment_Form
+				record event = on add or edit
+
+				on user input of Date_of_Appoint
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Date_of_Appoint < today)
+										{
+											alert "Invalid date";
+											input.Date_of_Appoint = null;
+										}
+						)
+					}
+				}
+
+			}
+			ptiens_tokens as "ptiens tokens"
+			{
+				type =  form
+				form = Appointment_Form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetchh = Appointment_Form[Doctor_Name == input.Doctor_Name && Date_of_Appoint == input.Date_of_Appoint];
+										new = fetchh.count();
+										var = new;
+										input.Token_Number = var;
+						)
+					}
+				}
+
+			}
+			fetch_two_forms as "fetch two forms"
+			{
+				type =  form
+				form = Appointment_Form
+				record event = on add or edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetchh = Appointment_Form[Doctor_Name == input.Doctor_Name].count();
+										connect = Doctor_Details[ID == input.Doctor_Name].Max_Visitors;
+										info fetchh;
+										info connect;
+										if(fetchh >= connect)
+										{
+											alert "Daily tokens are exist";
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			set_available_time as "set available time"
+			{
+				type =  form
+				form = Appointment_Form
+				record event = on add or edit
+
+				on user input of Doctor_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetchh = Doctor_Details[ID == input.Doctor_Name];
+										input.Available_Time = fetchh.Time;
+						)
+					}
+				}
+
+			}
+			hide_and_disable_fields as "hide and disable fields"
+			{
+				type =  form
+				form = Appointment_Form
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Place,Available_Time,Token_Number;
+					}
+					actions 
+					{
+						hide Token_Number;
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Appointment_Form
+			{
+				label placement = left
+			}
+			form Doctor_Details
+			{
+				label placement = left
+			}
+			form Duplic_Specialist
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report Doctor_Details_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Doc_ID
+								Time
+								Specialist
+								Doc_Location as "Doc Location"
+								Max_Visitors as "Max Visitors"
+								Doctor_Name
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Doc_ID
+								Time
+								Specialist
+								Doc_Location as "Doc Location"
+								Max_Visitors as "Max Visitors"
+								Doctor_Name
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Appointment_Form_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Patient_ID as "Patient ID"
+								Date_of_Appoint
+								Patient_Name
+								Available_Time as "Available Time"
+								Doctor_Specialist as "Doctor Specialist"
+								Place
+								Doctor_Name
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Date_of_Appoint
+								Patient_Name
+								Available_Time as "Available Time"
+								Patient_ID as "Patient ID"
+								Doctor_Specialist as "Doctor Specialist"
+								Place
+								Token_Number as "Token Number"
+								Doctor_Name
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Duplic_Specialists
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Doc_Live_Location as "Doc Live Location"
+								Speacialistt
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Speacialistt
+								Doc_Live_Location as "Doc Live Location"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Doctor_Details
+				{
+					displayname = "Doctor_Details"
+					icon = "tech-desktop"
+					form  Doctor_Details
+					{
+						icon = "tech-desktop"
+					}
+					report Doctor_Details_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Appointment_Form
+				{
+					displayname = "Appointment_Form"
+					icon = "tech-desktop"
+					form  Appointment_Form
+					{
+						icon = "tech-desktop"
+					}
+					report Appointment_Form_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Duplic_Specialists
+				{
+					displayname = "Duplic Specialists"
+					icon = "education-books-46"
+					form  Duplic_Specialist
+					{
+						icon = "education-books-46"
+					}
+					report All_Duplic_Specialists
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Appointment_Form
+			{
+				label placement = auto
+			}
+			form Doctor_Details
+			{
+				label placement = auto
+			}
+			form Duplic_Specialist
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = rose
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Appointment_Form
+			{
+				label placement = auto
+			}
+			form Doctor_Details
+			{
+				label placement = auto
+			}
+			form Duplic_Specialist
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = rose
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

@@ -1,0 +1,999 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:17:57
+ * Version      : 1.0
+ */
+ application "Event"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Copy_of_Events
+		{
+			displayname = "Copy of Events"
+			store data in zc = false
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Events
+			(
+				type = picklist	
+				values  = Events.ID
+    			displayformat = [Event_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Guest_Limit
+			(
+				type = number
+				displayname = "Guest Limit"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				Submit
+				(
+   					type = submit
+   					displayname = "Submit"
+				)
+				Reset
+				(
+   					type = reset
+   					displayname = "Reset"
+				)
+			}
+		}
+		form Copy_of_Events1
+		{
+			displayname = "Copy of Events"
+			store data in zc = false
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Event_Name
+			(
+    			type = text
+				displayname = "Event Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Guest_Limit
+			(
+				type = number
+				displayname = "Guest Limit"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				Submit
+				(
+   					type = submit
+   					displayname = "Submit"
+				)
+				Reset
+				(
+   					type = reset
+   					displayname = "Reset"
+				)
+			}
+		}
+		form duplicate_form
+		{
+			displayname = "duplicate form"
+			store data in zc = false
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Event_Name
+			(
+    			type = text
+				displayname = "Event Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Date_field1
+			(
+    			type = date
+				displayname = "Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Guest_Limit
+			(
+				type = number
+				displayname = "Guest Limit"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				Submit
+				(
+   					type = submit
+   					displayname = "Submit"
+				)
+				Reset
+				(
+   					type = reset
+   					displayname = "Reset"
+				)
+			}
+		}
+		form Events
+		{
+			success message = "Event Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Event_Name
+			(
+    			type = text
+				displayname = "Event Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Date_field1
+			(
+    			type = date
+				displayname = "Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Guest_Limit
+			(
+				type = number
+				displayname = "Guest Limit"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form form_duplicate
+		{
+			displayname = "form duplicate"
+			captcha = true
+			store data in zc = false
+			success message = ""
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Event_Name
+			(
+    			type = text
+				displayname = "Event Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Guest_Limit
+			(
+				type = number
+				displayname = "Guest Limit"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				Update_Button1
+				(
+   					type = submit
+   					displayname = "Update"
+				)
+				Reset
+				(
+   					type = reset
+   					displayname = "Reset"
+				)
+			}
+		}
+		form Registration_Form
+		{
+			displayname = "Registration Form"
+			success message = "Registration Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Events_Name
+			(
+				type = picklist	
+				displayname = "Events Name"
+				values  = Events[Guest_Limit != 0].ID
+    			displayformat = [Event_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Event_Date
+			(
+    			type = date
+				displayname = "Event Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			No_of_Guest
+			(
+				type = number
+				displayname = "No of Guest"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Available_Seats
+			(
+				type = number
+				displayname = "Available Seats"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Reg_No
+			(
+    			type = autonumber
+				displayname = "Reg No"
+				start index = 100
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Events
+		{
+			displayName = "All Events"
+			show all rows from Events    
+			(
+				Event_Name as "Event Name"
+				Date_field1 as "Date"
+				Guest_Limit as "Guest Limit"
+				custom action "button action"
+				(
+	  			workflow = workflow_duplicate
+				show action in edit record menu = true
+				column header = "button action"
+				condition = (Guest_Limit <= 100)
+				confirmation before execution
+				(
+					message for individual record = "Execute the button action action for this record?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+			)
+		}
+		default list All_Registrations
+		{
+			displayName = "All Registrations"
+			show all rows from Registration_Form    
+			(
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Event_Date as "Event Date"
+				No_of_Guest as "No of Guest"
+				Available_Seats as "Available Seats"
+				Reg_No as "Reg No"
+				Events_Name as "Events Name"
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			Set_Date as "Set Date"
+			{
+				type =  form
+				form = Registration_Form
+				record event = on add or edit
+
+				on user input of Events_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fit = Events[ID == input.Events_Name];
+										input.Event_Date = fit.Date_field1;
+										input.Available_Seats = fit.Guest_Limit;
+						)
+					}
+				}
+
+			}
+			calculate_seat as "calculate seat"
+			{
+				type =  form
+				form = Registration_Form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											calculate = Events[ID == input.Events_Name];
+										// calculate.Guest_Limit=input.Available_Seats - input.No_of_Guest;
+										input.Available_Seats = calculate.Guest_Limit;
+						)
+					}
+				}
+
+			}
+			set_gues_seat_count as "set gues seat count"
+			{
+				type =  form
+				form = form_duplicate
+				button = Update_Button1
+				on click
+				{
+					actions 
+					{
+					on click
+					(
+						fetchh = Events[Event_Name == input.Event_Name];
+										fetchh.Guest_Limit=fetchh.Guest_Limit + input.Guest_Limit;
+										openUrl("#Report:All_Events","same window");
+					)
+					}
+				}
+			}
+			disable_event_field as "disable event field"
+			{
+				type =  form
+				form = form_duplicate
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											disable Event_Name;
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+		functions
+		{
+			workflow_duplicate as "workflow duplicate"
+			{
+				type =  functions
+				form = Events
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						openUrl("#Form:form_duplicate?Event_Name=" + input.Event_Name,"popup window","height=<height>,width=<width>");
+					)
+					}
+				}
+			}
+		}
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Copy_of_Events
+			{
+				label placement = left
+			}
+			form Copy_of_Events1
+			{
+				label placement = left
+			}
+			form duplicate_form
+			{
+				label placement = left
+			}
+			form Events
+			{
+				label placement = left
+			}
+			form form_duplicate
+			{
+				label placement = left
+			}
+			form Registration_Form
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Events
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Event_Name as "Event Name"
+								Date_field1 as "Date"
+								Guest_Limit as "Guest Limit"
+								"button action"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Event_Name as "Event Name"
+								Date_field1 as "Date"
+								Guest_Limit as "Guest Limit"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Registrations
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								Phone_Number as "Phone"
+								Event_Date as "Event Date"
+								No_of_Guest as "No of Guest"
+								Available_Seats as "Available Seats"
+								Reg_No as "Reg No"
+								Events_Name as "Events Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								Phone_Number as "Phone"
+								Event_Date as "Event Date"
+								No_of_Guest as "No of Guest"
+								Available_Seats as "Available Seats"
+								Reg_No as "Reg No"
+								Events_Name as "Events Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				form  Copy_of_Events1
+				{
+					icon = "tech-desktop"
+				}
+				form  Copy_of_Events
+				{
+					icon = "tech-desktop"
+				}
+				form  duplicate_form
+				{
+					icon = "tech-desktop"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Events
+				{
+					displayname = "Events"
+					icon = "ui-1-calendar-grid-58"
+					form  Events
+					{
+						icon = "ui-1-calendar-grid-58"
+					}
+					report All_Events
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Registrations
+				{
+					displayname = "Registrations"
+					icon = "design-window-paragraph"
+					form  Registration_Form
+					{
+						icon = "design-window-paragraph"
+					}
+					report All_Registrations
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section form_duplicate
+				{
+					displayname = "form duplicate"
+					icon = "design-2-form"
+					form  form_duplicate
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Copy_of_Events
+			{
+				label placement = auto
+			}
+			form Copy_of_Events1
+			{
+				label placement = auto
+			}
+			form duplicate_form
+			{
+				label placement = auto
+			}
+			form Events
+			{
+				label placement = auto
+			}
+			form form_duplicate
+			{
+				label placement = auto
+			}
+			form Registration_Form
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = lightred
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Copy_of_Events
+			{
+				label placement = auto
+			}
+			form Copy_of_Events1
+			{
+				label placement = auto
+			}
+			form duplicate_form
+			{
+				label placement = auto
+			}
+			form Events
+			{
+				label placement = auto
+			}
+			form form_duplicate
+			{
+				label placement = auto
+			}
+			form Registration_Form
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = lightred
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

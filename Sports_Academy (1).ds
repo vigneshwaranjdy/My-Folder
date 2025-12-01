@@ -1,0 +1,1488 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:15:03
+ * Version      : 1.0
+ */
+ application "Sports Academy"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Available_Days_And_Time
+		{
+			displayname = "Available Days And Time"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Sports_Reg_No
+			(
+				type = number
+				displayname = "Sports Reg No"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Sports_Names
+			(
+				type = picklist	
+				displayname = "Sports Names"
+				values  = Sports_master.ID
+    			displayformat = [Sports_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Multi_Days
+			(
+				type = list	
+				displayname = "Multi Days"
+				values = {"Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"}
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Multi_Time
+			(
+				type = list	
+				displayname = "Multi Time"
+				values  = Calculate_Timing.ID
+    			displayformat = [Total_Time]
+				sortorder = ascending
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Calculate_Timing
+		{
+			displayname = "Calculate Timing"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Start_Time
+			(
+    			type = time
+				displayname = "Start Time"
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			End_Time
+			(
+    			type = time
+				displayname = "End Time"
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Total_Time
+			(
+    			type = text
+				displayname = "Total Time"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Sports_Enrollment
+		{
+			displayname = "Sports Enrollment"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Stud_ID
+			(
+				type = picklist	
+				displayname = "Stud ID"
+				values  = Student_Enrollment.ID
+    			displayformat = [Student_ID + " - " + Student_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Registration_Date
+			(
+    			type = date
+				displayname = "Registration Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			SubForm
+			(
+				type = grid
+				Sports_Type
+				(
+					type = picklist	
+					displayname = "Sports Type"
+					values  = Sports_master.ID
+    				displayformat = [Sports_Name]
+					sortorder = ascending
+					width = medium
+				)
+				Avail_Days
+				(
+					type = picklist
+					displayname = "Avail Days"
+					maxchar = 100
+					values = {"Choice 3"}
+					width = medium
+				)
+				Available_Time
+				(
+					type = picklist	
+					displayname = "Available Time"
+					values  = Calculate_Timing.ID
+    				displayformat = [Total_Time]
+					sortorder = ascending
+					width = medium
+				)
+				Monthly_fee
+				(
+					displayname = "Monthly fee"
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+				Number
+				(
+					type = number
+					initial value = 1
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			No_of_Sports_Registered
+			(
+				type = number
+				displayname = "No of Sports Registered"
+				initial value = 0
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Grand_Total
+			(
+				displayname = "Grand Total"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Sports_master
+		{
+			displayname = "Sports master"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Sports_Number
+			(
+    			type = autonumber
+				displayname = "Sports Number"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Sports_Name
+			(
+    			type = text
+				displayname = "Sports Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Fees_Per_Month
+			(
+				displayname = "Fees Per Month"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have No_of_Slots
+			(
+				type = number
+				displayname = "No of Slots "
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Student_Enrollment
+		{
+			displayname = "Student Enrollment"
+			success message = "Student Enrollment Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Student_ID
+			(
+    			type = autonumber
+				displayname = "Student ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Student_Name
+			(
+    			type = text
+				displayname = "Student Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Phone_No
+			(
+    			type = phonenumber
+				displayname = "Phone No"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have DOB
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Parent_Name
+			(
+    			type = text
+				displayname = "Parent Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Emergecy_Phone
+			(
+    			type = phonenumber
+				displayname = "Emergecy Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list Sports_master_Report
+		{
+			displayName = "Sports master Report"
+			show all rows from Sports_master    
+			(
+				Sports_Name as "Sports Name"
+				No_of_Slots as "No of Slots "
+				Fees_Per_Month as "Fees Per Month"
+				Sports_Number as "Sports Number"
+			)
+		}
+		default list All_Student_Enrollments
+		{
+			displayName = "All Student Enrollments"
+			show all rows from Student_Enrollment    
+			(
+				Student_Name as "Student Name"
+				Phone_No as "Phone No"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Emergecy_Phone as "Emergecy Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				DOB
+				Age
+				Parent_Name as "Parent Name"
+				Student_ID as "Student ID"
+			)
+		}
+		default list Sports_Enrollment_Report
+		{
+			displayName = "Sports Enrollment Report"
+			show all rows from Sports_Enrollment    
+			(
+				Stud_ID as "Stud ID"
+				SubForm.Monthly_fee as "SubForm"
+				Grand_Total as "Grand Total"
+				No_of_Sports_Registered as "No of Sports Registered"
+				Registration_Date as "Registration Date"
+			)
+		}
+		default list Calculate_Timing_Report
+		{
+			displayName = "Calculate Timing Report"
+			show all rows from Calculate_Timing    
+			(
+				Start_Time as "Start Time"
+				End_Time as "End Time"
+				Total_Time as "Total Time"
+			)
+		}
+		default list Available_Days_And_Time_Report
+		{
+			displayName = "Available Days And Time Report"
+			show all rows from Available_Days_And_Time    
+			(
+				Sports_Names as "Sports Names"
+				Multi_Days as "Multi Days"
+				Multi_Time as "Multi Time"
+				Sports_Reg_No as "Sports Reg No"
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			set_age as "set age"
+			{
+				type =  form
+				form = Student_Enrollment
+				record event = on add or edit
+
+				on user input of DOB
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											age = input.DOB.yearsBetween(today);
+										info age;
+										if(age >= 5 && age <= 60)
+										{
+											input.Age = age;
+										}
+										else
+										{
+											alert "you are not eligible ";
+										}
+						)
+					}
+				}
+
+			}
+			disable_fields as "disable  fields"
+			{
+				type =  form
+				form = Sports_Enrollment
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Grand_Total,No_of_Sports_Registered,Registration_Date;
+					}
+				}
+
+			}
+			disable_total_timing as "disable total timing"
+			{
+				type =  form
+				form = Calculate_Timing
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Total_Time;
+					}
+				}
+
+			}
+			duplicate_restrict as "duplicate restrict"
+			{
+				type =  form
+				form = Sports_Enrollment
+				record event = on add or edit
+
+				on add row of SubForm
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// restrict duplicate sports type
+										// connect = Sports_master[ID != null].ID.getAll();
+										// fetchh = input.SubForm.Avail_Days.getall();
+										// connect.removeAll(fetchh);
+										// row.Sports_Type:ui.add(connect);
+										// set no of sports registered
+										// input.No_of_Sports_Registered = input.No_of_Sports_Registered + row.Number;
+						)
+					}
+				}
+
+			}
+			set_total_time as "set total time"
+			{
+				type =  form
+				form = Calculate_Timing
+				record event = on add or edit
+
+				on user input of End_Time
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Total_Time = input.Start_Time.toString() + " to " + input.End_Time.toString();
+						)
+					}
+				}
+
+			}
+			minus_grand_total as "minus grand total"
+			{
+				type =  form
+				form = Sports_Enrollment
+				record event = on add or edit
+
+				on delete row of SubForm
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// input.Grand_Total = input.Grand_Total - row.Monthly_fee;
+										// input.No_of_Sports_Registered = input.No_of_Sports_Registered - row.Number;
+						)
+					}
+				}
+
+			}
+			hide_number_field as "hide number field"
+			{
+				type =  form
+				form = Sports_Enrollment
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											hide SubForm.Number;
+										// disable SubForm.No_of_Slot;
+										// disable SubForm.Monthly_fee;
+						)
+					}
+				}
+
+			}
+			add_numbers as "add numbers"
+			{
+				type =  form
+				form = Available_Days_And_Time
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = Available_Days_And_Time[ID != null];
+										if(var.count() > 1)
+										{
+											input.Sports_Reg_No = 1 + var.count() + 1;
+										}
+						)
+					}
+				}
+
+			}
+			restrict_duplicate_days as "restrict duplicate days"
+			{
+				type =  form
+				form = Sports_Enrollment
+				record event = on add or edit
+
+				on user input of SubForm.Sports_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											connect = Available_Days_And_Time[Sports_Names == row.Sports_Type].Multi_Days.getAll();
+										for each  var in input.SubForm
+										{
+											if(row.Sports_Type == var.Sports_Type)
+											{
+												connect.removeElement(var.Avail_Days);
+											}
+										}
+										row.Avail_Days:ui.add(connect);
+						)
+					}
+				}
+
+			}
+			restrict_available_time as "restrict  available time"
+			{
+				type =  form
+				form = Sports_Enrollment
+				record event = on add or edit
+
+				on user input of SubForm.Avail_Days
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											connect = Available_Days_And_Time[Sports_Names == row.Sports_Type].Multi_Time;
+										for each  var in input.SubForm
+										{
+											if(var.Avail_Days == row.Avail_Days)
+											{
+												connect.removeElement(var.Available_Time);
+											}
+										}
+										row.Available_Time:ui.add(connect);
+						)
+					}
+				}
+
+			}
+			restrict_sports_name_afte as "restrict sports name after days complete"
+			{
+				type =  form
+				form = Sports_Enrollment
+				record event = on add or edit
+
+				on add row of SubForm
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// connect = Available_Days_And_Time[Sports_Names == row.Sports_Type].Sports_Names.getAll();
+										// for each var in input.SubForm
+										// {
+										// 	if (row.Avail_Days == var.Avail_Days) 
+										//     {
+										// 		connect.removeElement(var.Sports_Type);
+										//     }
+										// }
+										// row.Sports_Type:ui.add(connect);
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Available_Days_And_Time
+			{
+				label placement = left
+			}
+			form Calculate_Timing
+			{
+				label placement = left
+			}
+			form Sports_Enrollment
+			{
+				label placement = left
+			}
+			form Sports_master
+			{
+				label placement = left
+			}
+			form Student_Enrollment
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report Sports_master_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Sports_Name as "Sports Name"
+								No_of_Slots as "No of Slots "
+								Fees_Per_Month as "Fees Per Month"
+								Sports_Number as "Sports Number"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Sports_Name as "Sports Name"
+								No_of_Slots as "No of Slots "
+								Fees_Per_Month as "Fees Per Month"
+								Sports_Number as "Sports Number"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Student_Enrollments
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Student_Name as "Student Name"
+								Phone_No as "Phone No"
+								Emergecy_Phone as "Emergecy Phone"
+								DOB
+								Age
+								Parent_Name as "Parent Name"
+								Student_ID as "Student ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Student_Name as "Student Name"
+								Phone_No as "Phone No"
+								Emergecy_Phone as "Emergecy Phone"
+								DOB
+								Age
+								Parent_Name as "Parent Name"
+								Student_ID as "Student ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Sports_Enrollment_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Stud_ID as "Stud ID"
+								Registration_Date as "Registration Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Stud_ID as "Stud ID"
+								SubForm.Monthly_fee as "SubForm"
+								Grand_Total as "Grand Total"
+								No_of_Sports_Registered as "No of Sports Registered"
+								Registration_Date as "Registration Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Calculate_Timing_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Start_Time as "Start Time"
+								End_Time as "End Time"
+								Total_Time as "Total Time"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Start_Time as "Start Time"
+								End_Time as "End Time"
+								Total_Time as "Total Time"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Available_Days_And_Time_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Sports_Names as "Sports Names"
+								Multi_Days as "Multi Days"
+								Multi_Time as "Multi Time"
+								Sports_Reg_No as "Sports Reg No"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Sports_Names as "Sports Names"
+								Multi_Days as "Multi Days"
+								Multi_Time as "Multi Time"
+								Sports_Reg_No as "Sports Reg No"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Sports_master
+				{
+					displayname = "Sports master"
+					icon = "sport-crown"
+					form  Sports_master
+					{
+						icon = "sport-crown"
+					}
+					report Sports_master_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Student_Enrollments
+				{
+					displayname = "Student Enrollments"
+					icon = "education-pencil-47"
+					form  Student_Enrollment
+					{
+						icon = "education-pencil-47"
+					}
+					report All_Student_Enrollments
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Sports_Enrollment
+				{
+					displayname = "Sports Enrollment"
+					icon = "education-school"
+					form  Sports_Enrollment
+					{
+						icon = "education-school"
+					}
+					report Sports_Enrollment_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Calculate_Timing
+				{
+					displayname = "Calculate Timing"
+					icon = "travel-pool"
+					form  Calculate_Timing
+					{
+						icon = "travel-pool"
+					}
+					report Calculate_Timing_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Available_Days_And_Time
+				{
+					displayname = "Available Days And Time"
+					icon = "users-2-a-time"
+					form  Available_Days_And_Time
+					{
+						icon = "users-2-a-time"
+					}
+					report Available_Days_And_Time_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Available_Days_And_Time
+			{
+				label placement = auto
+			}
+			form Calculate_Timing
+			{
+				label placement = auto
+			}
+			form Sports_Enrollment
+			{
+				label placement = auto
+			}
+			form Sports_master
+			{
+				label placement = auto
+			}
+			form Student_Enrollment
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = yellow
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Available_Days_And_Time
+			{
+				label placement = auto
+			}
+			form Calculate_Timing
+			{
+				label placement = auto
+			}
+			form Sports_Enrollment
+			{
+				label placement = auto
+			}
+			form Sports_master
+			{
+				label placement = auto
+			}
+			form Student_Enrollment
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = yellow
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

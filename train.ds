@@ -1,0 +1,1869 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:16:01
+ * Version      : 1.0
+ */
+ application "train"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Ticket_Type
+		{
+			displayname = "Ticket Type"
+			success message = "Ticket Type Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Ticket_Type
+			(
+    			type = text
+				displayname = "Ticket Type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Train_Class
+		{
+			displayname = "Train Class"
+			success message = "Train Class Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Ticket_ID
+			(
+    			type = autonumber
+				displayname = "Ticket ID"
+				start index = 101
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Aadhar_No
+			(
+				type = number
+				displayname = "Aadhar No"
+				maxchar = 12
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			DOB
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Start_Placee
+			(
+				type = picklist	
+				displayname = "Start Placee"
+				values  = Train_Names.ID
+    			displayformat = [Start_Place]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			End_Placee
+			(
+				type = picklist	
+				displayname = "End Placee"
+				values  = Train_Names[ID == input.Start_Placee].ID
+    			displayformat = [End_Place]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Train_Type
+			(
+				type = picklist	
+				displayname = "Train Type"
+				values  = Train_Type.ID
+    			displayformat = [Train_Types]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Train_Names
+			(
+				type = picklist	
+				displayname = "Train Names"
+				values  = Train_Names[Train_Type.ID == input.Train_Type && ID == input.Start_Placee && ID == input.End_Placee].ID
+    			displayformat = [Train_Name]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Starts_Time
+			(
+    			type = time
+				displayname = "Starts Time"
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Ends_Time
+			(
+    			type = time
+				displayname = "Ends Time"
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Ticket_Type
+			(
+				type = picklist
+				maxchar = 100
+				values = {"First Class","Second Class","Unreserve"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Ticket_Price
+			(
+				displayname = "Ticket Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Ticket_Quantity
+			(
+				type = number
+				displayname = "Ticket Quantity"
+				initial value = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Total_Ticket_Cost
+			(
+				displayname = "Total Ticket Cost"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Train_End_Place
+		{
+			displayname = "Train End Place"
+			success message = "Train End Place Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Auto_Number
+			(
+    			type = autonumber
+				displayname = "Auto Number"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Train_Types
+			(
+				type = picklist	
+				displayname = "Train Types"
+				values  = Train_Type.ID
+    			displayformat = [Train_Types]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Train_Names
+			(
+				type = picklist	
+				displayname = "Train Names"
+				values  = Train_Names[Train_Type.ID == input.Train_Types].ID
+    			displayformat = [Train_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			End_Place
+			(
+    			type = text
+				displayname = "End Place"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			End_Time
+			(
+    			type = time
+				displayname = "End Time"
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Train_Names
+		{
+			displayname = "Train Names"
+			success message = "Train Name Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Train_Type
+			(
+				type = picklist	
+				displayname = "Train Type"
+				values  = Train_Type.ID
+    			displayformat = [Train_Types]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Train_Name
+			(
+    			type = text
+				displayname = "Train Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Start_Place
+			(
+    			type = text
+				displayname = "Start Place"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			End_Place
+			(
+    			type = text
+				displayname = "End Place"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Start_Time
+			(
+    			type = time
+				displayname = "Start Time"
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			End_Time
+			(
+    			type = time
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Train_Pass
+		{
+			displayname = "Train Pass"
+			success message = "Train Pass Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Aadhar_No
+			(
+				type = number
+				displayname = "Aadhar No"
+				maxchar = 12
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			START_PLACE
+			(
+				type = picklist	
+				displayname = "START PLACE"
+				values  = Train_Names.ID
+    			displayformat = [Start_Place]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			END_PLACE
+			(
+				type = picklist	
+				displayname = "END PLACE"
+				values  = Train_Names[ID == input.START_PLACE].ID
+    			displayformat = [End_Place]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Train_Type
+			(
+				type = picklist	
+				displayname = "Train Type"
+				values  = Train_Type.ID
+    			displayformat = [Train_Types]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Train_Names
+			(
+				type = picklist	
+				displayname = "Train Names"
+				values  = Train_Names[Train_Type.ID == input.Train_Type && ID == input.START_PLACE && ID == input.END_PLACE].ID
+    			displayformat = [Train_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			START_TIME
+			(
+    			type = time
+				displayname = "START TIME"
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			END_TIME
+			(
+    			type = time
+				displayname = "END TIME"
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Ticket_Types
+			(
+				type = picklist
+				displayname = "Ticket Types"
+				maxchar = 100
+				values = {"Monthly","Three Months","Yearly"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			TICKET_COST
+			(
+				displayname = "TICKET COST"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Train_Type
+		{
+			displayname = "Train Type"
+			success message = "Train Type Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Train_Types
+			(
+    			type = text
+				displayname = "Train Types"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Train_Types
+		{
+			displayName = "All Train Types"
+			show all rows from Train_Type    
+			(
+				Train_Types as "Train Types"
+			)
+		}
+		default list All_Train_Names
+		{
+			displayName = "All Train Names"
+			show all rows from Train_Names    
+			(
+				Train_Type as "Train Type"
+				Train_Name as "Train Name"
+				Start_Time as "Start Time"
+				Start_Place as "Start Place"
+				End_Place as "End Place"
+				End_Time
+			)
+		}
+		default list All_Train_End_Places
+		{
+			displayName = "All Train End Places"
+			show all rows from Train_End_Place    
+			(
+				Train_Types as "Train Types"
+				Train_Names as "Train Names"
+				End_Place as "End Place"
+				End_Time as "End Time"
+				Auto_Number as "Auto Number"
+			)
+		}
+		default list All_Train_Classes
+		{
+			displayName = "All Train Classes"
+			show all rows from Train_Class    
+			(
+				Train_Type as "Train Type"
+				Train_Names as "Train Names"
+				Starts_Time as "Starts Time"
+				Ends_Time as "Ends Time"
+				Ticket_Price as "Ticket Price"
+				Ticket_Type
+				Start_Placee as "Start Placee"
+				End_Placee as "End Placee"
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Aadhar_No as "Aadhar No"
+				DOB
+				Age
+				Ticket_Quantity as "Ticket Quantity"
+				Total_Ticket_Cost as "Total Ticket Cost"
+				Ticket_ID as "Ticket ID"
+			)
+		}
+		default list All_Ticket_Types
+		{
+			displayName = "All Ticket Types"
+			show all rows from Ticket_Type    
+			(
+				Ticket_Type as "Ticket Type"
+			)
+		}
+		default list All_Train_Passes
+		{
+			displayName = "All Train Passes"
+			show all rows from Train_Pass    
+			(
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Aadhar_No as "Aadhar No"
+				Age
+				START_TIME as "START TIME"
+				END_TIME as "END TIME"
+				Ticket_Types as "Ticket Types"
+				START_PLACE as "START PLACE"
+				END_PLACE as "END PLACE"
+				Train_Type as "Train Type"
+				Train_Names as "Train Names"
+				TICKET_COST as "TICKET COST"
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			set_type_cost as "set type cost"
+			{
+				type =  form
+				form = Train_Class
+				record event = on add or edit
+
+				on user input of Ticket_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											connect = Train_Type[ID == input.Train_Type];
+										// Superfast ticket cost
+										if(connect.Train_Types == "Superfast")
+										{
+											if(input.Ticket_Type == "First Class")
+											{
+												input.Ticket_Price = 1000;
+											}
+											else if(input.Ticket_Type == "Second Class")
+											{
+												input.Ticket_Price = 500;
+											}
+											else if(input.Ticket_Type == "Unreserve")
+											{
+												input.Ticket_Price = 100;
+											}
+										}
+										// Express ticket cost
+										else if(connect.Train_Types == "Express")
+										{
+											if(input.Ticket_Type == "First Class")
+											{
+												input.Ticket_Price = 800;
+											}
+											else if(input.Ticket_Type == "Second Class")
+											{
+												input.Ticket_Price = 300;
+											}
+											else if(input.Ticket_Type == "Unreserve")
+											{
+												input.Ticket_Price = 80;
+											}
+										}
+										// Memo ticket cost
+										else if(connect.Train_Types == "Memo")
+										{
+											if(input.Ticket_Type == "First Class")
+											{
+												input.Ticket_Price = 500;
+											}
+											else if(input.Ticket_Type == "Second Class")
+											{
+												input.Ticket_Price = 200;
+											}
+											else if(input.Ticket_Type == "Unreserve")
+											{
+												input.Ticket_Price = 50;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			convert_to_null as "convert to null"
+			{
+				type =  form
+				form = Train_Class
+				record event = on add or edit
+
+				on user input of Train_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Train_Type != null)
+										{
+											input.Ticket_Type = null;
+										}
+						)
+					}
+				}
+
+			}
+			Ui_add as "Ui add"
+			{
+				type =  form
+				form = Train_Class
+				record event = on add or edit
+
+				on user input of End_Placee
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = Train_Names[Start_Place == input.Start_Placee.Start_Place && End_Place == input.End_Placee.End_Place];
+										var1 = var.Train_Type.getall();
+										// info var1.Train_Type;
+										input.Train_Type:ui.add(var1);
+						)
+					}
+				}
+
+			}
+			set_end_and_start_time as "set end and start time"
+			{
+				type =  form
+				form = Train_Class
+				record event = on add or edit
+
+				on user input of Train_Names
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											connect = Train_Names[ID == input.Train_Names];
+										input.Starts_Time = connect.Start_Time;
+										input.Ends_Time = connect.End_Time;
+						)
+					}
+				}
+
+			}
+			calculate_age as "calculate  age"
+			{
+				type =  form
+				form = Train_Class
+				record event = on add or edit
+
+				on user input of DOB
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											age = input.DOB.yearsBetween(today);
+										input.Age = age;
+										if(input.Age <= 10)
+										{
+											alert "Age not valid";
+										}
+						)
+					}
+				}
+
+			}
+			set_train_type as "set train type"
+			{
+				type =  form
+				form = Train_Pass
+				record event = on add or edit
+
+				on user input of END_PLACE
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// var = Train_Names[Start_Place == input.Start_Placee.Start_Place && End_Place == input.End_Placee.End_Place];
+										// var1 = var.Train_Type.getall();
+										// // info var1.Train_Type;
+										// input.Train_Type:ui.add(var1);
+										var = Train_Names[Start_Place == input.START_PLACE.Start_Place && End_Place == input.END_PLACE.End_Place];
+										var1 = var.Train_Type.getall();
+										input.Train_Type:ui.add(var1);
+						)
+					}
+				}
+
+			}
+			set_time_and_end_time as "set time and end time"
+			{
+				type =  form
+				form = Train_Pass
+				record event = on add or edit
+
+				on user input of Train_Names
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											connect = Train_Names[ID == input.Train_Names];
+										input.START_TIME = connect.Start_Time;
+										input.END_TIME = connect.End_Time;
+						)
+					}
+				}
+
+			}
+			set_different_cost as "set different cost"
+			{
+				type =  form
+				form = Train_Pass
+				record event = on add or edit
+
+				on user input of Ticket_Types
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											connect = Train_Type[ID == input.Train_Type];
+										// Superfast ticket cost
+										if(connect.Train_Types == "Superfast")
+										{
+											if(input.Ticket_Types == "Monthly")
+											{
+												input.TICKET_COST = 1000;
+											}
+											else if(input.Ticket_Types == "Three Months")
+											{
+												input.TICKET_COST = 500;
+											}
+											else if(input.Ticket_Types == "Yearly")
+											{
+												input.TICKET_COST = 100;
+											}
+										}
+										// Express ticket cost
+										else if(connect.Train_Types == "Express")
+										{
+											if(input.Ticket_Types == "Monthly")
+											{
+												input.TICKET_COST = 800;
+											}
+											else if(input.Ticket_Types == "Three Months")
+											{
+												input.TICKET_COST = 300;
+											}
+											else if(input.Ticket_Types == "Yearly")
+											{
+												input.TICKET_COST = 80;
+											}
+										}
+										// Memo ticket cost
+										else if(connect.Train_Types == "Memo")
+										{
+											if(input.Ticket_Types == "Monthly")
+											{
+												input.TICKET_COST = 500;
+											}
+											else if(input.Ticket_Types == "Three Months")
+											{
+												input.TICKET_COST = 200;
+											}
+											else if(input.Ticket_Types == "Yearly")
+											{
+												input.TICKET_COST = 50;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			set_total_price_for_ticke as "set total price for tickets"
+			{
+				type =  form
+				form = Train_Class
+				record event = on add or edit
+
+				on user input of Ticket_Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Total_Ticket_Cost = input.Ticket_Quantity * input.Ticket_Price;
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Ticket_Type
+			{
+				label placement = left
+			}
+			form Train_Class
+			{
+				label placement = left
+			}
+			form Train_End_Place
+			{
+				label placement = left
+			}
+			form Train_Names
+			{
+				label placement = left
+			}
+			form Train_Pass
+			{
+				label placement = left
+			}
+			form Train_Type
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Train_Types
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Train_Types as "Train Types"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Train_Types as "Train Types"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Train_Names
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Train_Type as "Train Type"
+								Train_Name as "Train Name"
+								Start_Time as "Start Time"
+								Start_Place as "Start Place"
+								End_Place as "End Place"
+								End_Time
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Train_Type as "Train Type"
+								Train_Name as "Train Name"
+								Start_Time as "Start Time"
+								Start_Place as "Start Place"
+								End_Place as "End Place"
+								End_Time
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Train_End_Places
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Auto_Number as "Auto Number"
+								Train_Types as "Train Types"
+								Train_Names as "Train Names"
+								End_Place as "End Place"
+								End_Time as "End Time"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Train_Types as "Train Types"
+								Train_Names as "Train Names"
+								End_Place as "End Place"
+								End_Time as "End Time"
+								Auto_Number as "Auto Number"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Train_Classes
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Ticket_ID as "Ticket ID"
+								Train_Type as "Train Type"
+								Train_Names as "Train Names"
+								Starts_Time as "Starts Time"
+								Ends_Time as "Ends Time"
+								Ticket_Type
+								Name
+								Aadhar_No as "Aadhar No"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Train_Type as "Train Type"
+								Train_Names as "Train Names"
+								Starts_Time as "Starts Time"
+								Ends_Time as "Ends Time"
+								Ticket_Price as "Ticket Price"
+								Ticket_Type
+								Start_Placee as "Start Placee"
+								End_Placee as "End Placee"
+								Name
+								Aadhar_No as "Aadhar No"
+								DOB
+								Age
+								Ticket_Quantity as "Ticket Quantity"
+								Total_Ticket_Cost as "Total Ticket Cost"
+								Ticket_ID as "Ticket ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Ticket_Types
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Ticket_Type as "Ticket Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Ticket_Type as "Ticket Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Train_Passes
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								Aadhar_No as "Aadhar No"
+								Age
+								START_TIME as "START TIME"
+								END_TIME as "END TIME"
+								Ticket_Types as "Ticket Types"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								Aadhar_No as "Aadhar No"
+								Age
+								START_TIME as "START TIME"
+								END_TIME as "END TIME"
+								Ticket_Types as "Ticket Types"
+								START_PLACE as "START PLACE"
+								END_PLACE as "END PLACE"
+								Train_Type as "Train Type"
+								Train_Names as "Train Names"
+								TICKET_COST as "TICKET COST"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				form  Train_End_Place
+				{
+					icon = "media-1-button-next"
+				}
+				report All_Train_End_Places
+				{
+					icon = "tech-desktop"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Train_Types
+				{
+					displayname = "Train Types"
+					icon = "transportation-train-speed"
+					form  Train_Type
+					{
+						icon = "transportation-train-speed"
+					}
+					report All_Train_Types
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Train_Names
+				{
+					displayname = "Train Names"
+					icon = "transportation-train-speed"
+					form  Train_Names
+					{
+						icon = "transportation-train-speed"
+					}
+					report All_Train_Names
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Train_Classes
+				{
+					displayname = "Train Classes"
+					icon = "transportation-train-speed"
+					form  Train_Class
+					{
+						icon = "transportation-train-speed"
+					}
+					report All_Train_Classes
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Ticket_Types
+				{
+					displayname = "Ticket Types"
+					icon = "media-1-ticket-75"
+					form  Ticket_Type
+					{
+						icon = "media-1-ticket-75"
+					}
+					report All_Ticket_Types
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Train_Passes
+				{
+					displayname = "Train Passes"
+					icon = "transportation-train-speed"
+					form  Train_Pass
+					{
+						icon = "transportation-train-speed"
+					}
+					report All_Train_Passes
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Ticket_Type
+			{
+				label placement = auto
+			}
+			form Train_Class
+			{
+				label placement = auto
+			}
+			form Train_End_Place
+			{
+				label placement = auto
+			}
+			form Train_Names
+			{
+				label placement = auto
+			}
+			form Train_Pass
+			{
+				label placement = auto
+			}
+			form Train_Type
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = amethyst
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Ticket_Type
+			{
+				label placement = auto
+			}
+			form Train_Class
+			{
+				label placement = auto
+			}
+			form Train_End_Place
+			{
+				label placement = auto
+			}
+			form Train_Names
+			{
+				label placement = auto
+			}
+			form Train_Pass
+			{
+				label placement = auto
+			}
+			form Train_Type
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = amethyst
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

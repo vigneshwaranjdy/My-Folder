@@ -1,0 +1,1544 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:20:10
+ * Version      : 1.0
+ */
+ application "employee"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Add_Employee
+		{
+			displayname = "Add Employee"
+			success message = "Employee Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Employee_ID
+			(
+    			type = autonumber
+				start index = 100
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Employee_Name
+			(
+    			type = name
+				displayname = "Employee Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			DOB
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Gender
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"Male","Female","Others"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Blood_Group
+			(
+				type = picklist
+				displayname = "Blood Group"
+				maxchar = 100
+				values = {"B+","A+","AB-","O+","O-","A-","B-","AB+","Bombay Blood"}
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have unique Phone_NO
+			(
+    			type = phonenumber
+				displayname = "Phone NO"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Department
+			(
+				type = picklist
+				maxchar = 100
+				values = {"IT","Finance","HR","Customer Support","Sales & Marketing"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Employee_Role
+			(
+				type = picklist
+				displayname = "Employee Role"
+				maxchar = 100
+				values = {"HR","Manager","Developer","TL"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Gross_Salary
+			(
+				type = number
+				displayname = "Gross Salary"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Employee_LOP
+			(
+				type = number
+				displayname = "Employee LOP"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			No_of_Absent
+			(
+				type = number
+				displayname = "No of Absent"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Employee_DA
+			(
+				type = number
+				displayname = "Employee DA"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Employee_PF
+			(
+				type = number
+				displayname = "Employee PF"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Employee_Tax
+			(
+				type = number
+				displayname = "Employee Tax"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Employee_Commision
+			(
+				type = number
+				displayname = "Employee Commision"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Net_Salary
+			(
+				type = number
+				displayname = "Net Salary"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Qualification
+			(
+				type = grid
+				values  = Qualification_Sub_form.ID
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					Submit1
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		print template
+			{
+				Invoice
+				{
+							content = {"pageNumberOption":null,"orientation":"null","images":[{"fileName":"","imageId":"","imageType":"","fileId":""},{"fileName":"","imageId":"","imageType":"","fileId":""},{"fileName":"","imageId":"","imageType":"","fileId":""}],"imageId":"","isFooterEnabled":true,"footer":{"imageId":"","elements":[{"type":"columns","element":{"split":"28,50,22","id":"u_elem_34271","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_3427819999999995","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_34278299999999814","fields":[],"content":"<div style=\"\">\n   <br />\n  <\/div>"}},{"type":"columns","element":{"split":"14,86","id":"u_elem_34278299999999814","elemStyle":"","collayouts":[{"colElements":[{"type":"image","element":{"imageId":"","size":"NONE","src":"https://static.zohocdn.com/creator/appbuilder/images/print-templates/z-logo-green.91cc40399e72c75c2f556d8d09d78ba9.png","captionMargin":"0px auto","alt":"","caption":"","selectFormCompId":"","id":"u_elem_34279","align":"left","elemStyle":"border: 0px solid rgb(169, 169, 169); margin-top: 5px; padding-left: 5px; width: 54px","formCompId":""}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_3427909999999986","fields":[],"content":"<div style=\"\">\n   <p><span><span><b><font\n              size=\"3\">Zylker Inc<\/font><\/b><\/span><\/span><\/p>\n   <p><span><span><span><span><font\n              size=\"3\">4141 Hacienda Drive, Pleasanton, CA, 94588, United States<\/font><\/span><\/span><br /><\/span><\/span><\/p>\n   <p><span><span><span><span><font\n              size=\"3\"><br /><\/font><\/span><\/span><\/span><\/span><\/p>\n   <p><span><span><span><span><font\n              size=\"3\">THANK YOU!<\/font><\/span><\/span><\/span><\/span><\/p>\n   <p><span><span><span><span><font size=\"3\"><br /><\/font><\/span><\/span><\/span><\/span><\/p>\n  <\/div>"}}]}]}},{"type":"text","element":{"id":"u_elem_3427909999999986","fields":[],"content":"<div style=\"\">\n   <br />\n  <\/div>"}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_3427909999999986","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]}]}}],"style":"background-repeat: no-repeat; background-size: 127%; background-position: -110px -29px; background-image: url(https://static.zohocdn.com/creator/appbuilder/images/print-templates/invoice2-footer.0f118a5c3e4001ca332ebfd2457dad83.png)","bgImg":""},"containerStyle":"","templateStyle":"text-align: left; width: 793.7px; margin: 0px auto; padding: 30px","version":"2","layout":"1","mainLayout":[{"elements":[{"type":"columns","element":{"split":"34,26,40","id":"u_elem_3417489999999991","elemStyle":"","collayouts":[{"colElements":[{"type":"columns","element":{"split":"5,95","id":"u_elem_34202799999999814","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_3420459999999986","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_34205","fields":[],"content":"<div style=\"\">\n   <p><b><font size=\"3\"> Bill To<\/font><\/b><\/p>\n  <\/div>"}},{"id":"u_elem_14779753174093325","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"font-size: 16px","fieldLayoutType":"4","labelText":"Bill To","wrapperStyle":"","labelStyle":"width: 50%; display: none","Select_Field":true,"formCompId":"0","labelTextStyle":""}},{"id":"u_elem_45409799999999814","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"","fieldLayoutType":"2","labelText":"Age","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Age","labelTextStyle":""}}]}]}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_3420509999999986","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_34205299999999814","fields":[],"content":"<div style=\"\">\n   <p><font\n      size=\"7\">TAX <b>INVOICE<\/b><\/font><\/p>\n   <p><font\n            size=\"3\">Invoice#&nbsp;<span><span>INV-17<\/span><\/span><\/font><\/p>\n   <p><span><span><b><font size=\"3\">Balance Due :&nbsp;<span><span>\u20b9 561.75<\/span><\/span><\/font><\/b><\/span><\/span><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_3420589999999991","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_342055","fields":[],"content":"<div style=\"\">\n   <br />\n   <br />\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_3420659999999986","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_3420639999999991","fields":[],"content":"<div style=\"background-color: rgb(245, 245, 245)\">\n   <p><br /><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"35,36,29","id":"u_elem_3420669999999995","elemStyle":"background-color: rgb(245, 245, 245)","collayouts":[{"colElements":[{"type":"columns","element":{"split":"5,95","id":"u_elem_3422109999999986","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_3422259999999986","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_3422269999999995","fields":[],"content":"<div style=\"\">\n   <p><font size=\"3\"><b>Invoice Date :<\/b>&nbsp;<span><span>17-Oct-2018<\/span><\/span><\/font><\/p>\n  <\/div>"}}]}]}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_3422269999999995","fields":[],"content":"<div style=\"\">\n   <p><font size=\"3\"><b>Terms :<\/b>&nbsp;<span><span>Due On Receipt<\/span><\/span><\/font><\/p>\n  <\/div>"}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_34222799999999814","fields":[],"content":"<div style=\"\">\n   <p><font size=\"3\"><b>Due Date :<\/b>&nbsp;<span><span>17-Oct-2020<\/span><\/span><\/font><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"35,36,29","id":"u_elem_34222799999999814","elemStyle":"background-color: rgb(245, 245, 245)","collayouts":[{"colElements":[{"type":"columns","element":{"split":"5,95","id":"u_elem_3422469999999995","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_3422539999999991","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_3422559999999986","fields":[],"content":"<div style=\"\">\n   <p><font size=\"3\"><b>P.O.# :<\/b>&nbsp;<span><span>321014<\/span><\/span><\/font><\/p>\n  <\/div>"}}]}]}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_3422559999999986","fields":[],"content":"<div style=\"\">\n   <p><font size=\"3\"><b>Project Name :<\/b>&nbsp;<span><span>Design Project<\/span><\/span><\/font><\/p>\n  <\/div>"}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_3422559999999986","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_3422589999999991","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_3422569999999995","fields":[],"content":"<div style=\"background-color: rgb(245, 245, 245)\">\n   <p><br /><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_34226299999999814","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_3422619999999995","fields":[],"content":"<div style=\"\">\n   <br />\n   <br />\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_3422639999999991","elemStyle":"","collayouts":[{"colElements":[{"id":"u_elem_14779753174127680","type":"lookupfields","element":{"valueStyle":"width: 50%; border-top: 1px solid rgb(240, 240, 240); border-right: 1px solid rgb(240, 240, 240); border-left: 1px solid rgb(240, 240, 240)","valueTextStyle":"","fieldLayoutType":"1","refFormID":"-1","Select_Related_Field":true,"labelText":"SF2","wrapperStyle":"","labelStyle":"width: 50%; display: none","refFields":[{"valueStyle":"text-align: center; border-bottom: 1px solid rgb(240, 240, 240)","fieldLayoutType":"2","labelText":"#","labelStyle":"width: 6%; text-align: center; font-weight: bold","Select_Field":true,"formCompId":"0"},{"valueStyle":"text-align: left; border-bottom: 1px solid rgb(240, 240, 240); padding: 2em 2em 2em 0.7em","fieldLayoutType":"2","labelText":"Item","labelStyle":"width: 24%; text-align: left; font-weight: bold","Select_Field":true,"formCompId":"0"},{"valueStyle":"text-align: left; border-bottom: 1px solid rgb(240, 240, 240); padding: 2em 2em 2em 0.7em","fieldLayoutType":"2","labelText":"Description","labelStyle":"width: 30%; text-align: left; font-weight: bold","Select_Field":true,"formCompId":"0"},{"valueStyle":"text-align: center; border-bottom: 1px solid rgb(240, 240, 240); padding: 2em 2em 2em 0.7em","fieldLayoutType":"2","labelText":"Qty","labelStyle":"width: 10%; text-align: center; font-weight: bold","Select_Field":true,"formCompId":"0"},{"valueStyle":"text-align: center; border-bottom: 1px solid rgb(240, 240, 240); padding: 2em 2em 2em 0.7em","fieldLayoutType":"2","labelText":"Rate","labelStyle":"width: 10%; text-align: center; font-weight: bold","Select_Field":true,"formCompId":"0"},{"valueStyle":"text-align: right; border-bottom: 1px solid rgb(240, 240, 240); padding: 2em 2.3em 2em 0.7em","fieldLayoutType":"2","labelText":"Discount","labelStyle":"width: 10%; text-align: center; font-weight: bold","Select_Field":true,"formCompId":"0"},{"valueStyle":"text-align: right; border-bottom: 1px solid rgb(240, 240, 240); padding: 2em 2.5em 2em 0.7em","fieldLayoutType":"2","labelText":"Amount","labelStyle":"width: 10%; text-align: center; font-weight: bold","Select_Field":true,"formCompId":"0"}],"formCompId":"-1","labelTextStyle":"font-weight: bold"}}]}]}},{"type":"columns","element":{"split":"66,32,2","id":"u_elem_342265","elemStyle":"border: 1px solid rgb(245, 245, 245)","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_3425209999999986","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]},{"colElements":[{"id":"u_elem_14779753174143770","type":"fields","element":{"valueStyle":"width: 35%; padding-right: 0.8em","valueTextStyle":"text-align: right","fieldLayoutType":"2","labelText":"Sub Total","wrapperStyle":"","labelStyle":"width: 65%; background-color: rgb(255, 255, 255); padding-right: 1em","Select_Field":true,"formCompId":"0","labelTextStyle":"font-weight: bold; text-align: right"}},{"id":"u_elem_14779753174146214","type":"fields","element":{"valueStyle":"width: 35%; padding-right: 0.8em","valueTextStyle":"text-align: right","fieldLayoutType":"2","labelText":"Sample Tax1 (4.70%)","wrapperStyle":"","labelStyle":"width: 65%; background-color: rgb(255, 255, 255); padding-right: 1em","Select_Field":true,"formCompId":"0","labelTextStyle":"font-weight: bold; text-align: right"}},{"id":"u_elem_14779753174148078","type":"fields","element":{"valueStyle":"width: 35%; padding-right: 0.8em","valueTextStyle":"text-align: right","fieldLayoutType":"2","labelText":"Total","wrapperStyle":"","labelStyle":"width: 65%; background-color: rgb(255, 255, 255); padding-right: 1em","Select_Field":true,"formCompId":"0","labelTextStyle":"font-weight: bold; text-align: right"}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_342525","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"66,32,2","id":"u_elem_3425259999999986","elemStyle":"background-color: rgb(245, 245, 245); border: 1px solid rgb(245, 245, 245)","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_34256","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]},{"colElements":[{"id":"u_elem_14779753174719516","type":"fields","element":{"valueStyle":"width: 35%; padding-right: 0.8em","valueTextStyle":"text-align: right; font-weight: bold","fieldLayoutType":"2","labelText":"Balance Due","wrapperStyle":"","labelStyle":"width: 65%; background-color: rgb(245, 245, 245); padding-right: 1em","Select_Field":true,"formCompId":"0","labelTextStyle":"text-align: right; font-weight: bold"}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_3425609999999986","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_34256299999999814","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_3425609999999986","fields":[],"content":"<div style=\"\">\n   <br />\n   <br />\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"2,98","id":"u_elem_342565","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_3426239999999991","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_3426239999999991","fields":[],"content":"<div style=\"\">\n   <p><font size=\"3\"><b>Notes<\/b><\/font><\/p>\n   <p><font size=\"3\">Please include the invoice number (present at the top right) in your cheque.<\/font><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_3426259999999986","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_3426239999999991","fields":[],"content":"<div style=\"\">\n   <br />\n   <br />\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"2,98","id":"u_elem_3426259999999986","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_3427069999999995","fields":[],"content":"<div style=\"\">\n   <p><br /><\/p>\n  <\/div>"}}]},{"colElements":[{"type":"text","element":{"id":"u_elem_3427069999999995","fields":[],"content":"<div style=\"\">\n   <p><font\n      size=\"3\"><b>Terms &amp; Conditions<\/b><\/font><\/p>\n   <p><font size=\"3\">Total payment due in 30 days. There will be a 1.5% of the total bill payable per month, chargeable&nbsp;on late invoices.<\/font><\/p>\n  <\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_34270799999999814","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_3427069999999995","fields":[],"content":"<div style=\"\">\n   <br />\n   <br />\n  <\/div>"}}]}]}}],"id":1}],"resize":"A4","themeFont":"lato","isHeaderEnabled":false}
+				}
+			}
+		}
+		form Add_Qualification
+		{
+			displayname = "Add Qualification"
+			success message = "Qualification Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Qualification
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Add"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Department
+		{
+			success message = "Department Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Department
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form New_Employee_Data
+		{
+			displayname = "New Employee Data"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Emp_ID
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Emp_Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Emp_Phone
+			(
+    			type = phonenumber
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Emp_Role
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Emp_Salary
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Qualification_Sub_form
+		{
+			displayname = "Qualification Sub form"
+			success message = "Qualification Sub Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Qualification
+			(
+				type = picklist	
+				values  = Add_Qualification.ID
+    			displayformat = [Qualification]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Employees
+		{
+			displayName = "All Employees"
+			show all rows from Add_Employee    
+			(
+				Employee_Name  as "Employee Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Age
+				DOB
+				Blood_Group as "Blood Group"
+				Phone_NO as "Phone NO"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Email
+				Employee_Role as "Employee Role"
+				Department
+				Gender
+				Employee_DA as "Employee DA"
+				Employee_PF as "Employee PF"
+				Employee_Tax as "Employee Tax"
+				Employee_Commision as "Employee Commision"
+				Gross_Salary as "Gross Salary"
+				Net_Salary as "Net Salary"
+				Employee_LOP as "Employee LOP"
+				No_of_Absent as "No of Absent"
+				Employee_ID
+			)
+		}
+		default list All_Qualifications
+		{
+			displayName = "All Qualifications"
+			show all rows from Add_Qualification    
+			(
+				Qualification
+			)
+		}
+		default list All_Qualification_Subs
+		{
+			displayName = "All Qualification Subs"
+			show all rows from Qualification_Sub_form    
+			(
+				Qualification
+			)
+		}
+		default list All_Departments
+		{
+			displayName = "All Departments"
+			show all rows from Department    
+			(
+				Department
+			)
+		}
+		default list New_Employee_Data_Report
+		{
+			displayName = "New Employee Data Report"
+			show all rows from New_Employee_Data    
+			(
+				Emp_Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Emp_ID
+				Emp_Phone
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Emp_Salary
+				Emp_Role
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			Calculate_Age as "Calculate Age"
+			{
+				type =  form
+				form = Add_Employee
+				record event = on add or edit
+
+				on user input of DOB
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											age = input.DOB.yearsBetween(today);
+										info age;
+										if(age > 18)
+										{
+											input.Age = age;
+										}
+										else
+										{
+											input.Age = age;
+										}
+						)
+					}
+				}
+
+			}
+			Set_Salary as "Set Salary"
+			{
+				type =  form
+				form = Add_Employee
+				record event = on add or edit
+					status = inactive
+
+				on user input of Employee_Role
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Employee_Role == "Developer")
+										{
+											input.Gross_Salary = 20000;
+										}
+										else if(input.Employee_Role == "HR")
+										{
+											input.Gross_Salary = 40000;
+										}
+										else if(input.Employee_Role == "Manager")
+										{
+											input.Gross_Salary = 50000;
+										}
+										else
+										{
+											input.Gross_Salary = 30000;
+										}
+						)
+					}
+				}
+
+			}
+			Gross_calculate as "Gross calculate"
+			{
+				type =  form
+				form = Add_Employee
+				record event = on add or edit
+					status = inactive
+
+				on user input of Gross_Salary
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Employee_PF = input.Gross_Salary / 100 * 12;
+										input.Employee_DA = input.Gross_Salary / 100 * 50;
+										if(input.Employee_Role == "Developer")
+										{
+											input.Employee_Commision = input.Gross_Salary / 100 * 10;
+										}
+										else if(input.Employee_Role == "TL")
+										{
+											input.Employee_Commision = input.Gross_Salary / 100 * 15;
+										}
+										if(input.Gross_Salary < 30000)
+										{
+											input.Employee_Tax = input.Gross_Salary / 100 * 10;
+										}
+										else if(input.Gross_Salary > 31000 && input.Gross_Salary < 50000)
+										{
+											input.Employee_Tax = input.Gross_Salary / 100 * 20;
+										}
+										else if(input.Gross_Salary > 51000)
+										{
+											input.Employee_Tax = input.Gross_Salary / 100 * 30;
+										}
+										input.Net_Salary = input.Gross_Salary - (input.Employee_Tax + input.Employee_Commision);
+						)
+					}
+				}
+
+			}
+			calculate as "calculate"
+			{
+				type =  form
+				form = Add_Employee
+				record event = on add or edit
+
+				on user input of Employee_Role
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Employee_Role == "Developer")
+										{
+											input.Gross_Salary = 20000;
+										}
+										else if(input.Employee_Role == "HR")
+										{
+											input.Gross_Salary = 40000;
+										}
+										else if(input.Employee_Role == "Manager")
+										{
+											input.Gross_Salary = 50000;
+										}
+										else if(input.Employee_Role == "TL")
+										{
+											input.Gross_Salary = 30000;
+										}
+										input.Employee_PF = input.Gross_Salary / 100 * 12;
+										input.Employee_DA = input.Gross_Salary / 100 * 50;
+										input.Employee_LOP = input.Gross_Salary / 26 * input.No_of_Absent;
+										if(input.Employee_Role == "Developer")
+										{
+											input.Employee_Commision = input.Gross_Salary / 100 * 10;
+										}
+										else if(input.Employee_Role == "TL")
+										{
+											input.Employee_Commision = input.Gross_Salary / 100 * 15;
+										}
+										if(input.Gross_Salary < 30000)
+										{
+											input.Employee_Tax = input.Gross_Salary / 100 * 10;
+										}
+										else if(input.Gross_Salary >= 30000 && input.Gross_Salary < 50000)
+										{
+											input.Employee_Tax = input.Gross_Salary / 100 * 20;
+										}
+										else if(input.Gross_Salary >= 50000)
+										{
+											input.Employee_Tax = input.Gross_Salary / 100 * 30;
+										}
+										// input.Net_Salary = input.Gross_Salary - (input.Employee_Tax + input.Employee_Commision);
+										ver = input.Gross_Salary + input.Employee_DA + input.Employee_Commision;
+										ver2 = input.Employee_Tax + input.Employee_PF + input.Employee_LOP;
+										input.Net_Salary = ver - ver2;
+										// input.Net_Salary = input.Net_Salary - (input.Employee_DA + input.Employee_Commision + input.Employee_Tax + input.Employee_PF);
+						)
+					}
+				}
+
+			}
+			Set_Rules as "Set Rules"
+			{
+				type =  form
+				form = Add_Employee
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Age,Employee_Commision,Employee_DA,Employee_PF,Employee_Tax,Employee_LOP,Gross_Salary,Net_Salary;
+					}
+				}
+
+			}
+			Set_Rules1 as "Set Rules"
+			{
+				type =  form
+				form = New_Employee_Data
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Emp_Salary,Emp_Name,Emp_Phone,Emp_Role;
+					}
+				}
+
+			}
+			Fit_Emp_ID as "Fit Emp_ID"
+			{
+				type =  form
+				form = New_Employee_Data
+				record event = on add or edit
+
+				on user input of Emp_ID
+				{
+				}
+
+			}
+			Fit_Employee_ID as "Fit Employee_ID"
+			{
+				type =  form
+				form = New_Employee_Data
+				record event = on add or edit
+
+				on user input of Emp_ID
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = Add_Employee[Employee_ID == input.Emp_ID];
+										input.Emp_Name = var.Employee_Name;
+										input.Emp_Phone = var.Phone_NO;
+										input.Emp_Role = var.Employee_Role;
+										input.Emp_Salary = var.Gross_Salary;
+						)
+					}
+				}
+
+			}
+			Send_Mail as "Send Mail"
+			{
+				type =  form
+				form = Add_Employee
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											sendmail
+										[
+											from :zoho.loginuserid
+											to :input.Email
+											subject :"Zylker - Your invoice as on"
+											message :input.Employee_Name
+											Attachments :template:Invoice as PDF
+										]
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Add_Employee
+			{
+				label placement = top
+			}
+			form Add_Qualification
+			{
+				label placement = left
+			}
+			form Department
+			{
+				label placement = left
+			}
+			form New_Employee_Data
+			{
+				label placement = left
+			}
+			form Qualification_Sub_form
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Employees
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Employee_ID
+								Employee_Name as "Employee Name"
+								Age
+								Gender
+								DOB
+								Blood_Group as "Blood Group"
+								Phone_NO as "Phone NO"
+								Email
+								Department
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Employee_Name as "Employee Name"
+								Age
+								DOB
+								Blood_Group as "Blood Group"
+								Phone_NO as "Phone NO"
+								Email
+								Employee_Role as "Employee Role"
+								Department
+								Gender
+								Employee_DA as "Employee DA"
+								Employee_PF as "Employee PF"
+								Employee_Tax as "Employee Tax"
+								Employee_Commision as "Employee Commision"
+								Gross_Salary as "Gross Salary"
+								Net_Salary as "Net Salary"
+								Employee_LOP as "Employee LOP"
+								No_of_Absent as "No of Absent"
+								Employee_ID
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Qualifications
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Qualification
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Qualification
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Qualification_Subs
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Qualification
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Qualification
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Departments
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Department
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Department
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report New_Employee_Data_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Emp_Name
+								Emp_ID
+								Emp_Phone
+								Emp_Salary
+								Emp_Role
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Emp_Name
+								Emp_ID
+								Emp_Phone
+								Emp_Salary
+								Emp_Role
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Employees
+				{
+					displayname = "Employees"
+					icon = "users-single-04"
+					form  Add_Employee
+					{
+						icon = "users-2-a-add"
+					}
+					report All_Employees
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Qualifications
+				{
+					displayname = "Qualifications"
+					icon = "education-paper-diploma"
+					form  Add_Qualification
+					{
+						icon = "tech-2-p-add"
+					}
+					report All_Qualifications
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Qualification_Subs
+				{
+					displayname = "Qualification Subs"
+					icon = "users-2-a-edit"
+					form  Qualification_Sub_form
+					{
+						icon = "design-2-form"
+					}
+					report All_Qualification_Subs
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Departments
+				{
+					displayname = "Departments"
+					icon = "business-hierarchy-53"
+					form  Department
+					{
+						icon = "furniture-cabinet"
+					}
+					report All_Departments
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section New_Employee_Data
+				{
+					displayname = "New Employee Data"
+					icon = "tech-desktop"
+					form  New_Employee_Data
+					{
+						icon = "tech-desktop"
+					}
+					report New_Employee_Data_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Add_Employee
+			{
+				label placement = auto
+			}
+			form Add_Qualification
+			{
+				label placement = auto
+			}
+			form Department
+			{
+				label placement = auto
+			}
+			form New_Employee_Data
+			{
+				label placement = auto
+			}
+			form Qualification_Sub_form
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Add_Employee
+			{
+				label placement = auto
+			}
+			form Add_Qualification
+			{
+				label placement = auto
+			}
+			form Department
+			{
+				label placement = auto
+			}
+			form New_Employee_Data
+			{
+				label placement = auto
+			}
+			form Qualification_Sub_form
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

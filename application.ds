@@ -1,0 +1,1186 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:16:34
+ * Version      : 1.0
+ */
+ application "application"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Job_Application
+		{
+			displayname = "Job Application"
+			success message = "Job Application Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Reg_No
+			(
+    			type = autonumber
+				displayname = "Reg No"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Decition
+			(
+    			type = text
+				initial value = "Waiting"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			DOB
+			(
+    			type = date
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Age
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Gender
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Male","Female","Others"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Blood_Group
+			(
+				type = picklist
+				displayname = "Blood Group"
+				maxchar = 100
+				values = {"B+","A+","O+","AB-","AB+","A-","O-","B-"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Communation_Address
+			(
+    			type = address
+				displayname = "Communation Address"
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Same_as_Address
+			(
+				type = checkboxes	
+				displayname = "Same as Address"
+				values = {"Same As Commucation Address"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Permanent_Address
+			(
+    			type = address
+				displayname = "Permanent Address"
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Qualification
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Job_Opening
+			(
+				type = picklist	
+				displayname = "Job Opening"
+				values  = Job_Opening.ID
+    			displayformat = [Job_Title]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Job_Description
+			(
+    			type = textarea
+				displayname = "Job Description"
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Resume
+			(
+    			type = upload file
+				browse = local_drive
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Work_Experience
+			(
+				type = picklist
+				displayname = "Work Experience"
+				maxchar = 100
+				values = {"Fresher","Experienced"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Experienced
+			(
+				type = grid
+				Year_of_Experience
+				(
+					type = number
+					displayname = "Year of Experience"
+					width = medium
+				)
+				Company_Details
+				(
+    				type = textarea
+					displayname = "Company Details"
+					height = 100px
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Declaration
+			(
+    			type = checkbox
+				initial value = false
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form job_Confirm
+		{
+			displayname = "job Confirm"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Applier_Name
+			(
+    			type = text
+				displayname = "Applier Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Sel_Opening
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Sel_Reg
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Selected","Rejected"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Job_Opening
+		{
+			displayname = "Job Opening"
+			success message = "Job Opening Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Job_Title
+			(
+    			type = text
+				displayname = "Job Title"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Job_Description
+			(
+    			type = textarea
+				displayname = "Job Description"
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			NO_of_Openings
+			(
+				type = number
+				displayname = "NO of Openings"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Job_Applications
+		{
+			displayName = "All Job Applications"
+			show all rows from Job_Application    
+			(
+				DOB
+				Age
+				Gender
+				Email
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Blood_Group as "Blood Group"
+				Communation_Address  as "Communation Address"
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Qualification
+				Work_Experience as "Work Experience"
+				Resume
+				Declaration
+				Job_Opening as "Job Opening"
+				Job_Description as "Job Description"
+				Same_as_Address as "Same as Address"
+				Permanent_Address  as "Permanent Address"
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Experienced.Year_of_Experience as "Experienced"
+				Reg_No as "Reg No"
+				custom action "Set Confirmation"
+				(
+	  			workflow = workflow_for_button
+				show action in edit record menu = true
+				column header = "Set Confirmation"
+				confirmation before execution
+				(
+					message for individual record = "Execute the Set Confirmation action for this record?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+				Decition
+				Name
+			)
+		}
+		default list All_Job_Openings
+		{
+			displayName = "All Job Openings"
+			show all rows from Job_Opening    
+			(
+				Job_Title as "Job Title"
+				NO_of_Openings as "NO of Openings"
+				Job_Description as "Job Description"
+			)
+		}
+		default list job_Confirm_Report
+		{
+			displayName = "job Confirm Report"
+			show all rows from job_Confirm    
+			(
+				Sel_Reg
+				Sel_Opening
+				Applier_Name as "Applier Name"
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			set_job_type_and_descript as "set job type and description"
+			{
+				type =  form
+				form = Job_Application
+				record event = on add or edit
+
+				on user input of Job_Opening
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											connect = Job_Opening[ID == input.Job_Opening];
+										input.Job_Description = connect.Job_Description;
+										// input.Job_Field = connect.Job_Title;
+						)
+					}
+				}
+
+			}
+			Set_Address_Type as "Set Address Type"
+			{
+				type =  form
+				form = Job_Application
+				record event = on add or edit
+
+				on user input of Communation_Address
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Same_as_Address = "Same As Commucation Address")
+										{
+											input.Permanent_Address = input.Communation_Address;
+										}
+										else
+										{
+										}
+						)
+					}
+				}
+
+			}
+			experinced_or_not as "experinced or not"
+			{
+				type =  form
+				form = Job_Application
+				record event = on add or edit
+
+				field rules
+				{
+					actions  (Work_Experience == "Experienced")
+					{
+						show Experienced;
+					}
+				}
+
+			}
+			DOB_Age as "DOB Age"
+			{
+				type =  form
+				form = Job_Application
+				record event = on add or edit
+
+				on user input of DOB
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											age = input.DOB.yearsBetween(today);
+										if(age >= 18 && age <= 35)
+										{
+											input.Age = age;
+										}
+										else
+										{
+											alert "Age is not valid";
+										}
+						)
+					}
+				}
+
+			}
+			show_options_output as "show options output"
+			{
+				type =  form
+				form = job_Confirm
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											connect = Job_Application[Name == input.Applier_Name];
+										connect.Decition=input.Sel_Reg;
+										openUrl("#Report:All_Job_Applications","same window");
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+		functions
+		{
+			workflow_for_button as "workflow for button"
+			{
+				type =  functions
+				form = Job_Application
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						openUrl("#Form:job_Confirm?Applier_Name=" + input.Name + "&Sel_Opening=" + input.Job_Opening.Job_Title,"popup window");
+					)
+					}
+					actions 
+					{
+					on click
+					(
+						sendmail
+										[
+											from :zoho.adminuserid
+											to :input.Email
+											subject :"Jeichitom maara!"
+											message :"Dear " + input.Name + "You are selected Treat kudu da"
+										]
+					)
+					}
+				}
+			}
+		}
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Job_Application
+			{
+				label placement = left
+			}
+			form job_Confirm
+			{
+				label placement = left
+			}
+			form Job_Opening
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Job_Applications
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								DOB
+								Age
+								Gender
+								Email
+								Phone_Number as "Phone"
+								Blood_Group as "Blood Group"
+								Decition
+								"Set Confirmation"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								DOB
+								Age
+								Gender
+								Email
+								Phone_Number as "Phone"
+								Blood_Group as "Blood Group"
+								Communation_Address as "Communation Address"
+								Qualification
+								Work_Experience as "Work Experience"
+								Resume
+								Declaration
+								Job_Opening as "Job Opening"
+								Job_Description as "Job Description"
+								Same_as_Address as "Same as Address"
+								Permanent_Address as "Permanent Address"
+								Experienced.Year_of_Experience as "Experienced"
+								Reg_No as "Reg No"
+								Decition
+								Name
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Job_Openings
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Job_Title as "Job Title"
+								NO_of_Openings as "NO of Openings"
+								Job_Description as "Job Description"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Job_Title as "Job Title"
+								NO_of_Openings as "NO of Openings"
+								Job_Description as "Job Description"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report job_Confirm_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Sel_Reg
+								Sel_Opening
+								Applier_Name as "Applier Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Sel_Reg
+								Sel_Opening
+								Applier_Name as "Applier Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Job_Openings
+				{
+					displayname = "Job Openings"
+					icon = "users-2-a-time"
+					form  Job_Opening
+					{
+						icon = "users-2-a-time"
+					}
+					report All_Job_Openings
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Job_Applications
+				{
+					displayname = "Job Applications"
+					icon = "users-2-a-time"
+					form  Job_Application
+					{
+						icon = "users-2-a-time"
+					}
+					report All_Job_Applications
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section job_Confirm
+				{
+					displayname = "job Confirm"
+					icon = "tech-desktop"
+					form  job_Confirm
+					{
+						icon = "tech-desktop"
+					}
+					report job_Confirm_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Job_Application
+			{
+				label placement = auto
+			}
+			form job_Confirm
+			{
+				label placement = auto
+			}
+			form Job_Opening
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = blue
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Job_Application
+			{
+				label placement = auto
+			}
+			form job_Confirm
+			{
+				label placement = auto
+			}
+			form Job_Opening
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = blue
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

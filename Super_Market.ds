@@ -1,0 +1,2670 @@
+/*
+ * Author       : zappyworkssoftwaresolutionst77
+ * Generated on : 01-Dec-2025 11:16:58
+ * Version      : 1.0
+ */
+ application "Super Market"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Button_Click
+		{
+			displayname = "Button Click"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Button_Name
+			(
+    			type = text
+				displayname = "Button Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Insert_Qnty
+			(
+				type = number
+				displayname = "Insert Qnty"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Buying_Process
+		{
+			displayname = "Buying Process"
+			success message = "Process Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Customer_ID
+			(
+    			type = autonumber
+				displayname = "Customer ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Seller__Name
+			(
+    			type = text
+				displayname = "Seller Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Product_Type
+			(
+				type = picklist	
+				displayname = "Product Type"
+				values  = Products.ID
+    			displayformat = [Product]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Product_Name
+			(
+				type = picklist	
+				displayname = "Product Name"
+				values  = Update_Product[Products_Qnty.ID == input.Product_Type].ID
+    			displayformat = [Products_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Quantity
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Prod_Price
+			(
+				displayname = "Prod Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Total_Cost
+			(
+				displayname = "Total Cost"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Buy_Date
+			(
+    			type = date
+				displayname = "Buy Date "
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form INVOICE_FORM
+		{
+			displayname = "INVOICE FORM"
+			success message = "Invoice Form Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			INVOICE_ID
+			(
+    			type = text
+				displayname = "INVOICE ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			NAME1
+			(
+    			type = text
+				displayname = "NAME"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			DATE_field
+			(
+    			type = date
+				displayname = "DATE"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			SUBFORM1
+			(
+				type = grid
+				displayname = "SUBFORM"
+				PRODUCTS_NAME
+				(
+					type = picklist	
+					displayname = "PRODUCTS NAME"
+					values  = Products.ID
+    				displayformat = [Product]
+					sortorder = ascending
+					width = medium
+				)
+				Update_Product
+				(
+					type = picklist	
+					displayname = "Update Product"
+					values  = Update_Product[Products_Qnty.ID == input.PRODUCTS_NAME].ID
+    				displayformat = [Products_Name]
+					sortorder = ascending
+					width = medium
+				)
+				PRODUCT_PRICE
+				(
+					displayname = "PRODUCT PRICE"
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+				PRODUCT_QUANTITY
+				(
+					type = number
+					displayname = "PRODUCT QUANTITY"
+					width = medium
+				)
+				TOTAL_PRODUCT_PRICE
+				(
+					displayname = "TOTAL PRODUCT PRICE"
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			GRAND_TOTAL
+			(
+				displayname = "GRAND TOTAL"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form MultiProduct_Purchase_Master
+		{
+			displayname = "MultiProduct Purchase Master"
+			success message = "Multiproduct Purchase Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Vendor_Name
+			(
+    			type = text
+				displayname = "Vendor Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Purchase_Date
+			(
+    			type = date
+				displayname = "Purchase Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			SubForm
+			(
+				type = grid
+				Products_Type
+				(
+					type = picklist	
+					displayname = "Products Type"
+					values  = Products.ID
+    				displayformat = [Product]
+					allow new entries
+					[
+						displayname = "Add New"
+					]
+					sortorder = ascending
+					width = medium
+				)
+				Products_Name
+				(
+					type = picklist	
+					displayname = "Products Name"
+					values  = Update_Product[Products_Qnty.ID == input.Products_Type].ID
+    				displayformat = [Products_Name]
+					allow new entries
+					[
+						displayname = "Add New"
+					]
+					sortorder = ascending
+					width = medium
+				)
+				Product_Price
+				(
+					displayname = "Product Price"
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+				Product_Quantity
+				(
+					type = number
+					displayname = "Product Quantity"
+					width = medium
+				)
+				Total_Buy_Price
+				(
+					displayname = "Total Buy Price"
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Grand_Total
+			(
+				displayname = "Grand Total"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Products
+		{
+			success message = "Product Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Product
+			(
+    			type = text
+				displayname = "Product "
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Sales
+		{
+			success message = "Sale Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Sale_ID
+			(
+    			type = autonumber
+				displayname = "Sale ID"
+				start index = 201
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Bill_Date
+			(
+    			type = date
+				displayname = "Bill Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Products_Type
+			(
+				type = picklist	
+				displayname = "Products Type"
+				values  = Products.ID
+    			displayformat = [Product]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Product_Name
+			(
+				type = picklist	
+				displayname = "Product Name"
+				values  = Update_Product[Products_Qnty.ID == input.Products_Type].ID
+    			displayformat = [Products_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Product_Quantity
+			(
+				type = number
+				displayname = "Product Quantity"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Product_Price
+			(
+				displayname = "Product Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Total_Price
+			(
+				displayname = "Total Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Sales_Multiproduct_Purchase
+		{
+			displayname = "Sales/Multiproduct Purchase"
+			success message = "Sales/multiproduct Purchase Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Sales_Date
+			(
+    			type = date
+				displayname = "Sales Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			SubForm
+			(
+				type = grid
+				Prod_Type
+				(
+					type = picklist	
+					displayname = "Prod Type"
+					values  = Products.ID
+    				displayformat = [Product]
+					sortorder = ascending
+					width = medium
+				)
+				Prod_Names
+				(
+					type = picklist	
+					displayname = "Prod Names"
+					values  = Update_Product[Products_Qnty.ID == input.Prod_Type].ID
+    				displayformat = [Products_Name]
+					sortorder = ascending
+					width = medium
+				)
+				Prod_Price
+				(
+					displayname = "Prod Price"
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+				Total_Qnty
+				(
+					type = number
+					displayname = "Total Qnty"
+					width = medium
+				)
+				Total_Price
+				(
+					displayname = "Total Price"
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Grand_Prices
+			(
+				displayname = "Grand Prices"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Transaction
+		{
+			success message = "Transaction Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Trans_ID
+			(
+    			type = autonumber
+				displayname = "Trans ID"
+				start index = 1001
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Trans_Date
+			(
+    			type = date
+				displayname = "Trans Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Trans_Amount
+			(
+				displayname = "Trans Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Trans_Type
+			(
+				type = picklist
+				displayname = "Trans Type"
+				maxchar = 100
+				values = {"Credit","Debit"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Trans_Detail
+			(
+    			type = text
+				displayname = "Trans Detail"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Update_Product
+		{
+			displayname = "Update Product"
+			success message = "Update Product Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Product_ID
+			(
+    			type = autonumber
+				displayname = "Product ID"
+				start index = 101
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Products_Qnty
+			(
+				type = picklist	
+				displayname = "Product Qnty"
+				values  = Products.ID
+    			displayformat = [Product]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Products_Name
+			(
+    			type = text
+				displayname = "Products Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Total_Quantity
+			(
+				type = number
+				displayname = "Total Quantity"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Buy_Price
+			(
+				displayname = "Buy Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Sell_Price
+			(
+				displayname = "Sell Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Products
+		{
+			displayName = "All Products"
+			show all rows from Products    
+			(
+				Product as "Product "
+			)
+		}
+		default list All_Update_Products
+		{
+			displayName = "All Update Products"
+			show all rows from Update_Product    
+			(
+				Products_Qnty as "Product Qnty"
+				Total_Quantity as "Total Quantity"
+				Buy_Price as "Buy Price"
+				Sell_Price as "Sell Price"
+				Product_ID as "Product ID"
+				Products_Name as "Products Name"
+				custom action "ADD QUANTITY"
+				(
+	  			workflow = workworkFlow
+				show action in edit record menu = true
+				column header = "ADD QUANTITY"
+				condition = (Total_Quantity <= 40)
+				confirmation before execution
+				(
+					message for individual record = "Execute the ADD QUANTITY action for this record?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+			)
+			group by
+			(
+				Products_Qnty ascending
+			)
+		}
+		default list All_Processes
+		{
+			displayName = "All Processes"
+			show all rows from Buying_Process    
+			(
+				Product_Type as "Product Type"
+				Quantity
+				Prod_Price as "Prod Price"
+				Total_Cost as "Total Cost"
+				Customer_ID as "Customer ID"
+				Seller__Name as "Seller Name"
+				Product_Name as "Product Name"
+				Buy_Date as "Buy Date "
+			)
+		}
+		default list All_Transactions
+		{
+			displayName = "All Transactions"
+			show all rows from Transaction    
+			(
+				Trans_ID as "Trans ID"
+				Trans_Date as "Trans Date"
+				Trans_Amount as "Trans Amount"
+				Trans_Type as "Trans Type"
+				Trans_Detail as "Trans Detail"
+			)
+		}
+		default list All_Sales
+		{
+			displayName = "All Sales"
+			show all rows from Sales    
+			(
+				Bill_Date as "Bill Date"
+				Products_Type as "Products Type"
+				Product_Quantity as "Product Quantity"
+				Product_Price as "Product Price"
+				Total_Price as "Total Price"
+				Sale_ID as "Sale ID"
+				Product_Name as "Product Name"
+				Name
+			)
+		}
+		default list All_Multiproduct_Purchase_Masters
+		{
+			displayName = "All Multiproduct Purchase Masters"
+			show all rows from MultiProduct_Purchase_Master    
+			(
+				Vendor_Name as "Vendor Name"
+				Purchase_Date as "Purchase Date"
+				SubForm.Products_Type as "SubForm"
+				Grand_Total as "Grand Total"
+			)
+		}
+		default list All_Sales_multiproduct_Purchases
+		{
+			displayName = "All Sales/multiproduct Purchases"
+			show all rows from Sales_Multiproduct_Purchase    
+			(
+				Name
+				Sales_Date as "Sales Date"
+				SubForm.Prod_Price as "SubForm"
+				Grand_Prices as "Grand Prices"
+			)
+		}
+		default list Button_Click_Report
+		{
+			displayName = "Button Click Report"
+			show all rows from Button_Click    
+			(
+				Button_Name as "Button Name"
+				Insert_Qnty as "Insert Qnty"
+			)
+		}
+		default list All_Invoice_Forms
+		{
+			displayName = "All Invoice Forms"
+			show all rows from INVOICE_FORM    
+			(
+				NAME1 as "NAME"
+				DATE_field as "DATE"
+				SUBFORM1.PRODUCTS_NAME as "SUBFORM"
+				GRAND_TOTAL as "GRAND TOTAL"
+				INVOICE_ID as "INVOICE ID"
+			)
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			set_product_caloculate as "set product caloculate"
+			{
+				type =  form
+				form = Buying_Process
+				record event = on add or edit
+
+				on user input of Product_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetchh = Update_Product[ID == input.Product_Name];
+										input.Prod_Price = fetchh.Sell_Price;
+						)
+					}
+				}
+
+			}
+			set_total_price as "set total price"
+			{
+				type =  form
+				form = Buying_Process
+				record event = on add or edit
+
+				on user input of Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Total_Cost = input.Quantity * input.Prod_Price;
+						)
+					}
+				}
+
+			}
+			set_add as "set add"
+			{
+				type =  form
+				form = Buying_Process
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											connect = Update_Product[ID == input.Product_Name];
+										connect.Total_Quantity=connect.Total_Quantity + input.Quantity;
+						)
+					}
+				}
+
+			}
+			Transaction_update as "Transaction update"
+			{
+				type =  form
+				form = Buying_Process
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											trans_update = insert into Transaction
+										[
+											Added_User=zoho.loginuser
+											Trans_Date=zoho.currentdate
+											Trans_Amount=input.Total_Cost
+											Trans_Type="Credit"
+											Trans_Detail="Purchase"
+										];
+						)
+					}
+				}
+
+			}
+			Disable_Transaction_Field as "Disable Transaction Field"
+			{
+				type =  form
+				form = Transaction
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Trans_Amount,Trans_Date,Trans_Detail,Trans_Type;
+					}
+				}
+
+			}
+			Disable_Buy_Process as "Disable Buy Process"
+			{
+				type =  form
+				form = Buying_Process
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Prod_Price,Buy_Date,Total_Cost;
+					}
+				}
+
+			}
+			set_normal_price as "set normal price"
+			{
+				type =  form
+				form = Sales
+				record event = on add or edit
+
+				on user input of Product_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetchh = Update_Product[ID == input.Product_Name];
+										input.Product_Price = fetchh.Sell_Price;
+						)
+					}
+				}
+
+			}
+			set_total_price1 as "set total price"
+			{
+				type =  form
+				form = Sales
+				record event = on add or edit
+
+				on user input of Product_Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Total_Price = input.Product_Quantity * input.Product_Price;
+						)
+					}
+				}
+
+			}
+			Reduce_product_Quantity as "Reduce product Quantity"
+			{
+				type =  form
+				form = Sales
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											reduce = Update_Product[ID == input.Product_Name];
+										reduce.Total_Quantity=reduce.Total_Quantity - input.Product_Quantity;
+						)
+					}
+				}
+
+			}
+			subform_price as "subform price"
+			{
+				type =  form
+				form = MultiProduct_Purchase_Master
+				record event = on add or edit
+
+				on user input of SubForm.Products_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											for each  sub in input.SubForm
+										{
+											fetchh = Update_Product[ID == sub.Products_Name];
+											sub.Product_Price=fetchh.Sell_Price;
+										}
+						)
+					}
+				}
+
+			}
+			total_for_subform as "total for subform"
+			{
+				type =  form
+				form = MultiProduct_Purchase_Master
+				record event = on add or edit
+
+				on user input of SubForm.Product_Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											row.Total_Buy_Price=row.Product_Price * row.Product_Quantity;
+										input.Grand_Total = 0;
+										for each  form in input.SubForm
+										{
+											input.Grand_Total = form.Total_Buy_Price + input.Grand_Total;
+										}
+						)
+					}
+				}
+
+			}
+			update_product_count as "update product count"
+			{
+				type =  form
+				form = MultiProduct_Purchase_Master
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											for each  sform in input.SubForm
+										{
+											fetchh = Update_Product[ID == sform.Products_Name];
+											fetchh.Total_Quantity=fetchh.Total_Quantity + sform.Product_Quantity;
+										}
+						)
+					}
+				}
+
+			}
+			set_single_price as "set single price"
+			{
+				type =  form
+				form = Sales_Multiproduct_Purchase
+				record event = on add or edit
+
+				on user input of SubForm.Prod_Names
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// fetchh = Update_Product[ID == input.Product_Name];
+										// input.Prod_Price = fetchh.Sell_Price;
+										// fethh = Update_Product[ID == input.SubForm.Prod_Names];
+										// input.SubForm.Prod_Price = fethh.Sell_Price;
+										for each  sub in input.SubForm
+										{
+											fetchh = Update_Product[ID == sub.Prod_Names];
+											sub.Prod_Price=fetchh.Sell_Price;
+										}
+						)
+					}
+				}
+
+			}
+			minus_product_qnty as "minus product qnty"
+			{
+				type =  form
+				form = Sales_Multiproduct_Purchase
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											for each  sform in input.SubForm
+										{
+											fetc = Update_Product[ID == sform.Prod_Names];
+											fetc.Total_Quantity=sform.Total_Qnty - fetc.Total_Quantity;
+										}
+						)
+					}
+				}
+
+			}
+			total_for_subform_sale as "total for subform sale"
+			{
+				type =  form
+				form = Sales_Multiproduct_Purchase
+				record event = on add or edit
+
+				on user input of SubForm.Total_Qnty
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// row.Total_Buy_Price=row.Product_Price * row.Product_Quantity;
+										// input.Grand_Total = 0;
+										// for each  form in input.SubForm
+										// {
+										// 	input.Grand_Total = form.Total_Buy_Price + input.Grand_Total;
+										// }
+										row.Total_Price=row.Prod_Price * row.Total_Qnty;
+										input.Grand_Prices = 0;
+										for each  form in input.SubForm
+										{
+											input.Grand_Prices = form.Total_Price + input.Grand_Prices;
+										}
+						)
+					}
+				}
+
+			}
+			button_set as "button set"
+			{
+				type =  form
+				form = Update_Product
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetchh = Update_Product[Products_Name == input.Products_Name];
+										fetchh.Total_Quantity=fetchh.Total_Quantity + input.Total_Quantity;
+						)
+					}
+				}
+
+			}
+			set_cal_for_button as "set cal for button"
+			{
+				type =  form
+				form = Button_Click
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fetchh = Update_Product[Products_Name == input.Button_Name];
+										fetchh.Total_Quantity=fetchh.Total_Quantity + input.Insert_Qnty;
+						)
+					}
+				}
+
+			}
+			SET_INVOICE_ID as "SET INVOICE ID"
+			{
+				type =  form
+				form = INVOICE_FORM
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											count = "INV";
+										serial = (count + 1001).toString();
+										input.INVOICE_ID = serial;
+						)
+					}
+				}
+
+			}
+			delete_after_close1 as "delete after close"
+			{
+				type =  form
+				form = MultiProduct_Purchase_Master
+				record event = on add or edit
+
+				on delete row of SubForm
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Grand_Total = input.Grand_Total - row.Total_Buy_Price;
+						)
+					}
+				}
+
+			}
+			restrict_duplicate as "restrict duplicate"
+			{
+				type =  form
+				form = Sales_Multiproduct_Purchase
+				record event = on add or edit
+
+				on user input of SubForm.Prod_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// product_data = Product_Master[Product_Type == row.Product_Type].ID.getAll();
+										// selected_data = input.Product_List.Product_Name.getall();
+										// product_data.removeAll(selected_data);
+										// row.Product_Name:ui.add(product_data);
+										connect = Update_Product[Products_Qnty == row.Prod_Type].ID.getAll();
+										selectt = input.SubForm.Prod_Names.getall();
+										connect.removeAll(selectt);
+										row.Prod_Names:ui.add(connect);
+						)
+					}
+				}
+
+			}
+			restrict_duplicate1 as "restrict duplicate"
+			{
+				type =  form
+				form = MultiProduct_Purchase_Master
+				record event = on add or edit
+
+				on user input of SubForm.Products_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// product_data = Product_Master[Product_Type == row.Product_Type].ID.getAll();
+										// selected_data = input.Product_List.Product_Name.getall();
+										// product_data.removeAll(selected_data);
+										// row.Product_Name:ui.add(product_data);
+										connect = Update_Product[Products_Qnty == row.Products_Type].ID.getAll();
+										fetchh = input.SubForm.Products_Name.getall();
+										connect.removeAll(fetchh);
+										row.Products_Name:ui.add(connect);
+						)
+					}
+				}
+
+			}
+			delete_after_close as "delete after close"
+			{
+				type =  form
+				form = Sales_Multiproduct_Purchase
+				record event = on add or edit
+
+				on delete row of SubForm
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Grand_Prices = input.Grand_Prices - row.Total_Price;
+						)
+					}
+				}
+
+			}
+			restrict as "restrict"
+			{
+				type =  form
+				form = Sales_Multiproduct_Purchase
+				record event = on add or edit
+
+				on add row of SubForm
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// fetchAllCat = Category[ID != null].ID.getAll();
+										// getSelectedCat = input.SubForm.Category.getAll();
+										// fetchAllCat.removeAll(getSelectedCat);
+										// row.Category:ui.add(fetchAllCat);\
+										connect = Update_Product[ID != null].ID.getAll();
+										fetchh = input.SubForm.Prod_Type.getall();
+										connect.removeAll(fetchh);
+										row.Prod_Names:ui.add(connect);
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+		functions
+		{
+			workworkFlow as "workworkFlow"
+			{
+				type =  functions
+				form = Update_Product
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						openUrl("#Form:Button_Click?Button_Name=" + input.Products_Name,"popup window");
+					)
+					}
+				}
+			}
+		}
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Button_Click
+			{
+				label placement = left
+			}
+			form Buying_Process
+			{
+				label placement = left
+			}
+			form INVOICE_FORM
+			{
+				label placement = left
+			}
+			form MultiProduct_Purchase_Master
+			{
+				label placement = left
+			}
+			form Products
+			{
+				label placement = left
+			}
+			form Sales
+			{
+				label placement = left
+			}
+			form Sales_Multiproduct_Purchase
+			{
+				label placement = left
+			}
+			form Transaction
+			{
+				label placement = left
+			}
+			form Update_Product
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Products
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Product as "Product "
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Product as "Product "
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Update_Products
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Product_ID as "Product ID"
+								Products_Name as "Products Name"
+								Products_Qnty as "Product Qnty"
+								Total_Quantity as "Total Quantity"
+								Buy_Price as "Buy Price"
+								Sell_Price as "Sell Price"
+								"ADD QUANTITY"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Products_Qnty as "Product Qnty"
+								Total_Quantity as "Total Quantity"
+								Buy_Price as "Buy Price"
+								Sell_Price as "Sell Price"
+								Product_ID as "Product ID"
+								Products_Name as "Products Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Processes
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Product_Type as "Product Type"
+								Quantity
+								Prod_Price as "Prod Price"
+								Total_Cost as "Total Cost"
+								Customer_ID as "Customer ID"
+								Seller__Name as "Seller Name"
+								Buy_Date as "Buy Date "
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Product_Type as "Product Type"
+								Quantity
+								Prod_Price as "Prod Price"
+								Total_Cost as "Total Cost"
+								Customer_ID as "Customer ID"
+								Seller__Name as "Seller Name"
+								Product_Name as "Product Name"
+								Buy_Date as "Buy Date "
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Transactions
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Trans_ID as "Trans ID"
+								Trans_Date as "Trans Date"
+								Trans_Amount as "Trans Amount"
+								Trans_Type as "Trans Type"
+								Trans_Detail as "Trans Detail"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Trans_ID as "Trans ID"
+								Trans_Date as "Trans Date"
+								Trans_Amount as "Trans Amount"
+								Trans_Type as "Trans Type"
+								Trans_Detail as "Trans Detail"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Sales
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Bill_Date as "Bill Date"
+								Products_Type as "Products Type"
+								Product_Quantity as "Product Quantity"
+								Product_Price as "Product Price"
+								Sale_ID as "Sale ID"
+								Product_Name as "Product Name"
+								Name
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Bill_Date as "Bill Date"
+								Products_Type as "Products Type"
+								Product_Quantity as "Product Quantity"
+								Product_Price as "Product Price"
+								Total_Price as "Total Price"
+								Sale_ID as "Sale ID"
+								Product_Name as "Product Name"
+								Name
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Multiproduct_Purchase_Masters
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Vendor_Name as "Vendor Name"
+								Purchase_Date as "Purchase Date"
+								SubForm.Products_Type as "SubForm"
+								Grand_Total as "Grand Total"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Vendor_Name as "Vendor Name"
+								Purchase_Date as "Purchase Date"
+								SubForm.Products_Type as "SubForm"
+								Grand_Total as "Grand Total"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Sales_multiproduct_Purchases
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								Sales_Date as "Sales Date"
+								SubForm.Prod_Price as "SubForm"
+								Grand_Prices as "Grand Prices"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								Sales_Date as "Sales Date"
+								SubForm.Prod_Price as "SubForm"
+								Grand_Prices as "Grand Prices"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Button_Click_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Button_Name as "Button Name"
+								Insert_Qnty as "Insert Qnty"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Button_Name as "Button Name"
+								Insert_Qnty as "Insert Qnty"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Invoice_Forms
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								NAME1 as "NAME"
+								DATE_field as "DATE"
+								SUBFORM1.PRODUCTS_NAME as "SUBFORM"
+								GRAND_TOTAL as "GRAND TOTAL"
+								INVOICE_ID as "INVOICE ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								NAME1 as "NAME"
+								DATE_field as "DATE"
+								SUBFORM1.PRODUCTS_NAME as "SUBFORM"
+								GRAND_TOTAL as "GRAND TOTAL"
+								INVOICE_ID as "INVOICE ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Products
+				{
+					displayname = "Products"
+					icon = "shopping-gift"
+					form  Products
+					{
+						icon = "shopping-gift"
+					}
+					report All_Products
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Product_Master
+				{
+					displayname = "Product Master"
+					icon = "tech-2-l-system-update"
+					form  Update_Product
+					{
+						icon = "tech-2-p-system-update"
+					}
+					report All_Update_Products
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Processes
+				{
+					displayname = "Processes"
+					icon = "travel-swiss-knife"
+					form  Buying_Process
+					{
+						icon = "food-fishbone"
+					}
+					report All_Processes
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Transactions
+				{
+					displayname = "Transactions"
+					icon = "business-calculator"
+					form  Transaction
+					{
+						icon = "shopping-receipt"
+					}
+					report All_Transactions
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Sales
+				{
+					displayname = "Sales"
+					icon = "business-businessman-03"
+					form  Sales
+					{
+						icon = "business-businessman-03"
+					}
+					report All_Sales
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Multiproduct_Purchase_Masters
+				{
+					displayname = "Multiproduct Purchase Masters"
+					icon = "shopping-pos"
+					form  MultiProduct_Purchase_Master
+					{
+						icon = "sport-crown"
+					}
+					report All_Multiproduct_Purchase_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Sales_multiproduct_Purchases
+				{
+					displayname = "Sales/multiproduct Purchases"
+					icon = "shopping-tag-sale"
+					form  Sales_Multiproduct_Purchase
+					{
+						icon = "shopping-tag-sale"
+					}
+					report All_Sales_multiproduct_Purchases
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Button_Click
+				{
+					displayname = "Button Click"
+					icon = "tech-tablet-button"
+					form  Button_Click
+					{
+						icon = "tech-tablet-button"
+					}
+					report Button_Click_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Invoice_Forms
+				{
+					displayname = "Invoice Forms"
+					icon = "shopping-receipt-list-42"
+					form  INVOICE_FORM
+					{
+						icon = "shopping-receipt-list-42"
+					}
+					report All_Invoice_Forms
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Button_Click
+			{
+				label placement = auto
+			}
+			form Buying_Process
+			{
+				label placement = auto
+			}
+			form INVOICE_FORM
+			{
+				label placement = auto
+			}
+			form MultiProduct_Purchase_Master
+			{
+				label placement = auto
+			}
+			form Products
+			{
+				label placement = auto
+			}
+			form Sales
+			{
+				label placement = auto
+			}
+			form Sales_Multiproduct_Purchase
+			{
+				label placement = auto
+			}
+			form Transaction
+			{
+				label placement = auto
+			}
+			form Update_Product
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = rose
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Button_Click
+			{
+				label placement = auto
+			}
+			form Buying_Process
+			{
+				label placement = auto
+			}
+			form INVOICE_FORM
+			{
+				label placement = auto
+			}
+			form MultiProduct_Purchase_Master
+			{
+				label placement = auto
+			}
+			form Products
+			{
+				label placement = auto
+			}
+			form Sales
+			{
+				label placement = auto
+			}
+			form Sales_Multiproduct_Purchase
+			{
+				label placement = auto
+			}
+			form Transaction
+			{
+				label placement = auto
+			}
+			form Update_Product
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = rose
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
